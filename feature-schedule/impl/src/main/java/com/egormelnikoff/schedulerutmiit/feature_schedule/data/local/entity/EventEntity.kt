@@ -22,16 +22,28 @@ internal data class EventEntity(
     val id: Long = 0,
     @ColumnInfo(name = "eventScheduleId")
     val scheduleId: Long = 0,
+    @ColumnInfo(name = "isHidden")
     val isHidden: Boolean = false,
+    @ColumnInfo(name = "isCustomEvent")
     val isCustomEvent: Boolean = false,
+    @ColumnInfo(name = "startDatetime")
     val startDatetime: LocalDateTime,
+    @ColumnInfo(name = "endDatetime")
     val endDatetime: LocalDateTime,
+    @ColumnInfo(name = "interval")
     val interval: Int?,
+    @ColumnInfo(name = "periodNumber")
     val periodNumber: Int?,
+    @ColumnInfo(name = "name")
     val name: String,
+    @ColumnInfo(name = "typeName")
     val typeName: String?,
+    @ColumnInfo(name = "timeSlotName")
     val timeSlotName: String?,
+    @ColumnInfo(name = "lecturers")
     val lecturers: List<LecturerEntity>?,
+    @ColumnInfo(name = "rooms")
     val rooms: List<RoomEntity>?,
+    @ColumnInfo(name = "groups")
     val groups: List<GroupEntity>?
 )

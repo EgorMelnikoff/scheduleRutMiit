@@ -24,10 +24,15 @@ internal data class ScheduleEntity(
     val id: Long = 0,
     @ColumnInfo(name = "namedScheduleId")
     val namedScheduleId: Long,
+    @ColumnInfo(name = "timetableId")
     val timetableId: String,
+    @ColumnInfo(name = "timetableType")
     val timetableType: TimetableType,
+    @ColumnInfo(name = "downloadUrl")
     val downloadUrl: String?,
+    @ColumnInfo(name = "startDate")
     val startDate: LocalDate,
+    @ColumnInfo(name = "endDate")
     val endDate: LocalDate,
     @Embedded
     val recurrence: RecurrenceEntity?,

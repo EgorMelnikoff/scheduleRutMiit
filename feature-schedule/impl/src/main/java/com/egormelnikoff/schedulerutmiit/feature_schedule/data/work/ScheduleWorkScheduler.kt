@@ -14,9 +14,9 @@ class ScheduleWorkScheduler @Inject constructor(
     private val workManager: WorkManager
 ) {
     companion object {
-        private const val UPDATING_SCHEDULE_PERIODICALLY = "updatingSchedulePeriodically"
+        const val UPDATING_SCHEDULE_PERIODICALLY = "updatingSchedulePeriodically"
         private const val UPDATING_SCHEDULE_INTERVAL = 24L //Hours
-        private const val UPDATING_WIDGET_PERIODICALLY = "updatingWidgetPeriodically"
+        const val UPDATING_WIDGET_PERIODICALLY = "updatingWidgetPeriodically"
         private const val UPDATING_WIDGET_INTERVAL = 15L //Minutes
     }
 

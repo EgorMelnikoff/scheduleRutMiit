@@ -13,7 +13,7 @@ class LatestReleaseWorkScheduler @Inject constructor(
     private val workManager: WorkManager
 ) {
     companion object {
-        private const val FETCH_LATEST_RELEASE_PERIODICALLY = "fetchLatestReleasePeriodically"
+        const val FETCH_LATEST_RELEASE_PERIODICALLY = "fetchLatestReleasePeriodically"
         private const val FETCH_LATEST_INTERVAL = 10L //Hours
     }
 

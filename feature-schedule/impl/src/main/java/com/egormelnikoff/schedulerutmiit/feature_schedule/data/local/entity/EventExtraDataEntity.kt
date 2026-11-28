@@ -24,9 +24,13 @@ internal data class EventExtraDataEntity(
     val eventId: Long,
     @ColumnInfo(name = "eventExtraScheduleId")
     val scheduleId: Long = 0,
+    @ColumnInfo(name = "eventName")
     val eventName: String?,
+    @ColumnInfo(name = "date")
     val date: LocalDate?,
+    @ColumnInfo(name = "comment")
     val comment: String = "",
+    @ColumnInfo(name = "tag")
     val tag: Int = 0
 )
 

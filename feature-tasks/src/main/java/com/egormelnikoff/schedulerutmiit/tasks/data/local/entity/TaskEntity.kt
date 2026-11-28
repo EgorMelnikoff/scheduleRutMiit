@@ -8,8 +8,9 @@ import androidx.room.PrimaryKey
     tableName = "Tasks"
 )
 internal data class TaskEntity(
-    @ColumnInfo("TaskId")
+    @ColumnInfo(name = "TaskId")
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
+    @ColumnInfo(name = "text")
     val text: String
 )
