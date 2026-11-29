@@ -4,4 +4,28 @@
     <string name="curriculum_nothing_found">Ничего не найдено</string>
     <string name="curriculum_number">Номер учебного плана</string>
     <string name="curriculum_search_advice">Для поиска используйте идентификационный номер учебного плана</string>
+    <string name="curriculum_list_search_hint">Код или название специальности</string>
+    <string name="curriculum_list_all_years">Все</string>
+    <string name="curriculum_detail_title">Учебный план</string>
+    <string name="curriculum_detail_cathedra">Кафедра</string>
+    <string name="curriculum_detail_lecturers">Преподаватели</string>
+    <plurals name="curriculum_detail_lecturers_count">
+        <item quantity="one">%1$d преподаватель</item>
+        <item quantity="few">%1$d преподавателя</item>
+        <item quantity="many">%1$d преподавателей</item>
+        <item quantity="other">%1$d преподавателей</item>
+    </plurals>
+    <plurals name="curriculum_detail_disciplines_count">
+        <item quantity="one">%1$d дисциплина</item>
+        <item quantity="few">%1$d дисциплины</item>
+        <item quantity="many">%1$d дисциплин</item>
+        <item quantity="other">%1$d дисциплин</item>
+    </plurals>
+    <string name="currivulum_favorites">Избранное</string>
+    <string name="curriculum_detail_lecturer_search_hint">Поиск преподавателя</string>
+    <string name="curriculum_detail_retry">Повторить</string>
+    <string name="curriculum_detail_plan_saved">Учебный план сохранён</string>
+    <string name="curriculum_detail_hours_format">%1$d ч</string>
+    <string name="curriculum_plan_specialty">Специальность</string>
+    <string name="curriculum_plan_enrollment_year">Год поступления</string>
 </resources>

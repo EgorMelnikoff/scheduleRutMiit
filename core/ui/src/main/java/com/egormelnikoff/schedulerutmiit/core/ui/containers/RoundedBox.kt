@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.core.ui.containers
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,7 @@ fun RoundedBox(
     title: String? = null,
     backgroundColor: Color = AppTheme.colors.secondaryContainer,
     shape: CornerBasedShape? = AppTheme.shapes.medium,
+    onClick: () -> Unit = {},
     content: @Composable () -> Unit
 ) {
     Column(
@@ -39,6 +41,9 @@ fun RoundedBox(
             modifier = Modifier
                 .let {
                     if (shape != null) it.clip(shape) else it
+                }
+                .clickable {
+                    onClick()
                 }
                 .background(backgroundColor)
         ) {

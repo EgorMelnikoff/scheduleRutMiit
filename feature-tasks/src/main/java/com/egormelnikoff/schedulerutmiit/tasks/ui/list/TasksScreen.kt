@@ -59,9 +59,7 @@ import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TasksScreen(
-    contentPadding: PaddingValues
-) {
+fun TasksScreen() {
     val taskViewModel = hiltViewModel<TaskViewModel>()
 
     val tasks by taskViewModel.tasks.collectAsStateWithLifecycle()
@@ -95,10 +93,10 @@ fun TasksScreen(
                 }
             }
         }
-    ) { internalPadding ->
+    ) { contentPadding ->
         Calendar(
             modifier = Modifier.padding(
-                top = internalPadding.calculateTopPadding()
+                top = contentPadding.calculateTopPadding()
             ),
             calendarState = tasksCalendarState,
             showCalendarDialog = false,

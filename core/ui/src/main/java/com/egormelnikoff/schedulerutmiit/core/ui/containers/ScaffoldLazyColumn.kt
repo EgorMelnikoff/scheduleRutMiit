@@ -15,6 +15,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
 fun ScaffoldLazyColumn(
+    modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
     background: Color = AppTheme.colors.background,
     horizontalSpacing: Dp = 16.dp,
@@ -22,11 +23,11 @@ fun ScaffoldLazyColumn(
     content: LazyListScope.() -> Unit,
 ) {
     LazyColumn(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(background),
         contentPadding = PaddingValues(
-            top = contentPadding.calculateTopPadding() + AppTheme.paddings.padding12,
+            top = contentPadding.calculateTopPadding() + AppTheme.paddings.padding4,
             bottom = contentPadding.calculateBottomPadding(),
             start = horizontalSpacing, end = horizontalSpacing
         ),

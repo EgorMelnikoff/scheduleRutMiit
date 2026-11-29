@@ -4,4 +4,24 @@
     <string name="curriculum_nothing_found">Nothing found</string>
     <string name="curriculum_number">Curriculum number</string>
     <string name="curriculum_search_advice">Please use the curriculum identification number to search</string>
+    <string name="curriculum_list_search_hint">Specialty code or name</string>
+    <string name="curriculum_list_all_years">All</string>
+    <string name="curriculum_detail_title">Curriculum</string>
+    <string name="curriculum_detail_cathedra">Cathedra</string>
+    <string name="curriculum_detail_lecturers">Lecturers</string>
+    <plurals name="curriculum_detail_lecturers_count">
+        <item quantity="one">%1$d lecturer</item>
+        <item quantity="other">%1$d lecturers</item>
+    </plurals>
+    <plurals name="curriculum_detail_disciplines_count">
+        <item quantity="one">%1$d discipline</item>
+        <item quantity="other">%1$d disciplines</item>
+    </plurals>
+    <string name="currivulum_favorites">Favorites</string>
+    <string name="curriculum_detail_lecturer_search_hint">Search lecturer</string>
+    <string name="curriculum_detail_retry">Retry</string>
+    <string name="curriculum_detail_plan_saved">Curriculum saved</string>
+    <string name="curriculum_detail_hours_format">%1$d h</string>
+    <string name="curriculum_plan_specialty">Specialty</string>
+    <string name="curriculum_plan_enrollment_year">Enrollment year</string>
 </resources>

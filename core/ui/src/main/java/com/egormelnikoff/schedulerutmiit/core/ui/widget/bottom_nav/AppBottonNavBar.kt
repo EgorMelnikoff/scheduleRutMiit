@@ -25,8 +25,8 @@ fun AppBottonNavBarWidget() {
     val scheduleIcon = AppTheme.icons.schedule
     val scheduleFillIcon = AppTheme.icons.scheduleFill
     val newsIcon = AppTheme.icons.news
-    val tasksIcon = AppTheme.icons.tasks
-    val tasksFillIcon = AppTheme.icons.tasksFill
+    val curriculumIcon = AppTheme.icons.person
+    val curriculumIconFill = AppTheme.icons.personFill
     val reviewIcon = AppTheme.icons.review
     val reviewFillIcon = AppTheme.icons.reviewFill
 
@@ -49,6 +49,20 @@ fun AppBottonNavBarWidget() {
                 }
             )
 
+            AppNavigationBarItem(
+                barItem = remember {
+                    BarItem(
+                        title = R.string.ui_curriculum,
+                        icon = curriculumIcon,
+                        selectedIcon = curriculumIconFill,
+                    )
+                },
+                isSelected = state.currentPage is Route.Page.CurriculumList,
+            ) {
+                viewModel.onAction(
+                    AppNavBarAction.OnNavigatePage(Route.Page.CurriculumList)
+                )
+            }
 
             AppNavigationBarItem(
                 barItem = remember {
@@ -58,7 +72,6 @@ fun AppBottonNavBarWidget() {
                         selectedIcon = newsIcon,
                     )
                 },
-                showBadge = state.updatesAvailable,
                 isSelected = state.currentPage is Route.Page.News,
             ) {
                 viewModel.onAction(
@@ -69,26 +82,12 @@ fun AppBottonNavBarWidget() {
             AppNavigationBarItem(
                 barItem = remember {
                     BarItem(
-                        title = R.string.ui_tasks,
-                        icon = tasksIcon,
-                        selectedIcon = tasksFillIcon,
-                    )
-                },
-                isSelected = state.currentPage is Route.Page.Tasks,
-            ) {
-                viewModel.onAction(
-                    AppNavBarAction.OnNavigatePage(Route.Page.Tasks)
-                )
-            }
-
-            AppNavigationBarItem(
-                barItem = remember {
-                    BarItem(
-                        title = R.string.ui_review,
+                        title = R.string.ui_menu,
                         icon = reviewIcon,
                         selectedIcon = reviewFillIcon,
                     )
                 },
+                showBadge = state.updatesAvailable,
                 isSelected = state.currentPage is Route.Page.Review
             ) {
                 viewModel.onAction(

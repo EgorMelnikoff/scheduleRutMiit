@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.devtoolsKsp)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -32,10 +33,13 @@ android {
 dependencies {
     implementation(projects.core.common)
     implementation(projects.core.ui)
+    implementation(projects.core.navigation)
     implementation(projects.core.network)
+    implementation(projects.featureSchedule.api)
 
     implementation(platform(libs.androidx.compose.bom))
 
+    implementation(libs.androidx.room.ktx)
     implementation(libs.hilt.android)
     implementation(libs.bundles.compose)
     implementation(libs.bundles.navigation)
@@ -45,4 +49,5 @@ dependencies {
     debugImplementation(libs.bundles.androidx.ui.debug)
 
     ksp(libs.hilt.android.compiler)
+    ksp(libs.androidx.room.compiler)
 }

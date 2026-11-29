@@ -148,6 +148,7 @@ fun AppCellScope.Custom(
 
 @Composable
 fun AppCellScope.Icon(
+    modifier: Modifier = Modifier,
     icon: ImageVector,
     iconSize: Dp = 24.dp,
     iconColor: Color = Color.Unspecified,
@@ -165,7 +166,7 @@ fun AppCellScope.Icon(
             }
         ) {
             Icon(
-                modifier = Modifier.size(iconSize),
+                modifier = modifier.size(iconSize),
                 imageVector = icon,
                 contentDescription = null,
                 tint = iconColor

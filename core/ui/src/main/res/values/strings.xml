@@ -17,8 +17,9 @@
     <string name="ui_not_specified">Not specified</string>
     <string name="ui_ok">OK</string>
     <string name="ui_ready">Ready</string>
-    <string name="ui_review">Review</string>
+    <string name="ui_menu">Menu</string>
     <string name="ui_schedule">Schedule</string>
+    <string name="ui_curriculum">Curriculum</string>
     <string name="ui_start_time">Start time</string>
     <string name="ui_tasks">Tasks</string>
     <string name="ui_time">Time</string>

@@ -28,7 +28,8 @@ import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsState
 import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.components.snackbar_host.AppSnackbarHost
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.bottom_nav.AppBottonNavBarWidget
-import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.CurriculumScreen
+import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailScreen
+import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_schedule.AddScheduleScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventScreen
@@ -124,8 +125,8 @@ fun PageHost(
                     )
                 }
 
-                entry<Route.Page.Tasks> {
-                    TasksScreen(
+                entry<Route.Page.CurriculumList> {
+                    CurriculumListScreen(
                         contentPadding = padding,
                     )
                 }
@@ -238,8 +239,11 @@ fun RootHost(
                 entry<Route.Dialog.SearchDialog> {
                     SearchScreen()
                 }
-                entry<Route.Dialog.CurriculumDialog> {
-                    CurriculumScreen()
+                entry<Route.Dialog.Tasks> {
+                    TasksScreen()
+                }
+                entry<Route.Dialog.CurriculumDetail> { curriculumDetail ->
+                    CurriculumDetailScreen(curriculumDetail)
                 }
                 entry<Route.Dialog.AddScheduleDialog> {
                     AddScheduleScreen()

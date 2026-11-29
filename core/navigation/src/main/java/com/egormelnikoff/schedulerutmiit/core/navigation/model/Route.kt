@@ -9,7 +9,7 @@ sealed interface Route : NavKey {
     sealed interface Page : Route {
         data object Review : Page
         data object Schedule : Page
-        data object Tasks : Page
+        data object CurriculumList : Page
         data object News : Page
     }
 
@@ -46,7 +46,12 @@ sealed interface Route : NavKey {
         ) : Dialog
 
         data object SearchDialog : Dialog
-        data object CurriculumDialog : Dialog
+
+        data object Tasks : Dialog
+
+        data class CurriculumDetail(
+            val curriculumId: Int
+        ) : Dialog
         data object AddScheduleDialog : Dialog
         data object AddTaskDialog : Dialog
     }

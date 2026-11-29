@@ -19,6 +19,9 @@ object Endpoints {
     const val NEWS_LIST_V2 = "/api/findArticleByName"
     const val NEWS_V2 = "/api/getArticle/{newsId}"
 
+    const val PLANS_LIST_V2 = "/api/sveden/eduPrograms"
+    const val PLAN_SEMESTERS_V2 = "/api/sveden/eduPlanItems/{planId}"
+    const val PLAN_LECTURERS_V2 = "/api/sveden/eduPlanPeople/{planId}"
 
     fun downloadUrl(
         isPerson: Boolean,
@@ -32,13 +35,10 @@ object Endpoints {
         }
     }
 
-    fun curriculumProfessorsUrl(id: String, page: Int) =
-        "${BASE_RUT_MIIT_URL}/edu/curriculum/$id/professors?page=$page"
-
     fun personImageUrl(personId: Int?, width: Int = 100) =
         "${BASE_MIIT_URL}/content/e$personId.jpg?id_fe=$personId&SWidth=$width"
 
-    fun picUrlWithHost(url: String): String {
+    fun urlWithHost(url: String): String {
         return "$BASE_MIIT_URL$url"
     }
 }

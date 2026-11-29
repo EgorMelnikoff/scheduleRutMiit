@@ -99,6 +99,10 @@ class AppIcons internal constructor() {
         @Composable get() = ImageVector.vectorResource(R.drawable.share)
     val split: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.split)
+    val star: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.star)
+    val starFill: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.star_fill)
     val sun: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.sun)
     val sync: ImageVector
@@ -117,6 +121,12 @@ class AppIcons internal constructor() {
         @Composable get() = ImageVector.vectorResource(R.drawable.visibility)
     val visibilityOff: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.visibility_off)
+    val openInNew: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.open_in_new)
+    val personFill: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.person_fill)
+    val pdf: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.pdf)
 }
 
 val LocalAppIcons = staticCompositionLocalOf { AppIcons() }

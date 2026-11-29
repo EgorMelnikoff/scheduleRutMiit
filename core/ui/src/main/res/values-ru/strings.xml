@@ -17,8 +17,9 @@
     <string name="ui_not_specified">Не указан</string>
     <string name="ui_ok">Хорошо</string>
     <string name="ui_ready">Готово</string>
-    <string name="ui_review">Обзор</string>
+    <string name="ui_menu">Меню</string>
     <string name="ui_schedule">Расписание</string>
+    <string name="ui_curriculum">Уч. план</string>
     <string name="ui_start_time">Время начала</string>
     <string name="ui_tasks">Задания</string>
     <string name="ui_time">Время</string>

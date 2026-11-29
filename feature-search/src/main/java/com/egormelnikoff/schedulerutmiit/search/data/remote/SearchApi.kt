@@ -1,8 +1,8 @@
 package com.egormelnikoff.schedulerutmiit.search.data.remote
 
 import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints
-import com.egormelnikoff.schedulerutmiit.search.data.remote.model.v2.GroupDtoV2
-import com.egormelnikoff.schedulerutmiit.search.data.remote.model.v2.PeopleDtoV2
+import com.egormelnikoff.schedulerutmiit.search.data.remote.model.GroupDtoV2
+import com.egormelnikoff.schedulerutmiit.search.data.remote.model.PeopleDtoV2
 import retrofit2.http.GET
 import retrofit2.http.Query
 

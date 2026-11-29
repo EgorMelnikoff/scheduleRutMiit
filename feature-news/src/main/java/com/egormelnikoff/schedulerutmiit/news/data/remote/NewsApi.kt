@@ -1,9 +1,9 @@
 package com.egormelnikoff.schedulerutmiit.news.data.remote
 
 import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints
-import com.egormelnikoff.schedulerutmiit.news.data.remote.dto.v2.NewsCategory
-import com.egormelnikoff.schedulerutmiit.news.data.remote.dto.v2.NewsDtoV2
-import com.egormelnikoff.schedulerutmiit.news.data.remote.dto.v2.NewsListDtoV2
+import com.egormelnikoff.schedulerutmiit.news.data.remote.dto.NewsCategory
+import com.egormelnikoff.schedulerutmiit.news.data.remote.dto.NewsDtoV2
+import com.egormelnikoff.schedulerutmiit.news.data.remote.dto.NewsListDtoV2
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query

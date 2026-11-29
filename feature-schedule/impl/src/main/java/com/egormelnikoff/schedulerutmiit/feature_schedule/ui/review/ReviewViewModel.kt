@@ -124,11 +124,11 @@ internal class ReviewViewModel @Inject constructor(
     }
 
     private fun onCurriculumClicked() {
-        appRouter.navigateTo(Route.Dialog.CurriculumDialog)
+        appRouter.navigateTo(Route.Page.CurriculumList)
     }
 
     private fun onTasksClicked() {
-        appRouter.navigateTo(Route.Page.Tasks)
+        appRouter.navigateTo(Route.Dialog.Tasks)
     }
 
     private fun onNewsCLicked() {
