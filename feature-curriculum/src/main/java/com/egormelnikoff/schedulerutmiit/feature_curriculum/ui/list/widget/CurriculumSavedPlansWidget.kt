@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldPaddingSide
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
@@ -23,14 +22,13 @@ internal fun CurriculumSavedPlansWidget(
 ) {
     ScaffoldLazyColumn(
         paddingValues = padding,
-        enabledSides = ScaffoldPaddingSide.Vertical
     ) {
         item {
             Text(
                 modifier = Modifier.padding(
                     top = AppTheme.paddings.padding4,
-                    start = AppTheme.paddings.padding20,
-                    end = AppTheme.paddings.padding20
+                    start = AppTheme.paddings.padding4,
+                    end = AppTheme.paddings.padding4
                 ),
                 text = stringResource(R.string.currivulum_favorites),
                 style = AppTheme.typography.titleSmall,

@@ -31,14 +31,14 @@ fun ScaffoldColumn(
             .fillMaxSize()
             .padding(
                 start = if (ScaffoldPaddingSide.Start in enabledSides) {
-                    0.dp
-                } else {
                     paddingValues.calculateStartPadding(layoutDirection)
+                } else {
+                    0.dp
                 },
                 end = if (ScaffoldPaddingSide.End in enabledSides) {
-                    0.dp
-                } else {
                     paddingValues.calculateEndPadding(layoutDirection)
+                } else {
+                    0.dp
                 },
             ),
         verticalArrangement = Arrangement.spacedBy(itemSpacing)
@@ -46,7 +46,9 @@ fun ScaffoldColumn(
         if (ScaffoldPaddingSide.Top in enabledSides) {
             SpacerHeight(paddingValues.calculateTopPadding() + AppTheme.paddings.padding12)
         }
+
         content.invoke(this)
+
         if (ScaffoldPaddingSide.Bottom in enabledSides) {
             SpacerHeight(paddingValues.calculateBottomPadding() + AppTheme.paddings.padding12)
         }

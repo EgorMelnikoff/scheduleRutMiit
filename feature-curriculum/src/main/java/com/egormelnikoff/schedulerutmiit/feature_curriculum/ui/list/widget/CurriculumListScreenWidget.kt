@@ -90,7 +90,7 @@ internal fun CurriculumListScreenWidget(
                 else -> {
                     CurriculumListContentWidget(
                         state = animatedState,
-                        padding = paddingValues,
+                        paddingValues = paddingValues,
                         onAction = onAction
                     )
                 }

@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
@@ -35,12 +36,11 @@ fun EmptyScreen(
             .padding(
                 start = AppTheme.paddings.padding32,
                 end = AppTheme.paddings.padding32,
-                top = paddingValues.calculateTopPadding(),
-                bottom = paddingValues.calculateBottomPadding()
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12, Alignment.CenterVertically)
     ) {
+        SpacerHeight(paddingValues.calculateTopPadding())
         imageVector?.let {
             Icon(
                 modifier = Modifier.size(100.dp),
@@ -71,5 +71,6 @@ fun EmptyScreen(
                 textAlign = TextAlign.Center
             )
         }
+        SpacerHeight(paddingValues.calculateBottomPadding())
     }
 }

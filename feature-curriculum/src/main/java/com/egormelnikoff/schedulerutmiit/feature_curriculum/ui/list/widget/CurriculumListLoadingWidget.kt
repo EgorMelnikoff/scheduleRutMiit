@@ -3,10 +3,8 @@ package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.widget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.AppShimmerCard
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.ShimmerBox
@@ -17,10 +15,10 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 fun CurriculumListLoadingWidget(
     paddingValues: PaddingValues
 ) {
-    ShimmerBox(
-        modifier = Modifier.padding(paddingValues)
-    ) { brush ->
-        ScaffoldColumn {
+    ShimmerBox { brush ->
+        ScaffoldColumn(
+            paddingValues = paddingValues
+        ) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8),
                 verticalAlignment = Alignment.CenterVertically
