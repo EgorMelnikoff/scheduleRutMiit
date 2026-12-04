@@ -57,6 +57,7 @@ fun AddTaskScreen() {
         header = {
             AppCenteredTopBar(
                 titleText = stringResource(R.string.tasks_create_task),
+                rounded = true,
                 navAction = {
                     addTaskViewModel.onBack()
                 }

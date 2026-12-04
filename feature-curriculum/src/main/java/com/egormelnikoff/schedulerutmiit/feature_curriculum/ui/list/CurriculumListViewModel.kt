@@ -47,7 +47,6 @@ internal class CurriculumListViewModel @Inject constructor(
 
     val uiState by uiStateDelegate(converter::toUiState)
 
-
     override fun onScreenInitialized() {
         viewModelScope.launch {
             state
@@ -68,8 +67,7 @@ internal class CurriculumListViewModel @Inject constructor(
                         updateState { copy(error = e.toAppError(), isLoading = false) }
                         null
                     }
-                }
-                .collect { plans ->
+                }.collect { plans ->
                     plans?.let(::applySearchResult)
                 }
         }

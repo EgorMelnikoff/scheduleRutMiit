@@ -12,6 +12,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -23,14 +24,7 @@ abstract class BaseViewModel<State, Action>(initialState: State) : ViewModel() {
     private var isInitialized = false
 
     private val _state = MutableStateFlow(initialState)
-
-    val state: StateFlow<State> by lazy {
-        _state.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = _state.value
-        )
-    }
+    val state = _state.asStateFlow()
 
     protected val screenState: State
         get() = _state.value
@@ -70,7 +64,7 @@ abstract class BaseViewModel<State, Action>(initialState: State) : ViewModel() {
 
 fun <ScreenState, UIState> BaseViewModel<ScreenState, *>.uiStateDelegate(
     converter: (ScreenState) -> UIState,
-    dispatcher: CoroutineDispatcher = Dispatchers.IO
+    dispatcher: CoroutineDispatcher = Dispatchers.Main.immediate
 ): ReadOnlyProperty<Any?, StateFlow<UIState>> {
     val uiStateFlow: StateFlow<UIState> = state
         .map(converter)

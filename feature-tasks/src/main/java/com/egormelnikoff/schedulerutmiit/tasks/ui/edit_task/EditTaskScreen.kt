@@ -53,6 +53,7 @@ fun EditTaskScreen(
                 header = {
                     AppCenteredTopBar(
                         titleText = stringResource(R.string.tasks_task),
+                        rounded = true,
                         navAction = {
                             editTaskViewModel.onBack()
                         }
