@@ -20,7 +20,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 fun ScaffoldColumn(
     modifier: Modifier = Modifier,
     paddingValues: PaddingValues = PaddingValues(0.dp),
-    disableHorizontalPadding: Boolean = false,
+    enabledSides: Set<ScaffoldPaddingSide> = ScaffoldPaddingSide.All,
     itemSpacing: Dp = AppTheme.paddings.padding12,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -30,14 +30,14 @@ fun ScaffoldColumn(
         modifier = modifier
             .fillMaxSize()
             .padding(
-                start = if (disableHorizontalPadding) {
+                start = if (ScaffoldPaddingSide.Start in enabledSides) {
                     0.dp
                 } else {
                     paddingValues.calculateStartPadding(
                         layoutDirection
                     )
                 },
-                end = if (disableHorizontalPadding) {
+                end = if (ScaffoldPaddingSide.End in enabledSides) {
                     0.dp
                 } else {
                     paddingValues.calculateEndPadding(layoutDirection)
@@ -45,8 +45,12 @@ fun ScaffoldColumn(
             ),
         verticalArrangement = Arrangement.spacedBy(itemSpacing)
     ) {
-        SpacerHeight(paddingValues.calculateTopPadding() + AppTheme.paddings.padding12)
+        if (ScaffoldPaddingSide.Top in enabledSides) {
+            SpacerHeight(paddingValues.calculateTopPadding() + AppTheme.paddings.padding12)
+        }
         content.invoke(this)
-        SpacerHeight(paddingValues.calculateBottomPadding())
+        if (ScaffoldPaddingSide.Bottom in enabledSides) {
+            SpacerHeight(paddingValues.calculateBottomPadding() + AppTheme.paddings.padding12)
+        }
     }
 }

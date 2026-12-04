@@ -17,6 +17,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AsyncImage
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldPaddingSide
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.search.R
@@ -33,7 +34,7 @@ internal fun SearchContentWidget(
 ) {
     ScaffoldLazyColumn(
         paddingValues = paddingValues,
-        disableHorizontalPadding = true,
+        enabledSides = ScaffoldPaddingSide.Vertical,
         itemSpacing = AppTheme.paddings.padding8,
     ) {
         if (state.groups.isNotEmpty() && (state.searchType == SearchType.ALL || state.searchType == SearchType.GROUPS)) {

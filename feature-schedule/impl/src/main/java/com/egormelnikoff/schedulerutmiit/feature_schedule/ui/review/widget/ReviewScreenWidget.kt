@@ -19,6 +19,7 @@ import com.egormelnikoff.schedulerutmiit.core.settings.api.model.AppSettings
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldPaddingSide
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.isDarkTheme
@@ -71,8 +72,7 @@ internal fun ReviewScreenWidget(
     ) { paddingValues ->
         ScaffoldLazyColumn(
             paddingValues = paddingValues,
-            disableHorizontalPadding = true,
-            disableTopPadding = true
+            enabledSides = setOf(ScaffoldPaddingSide.Bottom)
         ) {
             if (appSettings?.usedImageInReview == true) {
                 reviewImageWidget(reviewState)

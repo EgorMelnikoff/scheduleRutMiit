@@ -22,6 +22,7 @@ fun ScaffoldLazyStaggeredGrid(
     modifier: Modifier = Modifier,
     state: LazyStaggeredGridState = rememberLazyStaggeredGridState(),
     paddingValues: PaddingValues = PaddingValues(0.dp),
+    enabledSides: Set<ScaffoldPaddingSide> = ScaffoldPaddingSide.All,
     itemSpacing: Dp = AppTheme.paddings.padding12,
     content: LazyStaggeredGridScope.() -> Unit,
 ) {
@@ -33,10 +34,27 @@ fun ScaffoldLazyStaggeredGrid(
         verticalItemSpacing = itemSpacing,
         horizontalArrangement = Arrangement.spacedBy(itemSpacing),
         contentPadding = PaddingValues(
-            start = paddingValues.calculateStartPadding(layoutDirection),
-            end = paddingValues.calculateEndPadding(layoutDirection),
-            top = paddingValues.calculateTopPadding() + AppTheme.paddings.padding12,
-            bottom = paddingValues.calculateBottomPadding()
+            start = if (ScaffoldPaddingSide.Start in enabledSides) {
+                paddingValues.calculateStartPadding(layoutDirection)
+            } else {
+                0.dp
+            },
+            end =if (ScaffoldPaddingSide.End in enabledSides) {
+                paddingValues.calculateEndPadding(layoutDirection)
+            } else {
+                0.dp
+            },
+            top = if (ScaffoldPaddingSide.Top in enabledSides) {
+                paddingValues.calculateTopPadding() + AppTheme.paddings.padding12
+            } else {
+                0.dp
+            },
+
+            bottom = if (ScaffoldPaddingSide.Bottom in enabledSides) {
+                paddingValues.calculateBottomPadding() + AppTheme.paddings.padding12
+            } else {
+                0.dp
+            }
         ),
         state = state,
         content = content

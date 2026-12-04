@@ -19,8 +19,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 fun ScaffoldLazyColumn(
     modifier: Modifier = Modifier,
     paddingValues: PaddingValues = PaddingValues(0.dp),
-    disableHorizontalPadding: Boolean = false,
-    disableTopPadding: Boolean = false,
+    enabledSides: Set<ScaffoldPaddingSide> = ScaffoldPaddingSide.All,
     itemSpacing: Dp = AppTheme.paddings.padding12,
     content: LazyListScope.() -> Unit,
 ) {
@@ -29,27 +28,31 @@ fun ScaffoldLazyColumn(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .let {
-                if (disableTopPadding) {
-                    it
-                } else {
-                    it.padding(
+            .then(
+                if (ScaffoldPaddingSide.Top in enabledSides) {
+                    Modifier.padding(
                         top = paddingValues.calculateTopPadding() + AppTheme.paddings.padding12
                     )
+                } else {
+                    Modifier
                 }
-            },
+            ),
         contentPadding = PaddingValues(
-            start = if (disableHorizontalPadding) {
-                0.dp
-            } else {
+            start = if (ScaffoldPaddingSide.Start in enabledSides) {
                 paddingValues.calculateStartPadding(layoutDirection)
-            },
-            end = if (disableHorizontalPadding) {
-                0.dp
             } else {
-                paddingValues.calculateEndPadding(layoutDirection)
+                0.dp
             },
-            bottom = paddingValues.calculateBottomPadding()
+            end = if (ScaffoldPaddingSide.End in enabledSides) {
+                paddingValues.calculateEndPadding(layoutDirection)
+            } else {
+                0.dp
+            },
+            bottom = if (ScaffoldPaddingSide.Bottom in enabledSides) {
+                paddingValues.calculateBottomPadding() + AppTheme.paddings.padding12
+            } else {
+                0.dp
+            }
         ),
         verticalArrangement = Arrangement.spacedBy(itemSpacing),
         content = content
