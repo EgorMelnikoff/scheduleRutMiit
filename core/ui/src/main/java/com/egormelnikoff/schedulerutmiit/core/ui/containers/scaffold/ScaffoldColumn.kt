@@ -33,9 +33,7 @@ fun ScaffoldColumn(
                 start = if (ScaffoldPaddingSide.Start in enabledSides) {
                     0.dp
                 } else {
-                    paddingValues.calculateStartPadding(
-                        layoutDirection
-                    )
+                    paddingValues.calculateStartPadding(layoutDirection)
                 },
                 end = if (ScaffoldPaddingSide.End in enabledSides) {
                     0.dp

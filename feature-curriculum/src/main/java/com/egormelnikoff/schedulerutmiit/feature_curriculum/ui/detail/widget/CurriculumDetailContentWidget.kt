@@ -22,7 +22,7 @@ internal fun CurriculumDetailContentWidget(
     val uriHandler = LocalUriHandler.current
 
     ScaffoldLazyColumn(
-        paddingValues = paddingValues
+        paddingValues = paddingValues,
     ) {
         state.semesters.forEach { semester ->
             stickyHeader(
