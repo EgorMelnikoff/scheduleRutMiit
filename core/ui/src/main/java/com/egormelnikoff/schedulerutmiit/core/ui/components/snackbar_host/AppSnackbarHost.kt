@@ -89,17 +89,19 @@ fun AppSnackbarHost(
                 color = AppTheme.colors.primaryContainer
             )
 
-            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-                IconButton(
-                    onClick = {
-                        data.dismiss()
+            if (data.visuals.withDismissAction) {
+                CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+                    IconButton(
+                        onClick = {
+                            data.dismiss()
+                        }
+                    ) {
+                        Icon(
+                            imageVector = AppTheme.icons.clear,
+                            contentDescription = null,
+                            tint = AppTheme.colors.primaryContainer
+                        )
                     }
-                ) {
-                    Icon(
-                        imageVector = AppTheme.icons.clear,
-                        contentDescription = null,
-                        tint = AppTheme.colors.primaryContainer
-                    )
                 }
             }
         }

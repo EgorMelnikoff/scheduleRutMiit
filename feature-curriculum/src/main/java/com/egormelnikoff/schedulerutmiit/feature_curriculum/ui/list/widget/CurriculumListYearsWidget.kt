@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
@@ -38,7 +39,10 @@ internal fun CurriculumListYearsWidget(
         visible = state.years.size > 1
     ) {
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8),
+            contentPadding = PaddingValues(
+                horizontal = AppTheme.paddings.padding16
+            )
         ) {
             item {
                 AppFilterChip(

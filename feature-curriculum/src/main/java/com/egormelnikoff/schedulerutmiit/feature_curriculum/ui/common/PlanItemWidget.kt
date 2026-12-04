@@ -23,6 +23,9 @@ internal fun PlanItemWidget(
     onClick: () -> Unit
 ) {
     RoundedBox(
+        modifier = Modifier.padding(
+            horizontal = AppTheme.paddings.padding16
+        ),
         onClick = onClick,
         backgroundColor = AppTheme.colors.surface
     ) {
