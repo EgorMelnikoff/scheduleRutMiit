@@ -43,7 +43,7 @@ fun AppTextField(
                 focusedContainerColor = AppTheme.colors.background,
                 unfocusedContainerColor = AppTheme.colors.background,
 
-                focusedTextColor = AppTheme.colors.onSurface,
+                focusedTextColor = AppTheme.colors.onBackground,
                 unfocusedTextColor = AppTheme.colors.onSurface,
 
                 focusedIndicatorColor = AppTheme.colors.background,
