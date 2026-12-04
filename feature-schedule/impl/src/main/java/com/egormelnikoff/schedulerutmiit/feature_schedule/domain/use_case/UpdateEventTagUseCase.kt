@@ -24,11 +24,11 @@ internal class UpdateEventTagUseCase @Inject constructor(
             },
 
             onUpdate = { e, d ->
-                core.eventExtraDataSource.updateTag(e, d, tag)
+                core.eventRepos.updateTag(e, d, tag)
             },
 
             onCreate = { e, d ->
-                core.eventExtraDataSource.save(
+                core.eventRepos.saveExtra(
                     EventExtraData(
                         scheduleId = e.scheduleId,
                         eventId = e.id,

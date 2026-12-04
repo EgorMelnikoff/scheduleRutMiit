@@ -24,6 +24,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 @Composable
 fun GridGroup(
     modifier: Modifier = Modifier,
+    backgroundColor: Color = AppTheme.colors.surface,
     title: String? = null,
     titleColor: Color? = null,
     items: List<List<@Composable (Shape) -> Unit>>
@@ -37,7 +38,7 @@ fun GridGroup(
                 modifier = Modifier.padding(horizontal = AppTheme.paddings.padding4),
                 text = it,
                 style = AppTheme.typography.titleSmall,
-                color = titleColor ?: AppTheme.colors.onSecondaryContainer,
+                color = titleColor ?: AppTheme.colors.onPrimaryContainer,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -86,7 +87,7 @@ fun GridGroup(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(shape)
-                                .background(AppTheme.colors.secondaryContainer)
+                                .background(backgroundColor)
                         ) {
                             CompositionLocalProvider(
                                 LocalMinimumInteractiveComponentSize provides Dp.Unspecified
@@ -107,7 +108,7 @@ fun ColumnGroup(
     title: String? = null,
     titleColor: Color? = null,
     withBackground: Boolean = true,
-    backgroundColor: Color = AppTheme.colors.secondaryContainer,
+    backgroundColor: Color = AppTheme.colors.surface,
     items: List<@Composable () -> Unit>
 ) {
     if (items.isNotEmpty()) {
@@ -120,7 +121,7 @@ fun ColumnGroup(
                     modifier = Modifier.padding(horizontal = AppTheme.paddings.padding4),
                     text = it,
                     style = AppTheme.typography.titleSmall,
-                    color = titleColor ?: AppTheme.colors.onSecondaryContainer,
+                    color = titleColor ?: AppTheme.colors.onPrimaryContainer,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -178,6 +179,7 @@ fun ColumnGroup(
 fun RowGroup(
     title: String? = null,
     titleColor: Color? = null,
+    backgroundColor: Color = AppTheme.colors.surface,
     items: List<@Composable () -> Unit>
 ) {
     Column(
@@ -189,7 +191,7 @@ fun RowGroup(
                 modifier = Modifier.padding(horizontal = AppTheme.paddings.padding4),
                 text = it,
                 style = AppTheme.typography.titleSmall,
-                color = titleColor ?: AppTheme.colors.onSecondaryContainer,
+                color = titleColor ?: AppTheme.colors.onPrimaryContainer,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -225,7 +227,7 @@ fun RowGroup(
                     modifier = Modifier
                         .weight(1f)
                         .clip(shape)
-                        .background(AppTheme.colors.secondaryContainer)
+                        .background(backgroundColor)
                 ) {
                     itemData()
                 }

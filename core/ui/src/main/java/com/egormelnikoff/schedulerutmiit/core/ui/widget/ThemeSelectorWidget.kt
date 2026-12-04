@@ -2,11 +2,9 @@ package com.egormelnikoff.schedulerutmiit.core.ui.widget
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,14 +46,6 @@ fun ThemeSelectorWidget(
     AppButtonRow(
         selectedElement = currentTheme,
         elements = themes.entries.map { it.value.theme },
-        colors = SegmentedButtonDefaults.colors().copy(
-            activeContainerColor = AppTheme.colors.primary,
-            activeBorderColor = Color.Transparent,
-            activeContentColor = AppTheme.colors.onPrimary,
-            inactiveContainerColor = AppTheme.colors.background,
-            inactiveBorderColor = Color.Transparent,
-            inactiveContentColor = AppTheme.colors.onSecondaryContainer
-        ),
         onClick = { themeName ->
             setTheme(themeName)
         }

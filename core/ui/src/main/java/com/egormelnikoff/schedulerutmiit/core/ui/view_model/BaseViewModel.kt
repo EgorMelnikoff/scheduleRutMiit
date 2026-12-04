@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.core.ui.view_model
 
+import android.app.Notification
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.ViewModel
@@ -12,24 +13,24 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.properties.ReadOnlyProperty
 
-abstract class BaseViewModel<State, UiState, Action>(initialState: State) : ViewModel() {
+abstract class BaseViewModel<State, Action>(initialState: State) : ViewModel() {
     private var isInitialized = false
 
     private val _state = MutableStateFlow(initialState)
 
-    val state: StateFlow<UiState> by lazy {
-        _state
-            .map { it.toUiState() }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5000),
-                initialValue = _state.value.toUiState()
-            )
+    val state: StateFlow<State> by lazy {
+        _state.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = _state.value
+        )
     }
 
     protected val screenState: State
@@ -38,9 +39,6 @@ abstract class BaseViewModel<State, UiState, Action>(initialState: State) : View
     protected fun updateState(block: State.() -> State) {
         _state.update { it.block() }
     }
-
-    @Suppress("UNCHECKED_CAST")
-    protected open fun State.toUiState(): UiState = this as UiState
 
     fun initScreen() {
         if (!isInitialized) {
@@ -71,8 +69,24 @@ abstract class BaseViewModel<State, UiState, Action>(initialState: State) : View
     abstract fun onAction(action: Action)
 }
 
+fun <ScreenState, UIState> BaseViewModel<ScreenState, *>.uiStateDelegate(
+    converter: (ScreenState) -> UIState,
+    dispatcher: CoroutineDispatcher = Dispatchers.IO
+): ReadOnlyProperty<Any?, StateFlow<UIState>> {
+    val uiStateFlow: StateFlow<UIState> = state
+        .map(converter)
+        .flowOn(dispatcher)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000L),
+            initialValue = converter(state.value)
+        )
+
+    return ReadOnlyProperty { _, _ -> uiStateFlow }
+}
+
 @Composable
-fun BaseViewModel<*, *, *>.Initialize() {
+fun BaseViewModel<*, *>.Initialize() {
     LaunchedEffect(this) {
         initScreen()
     }

@@ -3,4 +3,5 @@
     <string name="news_error">Ошибка</string>
     <string name="news_repeat">Повторить</string>
     <string name="news_retry">Повторить</string>
+    <string name="news_title">Новости</string>
 </resources>

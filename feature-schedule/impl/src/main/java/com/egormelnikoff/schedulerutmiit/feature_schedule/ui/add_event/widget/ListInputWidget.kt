@@ -43,7 +43,7 @@ internal fun <T> ListInputWidget(
                 modifier = Modifier.weight(1f),
                 text = title,
                 style = AppTheme.typography.titleSmall,
-                color = AppTheme.colors.onSecondaryContainer,
+                color = AppTheme.colors.onPrimaryContainer,
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1
             )

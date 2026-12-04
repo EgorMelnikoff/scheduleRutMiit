@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -33,6 +32,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.pull_to_refresh.AppPullToRefreshBox
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.AnimatedAlert
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -63,9 +63,8 @@ internal fun ScheduleContentWidget(
         onAction(ScheduleAction.OnCancelRefresh)
     }
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        topBar = {
+    AppScaffold(
+        header = {
             ScheduleHeaderWidget(
                 namedSchedule = namedSchedule,
                 scheduleTypeName = scheduleVo.schedule.timetableType.typeName,
@@ -73,12 +72,12 @@ internal fun ScheduleContentWidget(
                 onAction = onAction
             )
         }
-    ) { padding ->
+    ) { paddingValues ->
         if (scheduleCalendarState != null) {
             AppPullToRefreshBox(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(top = padding.calculateTopPadding()),
+                    .padding(top = paddingValues.calculateTopPadding()),
                 onRefresh = {
                     onAction(ScheduleAction.OnP2R)
                 },
@@ -189,7 +188,7 @@ internal fun ScheduleContentWidget(
                 title = "¯\\_(ツ)_/¯",
                 subtitle = stringResource(R.string.schedule_empty_here),
                 isBoldTitle = false,
-                paddingBottom = contentPadding.calculateBottomPadding()
+                paddingValues = paddingValues
             )
         }
     }

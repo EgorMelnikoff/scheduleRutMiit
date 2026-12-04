@@ -12,61 +12,76 @@ data class Theme(
 data class ColorTheme(
     val primary: Color,
     val onPrimary: Color,
-    val background: Color,
-    val onBackground: Color,
-    val primaryContainer: Color,
-    val onPrimaryContainer: Color,
-    val secondaryContainer: Color,
-    val onSecondaryContainer: Color,
-    val outline: Color,
-    val error: Color
+    val floor0: Color,
+    val onFloor0: Color,
+    val floor1: Color,
+    val onFloor1: Color,
+    val floor2: Color,
+    val onFloor2: Color,
+    val error: Color,
+    val onError: Color,
+    val warning: Color,
+    val onWarning: Color,
+    val success: Color,
+    val onSuccess: Color,
+    val outline: Color
 )
 
-val amoledColorScheme = ColorTheme(
-    primary = Blue,
-    background = Black,
-    outline = LightGrey.copy(alpha = 0.5f),
-    onPrimary = White,
-    onBackground = White,
-    primaryContainer = NeutralPrimaryContainerDark,
-    onPrimaryContainer = Grey,
-    secondaryContainer = DarkGrey,
-    onSecondaryContainer = LightGrey,
-    error = Red
+internal fun createColorTheme(primaryColor: Color) = Theme(
+    animation = animation,
+    light = createLightColorTheme(primaryColor = primaryColor),
+    dark = createDarkColorTheme(primaryColor = primaryColor)
 )
 
 fun createLightColorTheme(
     primaryColor: Color,
-    backgroundColor: Color,
-    primaryContainerColor: Color,
-    secondaryContainerColor: Color
+    floor0Color: Color = Floor0Light,
+    floor1Color: Color = Floor1Light,
+    floor2Color: Color = Floor2Light
 ) = ColorTheme(
     primary = primaryColor,
     onPrimary = White,
-    background = backgroundColor,
-    onBackground = Black,
-    primaryContainer = primaryContainerColor,
-    onPrimaryContainer = Grey,
-    secondaryContainer = secondaryContainerColor,
-    onSecondaryContainer = Grey,
-    outline = LightGrey.copy(alpha = 0.7f),
-    error = Red
+    floor0 = floor0Color,
+    onFloor0 = Black,
+    floor1 = floor1Color,
+    onFloor1 = Grey,
+    floor2 = floor2Color,
+    onFloor2 = Grey,
+    error = Red,
+    onError = White,
+    warning = Yellow,
+    onWarning = Black,
+    success = Green,
+    onSuccess = White,
+    outline = LightGrey.copy(alpha = 0.7f)
 )
 
 fun createDarkColorTheme(
     primaryColor: Color,
-    backgroundColor: Color,
-    primaryContainerColor: Color,
-    secondaryContainerColor: Color
+    floor0Color: Color = Floor0Dark,
+    floor1Color: Color = Floor1Dark,
+    floor2Color: Color = Floor2Dark
 ) = ColorTheme(
     primary = primaryColor,
-    background = backgroundColor,
-    outline = LightGrey.copy(alpha = 0.5f),
     onPrimary = White,
-    onBackground = White,
-    primaryContainer = primaryContainerColor,
-    onPrimaryContainer = Grey,
-    secondaryContainer = secondaryContainerColor,
-    onSecondaryContainer = LightGrey,
-    error = Red
+    floor0 = floor0Color,
+    onFloor0 = White,
+    floor1 = floor1Color,
+    onFloor1 = LightGrey,
+    floor2 = floor2Color,
+    onFloor2 = LightGrey,
+    error = Red,
+    onError = White,
+    warning = Yellow,
+    onWarning = Black,
+    success = Green,
+    onSuccess = White,
+    outline = LightGrey.copy(alpha = 0.5f)
+)
+
+fun createAmoledColorTheme(primaryColor: Color) = createDarkColorTheme(
+    primaryColor = primaryColor,
+    floor0Color = Black,
+    floor1Color = Floor0Dark,
+    floor2Color = Black
 )

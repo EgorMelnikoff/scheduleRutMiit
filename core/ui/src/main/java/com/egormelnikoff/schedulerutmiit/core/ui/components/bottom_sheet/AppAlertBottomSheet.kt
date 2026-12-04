@@ -51,7 +51,7 @@ fun AppAlertBottomSheet(
         Text(
             text = dialogText,
             textAlign = TextAlign.Center,
-            color = AppTheme.colors.onSecondaryContainer,
+            color = AppTheme.colors.onPrimaryContainer,
             style = AppTheme.typography.bodyLarge,
         )
 

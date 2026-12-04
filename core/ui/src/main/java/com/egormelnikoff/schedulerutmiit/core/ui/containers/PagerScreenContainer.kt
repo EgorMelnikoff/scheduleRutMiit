@@ -126,7 +126,7 @@ fun PagerScreenContainer(
 
                         val color by animateColorAsState(
                             targetValue = if (isSelected) AppTheme.colors.onBackground
-                            else AppTheme.colors.onSecondaryContainer,
+                            else AppTheme.colors.onPrimaryContainer,
                             label = "color"
                         )
 

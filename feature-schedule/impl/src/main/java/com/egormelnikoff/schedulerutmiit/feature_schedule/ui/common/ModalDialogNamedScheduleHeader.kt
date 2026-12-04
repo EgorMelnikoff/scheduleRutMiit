@@ -64,7 +64,7 @@ internal fun ModalDialogNamedScheduleHeader(
                                     )
                                 }",
                         style = AppTheme.typography.bodyMedium,
-                        color = AppTheme.colors.onSecondaryContainer,
+                        color = AppTheme.colors.onPrimaryContainer,
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1
                     )
@@ -74,7 +74,7 @@ internal fun ModalDialogNamedScheduleHeader(
                     Text(
                         text = schedule.timetableType.typeName,
                         style = AppTheme.typography.bodyMedium,
-                        color = AppTheme.colors.onSecondaryContainer,
+                        color = AppTheme.colors.onPrimaryContainer,
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 2
                     )
@@ -87,10 +87,6 @@ internal fun ModalDialogNamedScheduleHeader(
                     onDismiss()
                     onOpenRenameDialog()
                 },
-                colors = IconButtonDefaults.iconButtonColors().copy(
-                    containerColor = AppTheme.colors.secondaryContainer,
-                    contentColor = AppTheme.colors.onBackground
-                ),
                 icon = AppTheme.icons.edit,
                 contentDescription = stringResource(R.string.schedule_rename)
             )
@@ -102,7 +98,7 @@ internal fun ModalDialogNamedScheduleHeader(
                 },
                 colors = IconButtonDefaults.iconButtonColors().copy(
                     containerColor = AppTheme.colors.error,
-                    contentColor = AppTheme.colors.onPrimary
+                    contentColor = AppTheme.semanticColors.onError
                 ),
                 icon = AppTheme.icons.delete,
                 contentDescription = stringResource(R.string.schedule_delete)

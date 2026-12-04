@@ -1,13 +1,13 @@
 package com.egormelnikoff.schedulerutmiit.app.work
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.work.WorkManager
 import com.egormelnikoff.schedulerutmiit.core.settings.data.work.LatestReleaseWorkScheduler
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.work.ScheduleWorkScheduler
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
-import androidx.core.content.edit
 
 @Singleton
 class LegacyWorkerMigration @Inject constructor(

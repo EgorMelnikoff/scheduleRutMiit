@@ -3,4 +3,5 @@
     <string name="news_error">Error</string>
     <string name="news_repeat">Repeat</string>
     <string name="news_retry">Retry</string>
+    <string name="news_title">News</string>
 </resources>

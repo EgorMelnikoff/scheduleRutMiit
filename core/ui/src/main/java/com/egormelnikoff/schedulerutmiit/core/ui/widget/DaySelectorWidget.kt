@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.common.extension.getFirstDayOfWeek
 import com.egormelnikoff.schedulerutmiit.core.ui.R
+import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppFilterChip
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -49,6 +50,7 @@ fun DaySelector(
                         LocalLocale.current.platformLocale
                     ) ?: stringResource(R.string.ui_not_specified),
                     imageVector = null,
+                    style = AppChipStyle.FLOOR_1,
                     selected = currentDate.dayOfWeek == dateEvent?.dayOfWeek,
                     onClick = {
                         onSelectDateEvent(currentDate)

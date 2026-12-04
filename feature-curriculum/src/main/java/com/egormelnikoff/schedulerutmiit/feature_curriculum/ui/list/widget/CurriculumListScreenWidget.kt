@@ -4,16 +4,16 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.common.error.getMessage
+import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.curriculum.R
@@ -21,6 +21,7 @@ import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListAction
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListUiState
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CurriculumListScreenWidget(
     state: CurriculumListUiState,
@@ -28,20 +29,21 @@ internal fun CurriculumListScreenWidget(
     contentPadding: PaddingValues,
     onAction: (CurriculumListAction) -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .padding(
-                start = AppTheme.paddings.padding8,
-                end = AppTheme.paddings.padding8,
-                top = contentPadding.calculateTopPadding() + AppTheme.paddings.padding16
-            ),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
-    ) {
-        SearchInputWidget(
-            state = state,
-            onAction = onAction
-        )
-
+    AppScaffold(
+        contentPadding = contentPadding,
+        header = {
+            AppCenteredTopBar(
+                titleText = stringResource(R.string.curriculum_list_title),
+                rounded = true,
+                bottomLevel = {
+                    SearchInputWidget(
+                        state = state,
+                        onAction = onAction
+                    )
+                }
+            )
+        }
+    ) { paddingValues ->
         AnimatedContent(
             modifier = Modifier.fillMaxSize(),
             targetState = state,
@@ -52,12 +54,13 @@ internal fun CurriculumListScreenWidget(
             when {
                 animatedState.isLoading -> {
                     CurriculumListLoadingWidget(
-                        contentPadding = contentPadding
+                        paddingValues = paddingValues
                     )
                 }
 
                 animatedState.error != null -> {
                     EmptyScreen(
+                        paddingValues = paddingValues,
                         subtitle = animatedState.error.getMessage(LocalContext.current)
                     )
                 }
@@ -65,6 +68,7 @@ internal fun CurriculumListScreenWidget(
                 animatedState.isEmptyQuery && savedPlans.isEmpty() -> {
                     EmptyScreen(
                         imageVector = AppTheme.icons.search,
+                        paddingValues = paddingValues,
                         subtitle = stringResource(R.string.curriculum_enter_your_query)
                     )
                 }
@@ -72,20 +76,21 @@ internal fun CurriculumListScreenWidget(
                 animatedState.isEmptyQuery -> {
                     CurriculumSavedPlansWidget(
                         savedPlans = savedPlans,
-                        contentPadding = contentPadding,
+                        padding = paddingValues,
                         onAction = onAction
                     )
                 }
 
                 animatedState.plansList.isEmpty() ->
                     EmptyScreen(
+                        paddingValues = paddingValues,
                         subtitle = stringResource(R.string.curriculum_nothing_found)
                     )
 
                 else -> {
                     CurriculumListContentWidget(
                         state = animatedState,
-                        contentPadding = contentPadding,
+                        padding = paddingValues,
                         onAction = onAction
                     )
                 }

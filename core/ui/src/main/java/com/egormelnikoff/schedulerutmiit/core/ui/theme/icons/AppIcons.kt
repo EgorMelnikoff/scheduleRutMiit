@@ -11,8 +11,6 @@ import com.egormelnikoff.schedulerutmiit.core.ui.R
 class AppIcons internal constructor() {
     val add: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.add)
-    val alert: ImageVector
-        @Composable get() = ImageVector.vectorResource(R.drawable.alert)
     val back: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.back)
     val calendar: ImageVector
@@ -45,8 +43,6 @@ class AppIcons internal constructor() {
         @Composable get() = ImageVector.vectorResource(R.drawable.group)
     val history: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.history)
-    val info: ImageVector
-        @Composable get() = ImageVector.vectorResource(R.drawable.info)
     val left: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.left)
     val list: ImageVector
@@ -127,6 +123,16 @@ class AppIcons internal constructor() {
         @Composable get() = ImageVector.vectorResource(R.drawable.person_fill)
     val pdf: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.pdf)
+
+    val error: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.error)
+    val warning: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.warning)
+    val info: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.info)
+    val success: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.success)
 }
+
 
 val LocalAppIcons = staticCompositionLocalOf { AppIcons() }

@@ -1,37 +1,66 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event
 
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.EventExtraData
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import java.time.LocalDate
 
-internal sealed interface EventState {
-    data object Loading : EventState
+internal data class EventState(
+    val mode: Mode = Mode.Loading,
+    val event: Event? = null,
+    val date: LocalDate? = null,
+    val schedule: Schedule? = null,
+    val eventExtraData: EventExtraData? = null,
 
-    data class Loaded(
-        val event: Event,
-        val schedule: Schedule,
-        val comment: String,
-        val tag: Int,
+    val showDeleteDialog: Boolean = false,
+    val showHideDialog: Boolean = false,
+    val showActionsDialog: Boolean = false
+) {
+    fun toContent(
+        event: Event,
+        eventExtraData: EventExtraData?,
+        schedule: Schedule,
+        date: LocalDate?
+    ) = copy(
+        event = event,
+        eventExtraData = eventExtraData,
+        schedule = schedule,
+        mode = Mode.Content,
+        date = date
+    )
 
-        val showDeleteDialog: Boolean = false,
-        val showHideDialog: Boolean = false,
-        val showActionsDialog: Boolean = false
-    ) : EventState {
-        fun showDeleteDialog(showDeleteDialog: Boolean) = if (showDeleteDialog) copy(
+    fun showDeleteDialog(showDeleteDialog: Boolean) = if (showDeleteDialog) {
+        copy(
             showDeleteDialog = true,
             showHideDialog = false,
             showActionsDialog = false
-        ) else copy(showDeleteDialog = false)
+        )
+    } else {
+        copy(showDeleteDialog = false)
+    }
 
-        fun showHideDialog(showHideDialog: Boolean) = if (showHideDialog) copy(
+    fun showHideDialog(showHideDialog: Boolean) = if (showHideDialog) {
+        copy(
             showHideDialog = true,
             showDeleteDialog = false,
             showActionsDialog = false
-        ) else copy(showHideDialog = false)
+        )
+    } else {
+        copy(showHideDialog = false)
+    }
 
-        fun showActionsDialog(showActionsDialog: Boolean) = if (showActionsDialog) copy(
+    fun showActionsDialog(showActionsDialog: Boolean) = if (showActionsDialog) {
+        copy(
             showActionsDialog = true,
             showDeleteDialog = false,
             showHideDialog = false
-        ) else copy(showActionsDialog = false)
+        )
+    } else {
+        copy(showActionsDialog = false)
+    }
+
+    sealed interface Mode {
+        data object Loading : Mode
+        data object Content : Mode
     }
 }

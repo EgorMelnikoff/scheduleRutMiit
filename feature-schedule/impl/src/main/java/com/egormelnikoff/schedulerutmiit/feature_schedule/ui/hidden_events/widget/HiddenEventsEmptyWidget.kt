@@ -8,7 +8,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 
 internal fun LazyListScope.hiddenEventsEmptyWidget(
-    contentPadding: PaddingValues
+    paddingValues: PaddingValues
 ) {
     item {
         EmptyScreen(
@@ -16,7 +16,7 @@ internal fun LazyListScope.hiddenEventsEmptyWidget(
             title = "¯\\_(ツ)_/¯",
             subtitle = stringResource(R.string.schedule_empty_here),
             isBoldTitle = false,
-            paddingBottom = contentPadding.calculateBottomPadding()
+            paddingValues = paddingValues
         )
     }
 }

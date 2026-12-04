@@ -17,7 +17,7 @@ fun CurriculumListScreen(
 ) {
     val viewModel = hiltViewModel<CurriculumListViewModel>()
     viewModel.Initialize()
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
     val savedPlans by viewModel.savedPlans.collectAsStateWithLifecycle()
 
     val snackBarHostState = remember { SnackbarHostState() }

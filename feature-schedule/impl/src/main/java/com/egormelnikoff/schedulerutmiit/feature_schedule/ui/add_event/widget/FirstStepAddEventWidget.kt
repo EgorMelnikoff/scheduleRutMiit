@@ -18,8 +18,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppFilterChip
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
+import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFieldStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
@@ -44,6 +46,7 @@ internal fun FirstStepAddEventWidget(
         AppTextField(
             modifier = Modifier.fillMaxWidth(),
             value = state.editForm.name,
+            style = AppTextFieldStyle.FLOOR_1,
             placeholderText = stringResource(R.string.schedule_class_name),
             keyboardOptions = KeyboardOptions(
                 autoCorrectEnabled = false,
@@ -68,6 +71,7 @@ internal fun FirstStepAddEventWidget(
                         title = type
                             ?: stringResource(R.string.schedule_not_specified),
                         imageVector = null,
+                        style = AppChipStyle.FLOOR_1,
                         selected = type == state.editForm.type,
                         onClick = {
                             onAction(AddEventAction.OnTypeChanged(type))

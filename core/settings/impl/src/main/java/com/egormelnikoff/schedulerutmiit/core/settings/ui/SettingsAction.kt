@@ -20,6 +20,7 @@ sealed interface SettingsAction {
     data class OnSetSchedulesDeletable(val isDeletable: Boolean) : SettingsAction
     data class OnSetEventExtraPolicy(val eventExtraPolicy: EventExtraPolicy) : SettingsAction
     data object OnSkipWelcomePage : SettingsAction
+    data object OnBackClicked : SettingsAction
     data class OnSetActiveDialog(val activeDialog: SettingsDialog?) : SettingsAction
     data class OnShowImportDialog(val show: Boolean) : SettingsAction
 }

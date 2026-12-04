@@ -39,7 +39,7 @@ internal fun LazyListScope.reviewServicesWidget(
                                     Icon(
                                         icon = AppTheme.icons.news,
                                         iconSize = 16.dp,
-                                        iconColor = AppTheme.colors.onSecondaryContainer
+                                        iconColor = AppTheme.colors.onPrimaryContainer
                                     )
                                 },
                                 center = {
@@ -57,12 +57,12 @@ internal fun LazyListScope.reviewServicesWidget(
                                     Icon(
                                         icon = AppTheme.icons.person,
                                         iconSize = 16.dp,
-                                        iconColor = AppTheme.colors.onSecondaryContainer
+                                        iconColor = AppTheme.colors.onPrimaryContainer
                                     )
                                 },
                                 center = {
                                     TextBlock(
-                                        text = stringResource(R.string.schedule_curriculum),
+                                        text = stringResource(R.string.schedule_curriculum_list),
                                     )
                                 },
                                 onClick = {
@@ -75,7 +75,7 @@ internal fun LazyListScope.reviewServicesWidget(
                                     Icon(
                                         icon = AppTheme.icons.tasks,
                                         iconSize = 16.dp,
-                                        iconColor = AppTheme.colors.onSecondaryContainer
+                                        iconColor = AppTheme.colors.onPrimaryContainer
                                     )
                                 },
                                 center = {

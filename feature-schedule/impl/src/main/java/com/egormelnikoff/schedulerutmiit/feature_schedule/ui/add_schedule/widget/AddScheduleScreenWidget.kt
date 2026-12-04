@@ -1,19 +1,20 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_schedule.widget
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.bottom_sheet.BottomSheetDateRangePicker
-import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ScaffoldLazyColumn
+import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_schedule.AddScheduleAction
@@ -28,19 +29,31 @@ internal fun AddScheduleScreenWidget(
 ) {
     val focusManager = LocalFocusManager.current
 
-    Scaffold(
-        topBar = {
-            AppTopBar(
+    AppScaffold(
+        header = {
+            AppCenteredTopBar(
                 titleText = stringResource(R.string.schedule_create_schedule),
+                rounded = true,
                 navAction = {
                     onAction(AddScheduleAction.OnShowBackDialog(true))
                 }
             )
+        },
+        footer = {
+            AppButton(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = AppTheme.paddings.padding16),
+                buttonTitle = stringResource(R.string.schedule_create),
+                enabled = addScheduleState.isButtonEnabled,
+                onClick = {
+                    onAction(AddScheduleAction.OnSaveClicked)
+                }
+            )
         }
-    ) { contentPadding ->
+    ) { paddingValues ->
         ScaffoldLazyColumn(
-            contentPadding = contentPadding,
-            itemSpacing = 12.dp
+            paddingValues = paddingValues
         ) {
             item {
                 AddScheduleInfoWidget(
@@ -54,17 +67,6 @@ internal fun AddScheduleScreenWidget(
                 AddScheduleTypeWidget(
                     addScheduleState = addScheduleState,
                     onAction = onAction
-                )
-            }
-
-            item {
-                AppButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    buttonTitle = stringResource(R.string.schedule_create),
-                    enabled = addScheduleState.isButtonEnabled,
-                    onClick = {
-                        onAction(AddScheduleAction.OnSaveClicked)
-                    }
                 )
             }
         }

@@ -8,8 +8,9 @@ import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendErrorEvent
-import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendInfoEvent
+import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
+import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.repos.CurriculumRepos
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.use_case.LoadCurriculumDetailUseCase
@@ -31,18 +32,17 @@ internal class CurriculumDetailViewModel @AssistedInject constructor(
     private val curriculumRepos: CurriculumRepos,
     private val fetchScheduleCache: FetchScheduleCache,
     private val loadCurriculumDetailUseCase: LoadCurriculumDetailUseCase,
-    private val curriculumDetailUiStateConverter: CurriculumDetailUiStateConverter,
+    private val converter: CurriculumDetailUiStateConverter,
     private val appRouter: AppRouter,
     @Assisted
     private val curriculumId: Int
-) : BaseViewModel<CurriculumDetailState, CurriculumDetailUiState, CurriculumDetailAction>(
+) : BaseViewModel<CurriculumDetailState, CurriculumDetailAction>(
     CurriculumDetailState(curriculumId = curriculumId)
 ) {
     private val _uiEventFlow = MutableSharedFlow<UiEvent>()
     val uiEvent = _uiEventFlow.asSharedFlow()
 
-    override fun CurriculumDetailState.toUiState(): CurriculumDetailUiState =
-        curriculumDetailUiStateConverter.toUiState(this)
+    val uiState by uiStateDelegate(converter::toUiState)
 
     override fun onScreenInitialized() {
         loadPlan()
@@ -106,9 +106,9 @@ internal class CurriculumDetailViewModel @AssistedInject constructor(
                 curriculumRepos.deleteSavedPlanById(plan.idEduPlan)
             } else {
                 curriculumRepos.savePlan(plan)
-                _uiEventFlow.sendInfoEvent(
-                    UiEvent.InfoMessage(
-                        UiText.StringResource(R.string.curriculum_detail_plan_saved)
+                _uiEventFlow.sendEvent(
+                    UiEvent.SuccessMessage(
+                        UiText.Resource(R.string.curriculum_detail_plan_saved)
                     )
                 )
             }

@@ -8,11 +8,11 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
-import androidx.compose.material3.SelectableChipColors
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -24,21 +24,36 @@ fun AppFilterChip(
     title: String,
     imageVector: ImageVector? = null,
     selected: Boolean = false,
-    border: BorderStroke? = null,
-    colors: SelectableChipColors? = null,
+    hasBorder: Boolean = false,
+    style: AppChipStyle = AppChipStyle.FLOOR_0,
     onClick: ((Boolean) -> Unit)? = null
 ) {
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
         FilterChip(
-            border = border,
-            colors = colors ?: FilterChipDefaults.filterChipColors(
-                containerColor = AppTheme.colors.secondaryContainer,
-                labelColor = AppTheme.colors.onSecondaryContainer,
-                iconColor = AppTheme.colors.onSecondaryContainer,
+            border = if (hasBorder){
+                BorderStroke(
+                    0.5.dp,
+                    AppTheme.colors.outline
+                )
+            } else {
+                null
+            },
+            colors = FilterChipDefaults.filterChipColors(
+                containerColor = when (style) {
+                    AppChipStyle.FLOOR_0 -> AppTheme.colors.background
+                    AppChipStyle.FLOOR_1 -> AppTheme.colors.surface
+                    AppChipStyle.FLOOR_1_UNSPECIFIED -> Color.Unspecified
+                },
+                labelColor = AppTheme.colors.onPrimaryContainer,
+                iconColor = AppTheme.colors.onPrimaryContainer,
 
                 selectedContainerColor = AppTheme.colors.primary,
                 selectedLabelColor = AppTheme.colors.onPrimary,
                 selectedLeadingIconColor = AppTheme.colors.onPrimary,
+
+                disabledContainerColor = Color.Transparent,
+                disabledLabelColor = AppTheme.colors.onBackground,
+                disabledLeadingIconColor = AppTheme.colors.onBackground,
             ),
             onClick = onClick?.let {
                 { onClick(!selected) }

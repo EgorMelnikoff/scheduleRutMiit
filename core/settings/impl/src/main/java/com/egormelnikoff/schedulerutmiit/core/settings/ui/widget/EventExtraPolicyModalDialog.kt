@@ -44,7 +44,7 @@ fun EventExtraPolicyModalDialog(
                                     EventExtraPolicy.DEFAULT -> AppTheme.icons.split
                                 },
                                 iconSize = 20.dp,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         center = {
@@ -67,7 +67,7 @@ fun EventExtraPolicyModalDialog(
                                         },
                                         maxLines = 2,
                                         typography = AppTheme.typography.bodyMedium,
-                                        color = AppTheme.colors.onSecondaryContainer,
+                                        color = AppTheme.colors.onPrimaryContainer,
                                     )
                                 }
                             )

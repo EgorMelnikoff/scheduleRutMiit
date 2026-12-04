@@ -1,89 +1,75 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.widget
 
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ScaffoldLazyColumn
-import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.LoadingScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventAction
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventState
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.eventStateMock
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventUiState
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.eventUiStateMock
 
 @Composable
 internal fun EventScreenWidget(
-    eventState: EventState,
+    state: EventUiState,
     onAction: (EventAction) -> Unit,
 ) {
-    when (eventState) {
-        is EventState.Loading -> LoadingScreen()
-        is EventState.Loaded -> {
-            Scaffold(
-                modifier = Modifier.imePadding(),
-                topBar = {
+    when {
+        state.mode is EventUiState.Mode.Loading
+                || state.event == null
+                || state.schedule == null -> {
+            LoadingScreen()
+        }
+
+        state.mode is EventUiState.Mode.Content -> {
+            AppScaffold(
+                header = {
                     EventHeaderWidget(
-                        eventState = eventState,
+                        state = state,
                         onAction = onAction
                     )
                 }
-            ) { contentPadding ->
+            ) { paddingValues ->
                 ScaffoldLazyColumn(
-                    contentPadding = contentPadding,
-                    horizontalSpacing = 0.dp,
-                    itemSpacing = 12.dp
+                    paddingValues = paddingValues,
                 ) {
-                    item {
-                        EventNameWidget(
-                            modifier = Modifier.padding(
-                                bottom = AppTheme.paddings.padding8
-                            ),
-                            timetableType = eventState.schedule.timetableType,
-                            event = eventState.event,
-                            horizontalPadding = 16.dp
-                        )
-                    }
-                    eventGroupsWidget(eventState, onAction)
+                    eventGroupsWidget(state.event, onAction)
 
-                    eventRoomsWidget(eventState, onAction)
+                    eventRoomsWidget(state.event, onAction)
 
-                    eventLecturersWidget(eventState, onAction)
+                    eventLecturersWidget(state.event, onAction)
 
-                    eventCommentWidget(eventState, onAction)
+                    eventCommentWidget(state.event, onAction)
 
-                    eventTagWidget(eventState, onAction)
+                    eventTagWidget(state.event, onAction)
                 }
             }
 
-            if (eventState.showActionsDialog) {
+            if (state.showActionsDialog) {
                 BottomSheetEventWidget(
-                    timetableType = eventState.schedule.timetableType,
-                    event = eventState.event,
-                    onEditEvent = if (eventState.event.isCustomEvent) {
+                    eventState = state,
+                    onEditEvent = if (state.event.isCustomEvent) {
                         {
                             onAction(
                                 EventAction.OnEditEventClicked(
-                                    eventId = eventState.event.id,
-                                    scheduleId = eventState.schedule.id
+                                    eventId = state.event.id,
+                                    scheduleId = state.schedule.id
                                 )
                             )
                         }
                     } else null,
-                    onDeleteEvent = if (eventState.event.isCustomEvent) {
+                    onDeleteEvent = if (state.event.isCustomEvent) {
                         {
                             onAction(
                                 EventAction.OnShowDeleteDialog(true)
                             )
                         }
                     } else null,
-                    onHideEvent = if (!eventState.event.isHidden) {
+                    onHideEvent = if (!state.event.isHiddenEvent) {
                         {
                             onAction(EventAction.OnShowHideDialog(true))
                         }
@@ -92,7 +78,7 @@ internal fun EventScreenWidget(
                     onAction(EventAction.OnShowMoreDialog(false))
                 }
             }
-            if (eventState.showDeleteDialog) {
+            if (state.showDeleteDialog) {
                 AppAlertBottomSheet(
                     dialogTitle = "${stringResource(R.string.schedule_delete_event)}?",
                     dialogText = stringResource(R.string.schedule_event_deleting_alert),
@@ -102,13 +88,13 @@ internal fun EventScreenWidget(
                     onConfirmation = {
                         onAction(
                             EventAction.OnDeleteEvent(
-                                eventState.event.id
+                                state.event.id
                             )
                         )
                     }
                 )
             }
-            if (eventState.showHideDialog) {
+            if (state.showHideDialog) {
                 AppAlertBottomSheet(
                     dialogTitle = "${stringResource(R.string.schedule_hide_event)}?",
                     dialogText = stringResource(R.string.schedule_event_visibility_alert),
@@ -118,7 +104,7 @@ internal fun EventScreenWidget(
                     onConfirmation = {
                         onAction(
                             EventAction.OnHideEvent(
-                                eventState.event.id
+                                state.event.id
                             )
                         )
                     }
@@ -132,7 +118,7 @@ internal fun EventScreenWidget(
 @Preview(locale = "ru")
 @Composable
 internal fun EventScreenWidgetPreview() {
-    PreviewLightTheme{
-        EventScreenWidget(eventStateMock) { }
+    PreviewLightTheme {
+        EventScreenWidget(eventUiStateMock) { }
     }
 }

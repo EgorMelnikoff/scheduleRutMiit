@@ -74,9 +74,9 @@ fun AppNavigationBar(
                             shape = CircleShape,
                             brush = Brush.verticalGradient(
                                 colors = listOf(
-                                    AppTheme.colors.onSecondaryContainer.copy(alpha = 0.2f),
+                                    AppTheme.colors.outline.copy(alpha = 0.2f),
                                     Color.Transparent,
-                                    AppTheme.colors.onSecondaryContainer.copy(alpha = 0.1f)
+                                    AppTheme.colors.outline.copy(alpha = 0.1f)
                                 )
                             )
                         )

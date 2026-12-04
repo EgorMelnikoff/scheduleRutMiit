@@ -41,7 +41,7 @@ internal fun CurriculumDisciplineItemWidget(
                         end = {
                             Icon(
                                 icon = AppTheme.icons.openInNew,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         onClick = {
@@ -54,7 +54,7 @@ internal fun CurriculumDisciplineItemWidget(
                                 TextBlock(
                                     text = stringResource(R.string.curriculum_detail_cathedra),
                                     typography = AppTheme.typography.bodyMedium,
-                                    color = AppTheme.colors.onSecondaryContainer,
+                                    color = AppTheme.colors.onPrimaryContainer,
                                 )
                             },
                             subtitle = {
@@ -97,7 +97,7 @@ internal fun CurriculumDisciplineItemWidget(
                                     TextBlock(
                                         text = itemGroup.name,
                                         typography = AppTheme.typography.bodyMedium,
-                                        color = AppTheme.colors.onSecondaryContainer,
+                                        color = AppTheme.colors.onPrimaryContainer,
                                     )
                                 },
                                 subtitle = {

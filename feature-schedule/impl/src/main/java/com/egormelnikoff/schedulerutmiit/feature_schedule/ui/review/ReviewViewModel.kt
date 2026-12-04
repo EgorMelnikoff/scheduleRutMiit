@@ -26,7 +26,7 @@ internal class ReviewViewModel @Inject constructor(
 
     private val appRouter: AppRouter,
     private val namedScheduleRepos: NamedScheduleRepos
-) : BaseViewModel<ReviewState, ReviewState, ReviewAction>(ReviewState()) {
+) : BaseViewModel<ReviewState, ReviewAction>(ReviewState()) {
 
     override fun onScreenInitialized() {
         super.onScreenInitialized()
@@ -116,11 +116,11 @@ internal class ReviewViewModel @Inject constructor(
 
 
     private fun onCreateScheduleClicked() {
-        appRouter.navigateTo(Route.Dialog.AddScheduleDialog)
+        appRouter.navigateTo(Route.Dialog.AddSchedule)
     }
 
     private fun onFindScheduleClicked() {
-        appRouter.navigateTo(Route.Dialog.SearchDialog)
+        appRouter.navigateTo(Route.Dialog.Search)
     }
 
     private fun onCurriculumClicked() {
@@ -128,7 +128,7 @@ internal class ReviewViewModel @Inject constructor(
     }
 
     private fun onTasksClicked() {
-        appRouter.navigateTo(Route.Dialog.Tasks)
+        appRouter.navigateTo(Route.Dialog.TaskList)
     }
 
     private fun onNewsCLicked() {
@@ -136,7 +136,7 @@ internal class ReviewViewModel @Inject constructor(
     }
 
     private fun onRenameScheduleClicked(namedScheduleId: Long) {
-        appRouter.navigateTo(Route.Dialog.RenameNamedScheduleDialog(namedScheduleId))
+        appRouter.navigateTo(Route.Dialog.RenameNamedSchedule(namedScheduleId))
     }
 
     private fun onSetNamedSchedule(

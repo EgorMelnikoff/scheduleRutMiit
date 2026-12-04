@@ -199,14 +199,14 @@ fun CalendarBarItem(
 ) {
     val backgroundColor = when {
         isSelected -> AppTheme.colors.primary
-        isToday -> AppTheme.colors.secondaryContainer
+        isToday -> AppTheme.colors.primaryContainer
         else -> Color.Unspecified
     }
     val textColor = when {
         isDisabled -> AppTheme.colors.outline
         isSelected -> AppTheme.colors.onPrimary
         (currentDate.dayOfWeek.value == 7) -> AppTheme.colors.error
-        else -> AppTheme.colors.onSecondaryContainer
+        else -> AppTheme.colors.onPrimaryContainer
     }
 
     Column(

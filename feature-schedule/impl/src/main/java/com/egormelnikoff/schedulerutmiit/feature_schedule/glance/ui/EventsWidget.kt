@@ -149,7 +149,7 @@ class EventsWidget : GlanceAppWidget() {
                         Text(
                             text = widgetData.scheduleString,
                             style = TextStyle(
-                                color = GlanceTheme.colors.onSecondaryContainer,
+                                color = GlanceTheme.colors.onPrimaryContainer,
                                 fontSize = 10.sp
                             ),
                             maxLines = 1
@@ -214,7 +214,7 @@ class EventsWidget : GlanceAppWidget() {
                 .background(
                     imageProvider = ImageProvider(UiR.drawable.medium_rounded),
                     colorFilter = ColorFilter.tint(
-                        colorProvider = GlanceTheme.colors.secondaryContainer
+                        colorProvider = GlanceTheme.colors.primaryContainer
                     )
                 )
                 .padding(8.dp),
@@ -238,7 +238,7 @@ class EventsWidget : GlanceAppWidget() {
                 modifier = GlanceModifier
                     .width(0.5.dp)
                     .background(
-                        colorProvider = GlanceTheme.colors.onSecondaryContainer
+                        colorProvider = GlanceTheme.colors.onPrimaryContainer
                     )
 
             )
@@ -267,7 +267,7 @@ class EventsWidget : GlanceAppWidget() {
                 text = it,
                 style = TextStyle(
                     fontSize = 10.sp,
-                    color = GlanceTheme.colors.onSecondaryContainer
+                    color = GlanceTheme.colors.onPrimaryContainer
                 ),
                 maxLines = 1
             )
@@ -291,7 +291,7 @@ class EventsWidget : GlanceAppWidget() {
                     provider = ImageProvider(UiR.drawable.room),
                     contentDescription = null,
                     colorFilter = ColorFilter.tint(
-                        colorProvider = GlanceTheme.colors.onSecondaryContainer
+                        colorProvider = GlanceTheme.colors.onPrimaryContainer
                     )
                 )
             }
@@ -334,7 +334,7 @@ class EventsWidget : GlanceAppWidget() {
                 text = title,
                 style = TextStyle(
                     fontSize = 10.sp,
-                    color = GlanceTheme.colors.onSecondaryContainer
+                    color = GlanceTheme.colors.onPrimaryContainer
                 ),
                 maxLines = 1
             )

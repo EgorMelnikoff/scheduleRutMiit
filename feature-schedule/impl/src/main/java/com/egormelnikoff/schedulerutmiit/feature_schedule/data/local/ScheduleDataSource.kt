@@ -14,7 +14,7 @@ internal class ScheduleDataSource @Inject constructor(
     private val scheduleDao: ScheduleDao,
     private val eventDao: EventDao,
     private val eventExtraDao: EventExtraDao,
-    private val eventDataSource: EventDataSource
+    private val eventLocal: EventLocal
 ) {
     suspend fun saveAll(
         namedScheduleId: Long,
@@ -46,7 +46,7 @@ internal class ScheduleDataSource @Inject constructor(
                 newNamedScheduleId = namedScheduleId
             )
         )
-        eventDataSource.saveWithExtra(
+        eventLocal.saveWithExtra(
             events = scheduleWithEvents.events,
             eventsExtraData = scheduleWithEvents.eventsExtraData,
             scheduleId = scheduleId
@@ -73,7 +73,7 @@ internal class ScheduleDataSource @Inject constructor(
     ) = db.withTransaction {
         eventDao.deleteByScheduleId(scheduleId)
         eventExtraDao.deleteByScheduleId(scheduleId)
-        eventDataSource.saveWithExtra(
+        eventLocal.saveWithExtra(
             scheduleWithEvents.events,
             scheduleWithEvents.eventsExtraData,
             scheduleId

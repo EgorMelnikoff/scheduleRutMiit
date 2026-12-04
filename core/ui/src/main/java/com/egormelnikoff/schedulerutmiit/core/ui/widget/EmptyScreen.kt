@@ -3,6 +3,7 @@ package com.egormelnikoff.schedulerutmiit.core.ui.widget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,8 +27,7 @@ fun EmptyScreen(
     title: String? = null,
     subtitle: String? = null,
     isBoldTitle: Boolean = true,
-    paddingTop: Dp = AppTheme.paddings.none,
-    paddingBottom: Dp = AppTheme.paddings.none
+    paddingValues: PaddingValues = PaddingValues(AppTheme.paddings.none)
 ) {
     Column(
         modifier = modifier
@@ -36,8 +36,8 @@ fun EmptyScreen(
             .padding(
                 start = AppTheme.paddings.padding32,
                 end = AppTheme.paddings.padding32,
-                top = paddingTop,
-                bottom = paddingBottom
+                top = paddingValues.calculateTopPadding(),
+                bottom = paddingValues.calculateBottomPadding()
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12, Alignment.CenterVertically)
@@ -68,7 +68,7 @@ fun EmptyScreen(
                 modifier = Modifier.fillMaxWidth(),
                 text = it,
                 style = AppTheme.typography.bodyMedium,
-                color = AppTheme.colors.onSecondaryContainer,
+                color = AppTheme.colors.onPrimaryContainer,
                 textAlign = TextAlign.Center
             )
         }

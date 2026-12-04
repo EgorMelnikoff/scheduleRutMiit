@@ -11,22 +11,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.AppShimmerCard
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.ShimmerBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
 fun CurriculumListLoadingWidget(
-    contentPadding: PaddingValues
+    paddingValues: PaddingValues
 ) {
     ShimmerBox(
-        modifier = Modifier.padding(
-            top = contentPadding.calculateTopPadding(),
-            start = AppTheme.paddings.padding16,
-            end = AppTheme.paddings.padding16
-        )
+        modifier = Modifier.padding(paddingValues)
     ) { brush ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
-        ) {
+        ScaffoldColumn {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8),
                 verticalAlignment = Alignment.CenterVertically

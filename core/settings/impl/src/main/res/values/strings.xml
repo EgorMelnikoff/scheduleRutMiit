@@ -45,6 +45,7 @@
     <string name="settings_tag">Tag</string>
     <string name="settings_telegram" translatable="false">Telegram</string>
     <string name="settings_theme">Theme</string>
+    <string name="settings_title">Settings</string>
     <string name="settings_use_amoled">Use AMOLED</string>
     <string name="settings_use_image">Use image</string>
 </resources>

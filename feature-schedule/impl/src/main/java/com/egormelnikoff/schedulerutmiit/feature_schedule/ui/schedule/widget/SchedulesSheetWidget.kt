@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -66,10 +65,6 @@ internal fun SchedulesSheetWidget(
                     onAction(ScheduleAction.OnDismissSchedulesSheet)
                     onAction(ScheduleAction.OnImportClicked)
                 },
-                colors = IconButtonDefaults.iconButtonColors().copy(
-                    containerColor = AppTheme.colors.secondaryContainer,
-                    contentColor = AppTheme.colors.onBackground
-                ),
                 icon = AppTheme.icons.resourceImport,
                 contentDescription = stringResource(R.string.schedule_rename)
             )
@@ -79,10 +74,6 @@ internal fun SchedulesSheetWidget(
                     onAction(ScheduleAction.OnDismissSchedulesSheet)
                     onExportClick()
                 },
-                colors = IconButtonDefaults.iconButtonColors().copy(
-                    containerColor = AppTheme.colors.secondaryContainer,
-                    contentColor = AppTheme.colors.onBackground
-                ),
                 icon = AppTheme.icons.export,
                 contentDescription = stringResource(R.string.schedule_rename)
             )
@@ -123,7 +114,7 @@ internal fun SchedulesSheetWidget(
                                         text = "${stringResource(R.string.schedule_current_on)} " +
                                                 "${namedSchedule.lastTimeUpdate.format(dayMonthNameFormatter.withLocale(locale))}",
                                         typography = AppTheme.typography.bodyMedium,
-                                        color = AppTheme.colors.onSecondaryContainer,
+                                        color = AppTheme.colors.onPrimaryContainer,
                                     )
                                 }
                             } else {
@@ -138,7 +129,7 @@ internal fun SchedulesSheetWidget(
                             color = if (isCurrent) {
                                 AppTheme.colors.primary
                             } else {
-                                AppTheme.colors.onSecondaryContainer
+                                AppTheme.colors.onPrimaryContainer
                             }
                         ) { state ->
                            if (state) {

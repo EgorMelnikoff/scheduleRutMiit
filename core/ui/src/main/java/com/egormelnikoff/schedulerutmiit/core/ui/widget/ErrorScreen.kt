@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,8 +22,7 @@ fun ErrorScreen(
     title: String? = null,
     subtitle: String? = null,
     button: @Composable (() -> Unit)? = null,
-    paddingTop: Dp = 0.dp,
-    paddingBottom: Dp = 0.dp,
+    paddingValues: PaddingValues = PaddingValues(AppTheme.paddings.none)
 ) {
     Box(
         modifier = Modifier
@@ -31,8 +31,8 @@ fun ErrorScreen(
             .padding(
                 start = AppTheme.paddings.padding32,
                 end = AppTheme.paddings.padding32,
-                top = paddingTop,
-                bottom = paddingBottom
+                top = paddingValues.calculateTopPadding(),
+                bottom = paddingValues.calculateBottomPadding()
             ),
         contentAlignment = Alignment.Center
     ) {
@@ -53,7 +53,7 @@ fun ErrorScreen(
                     modifier = Modifier.fillMaxWidth(),
                     text = it,
                     style = AppTheme.typography.bodyMedium,
-                    color = AppTheme.colors.onSecondaryContainer,
+                    color = AppTheme.colors.onPrimaryContainer,
                     textAlign = TextAlign.Center
                 )
             }

@@ -1,9 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_schedule.widget
 
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRow
@@ -22,14 +20,6 @@ internal fun AddScheduleTypeWidget(
     AppButtonRow(
         selectedElement = addScheduleState.timetableType.isPeriodic(),
         elements = listOf(true, false),
-        colors = SegmentedButtonDefaults.colors().copy(
-            activeContainerColor = AppTheme.colors.primary,
-            activeBorderColor = Color.Transparent,
-            activeContentColor = AppTheme.colors.onPrimary,
-            inactiveContainerColor = AppTheme.colors.secondaryContainer,
-            inactiveBorderColor = Color.Transparent,
-            inactiveContentColor = AppTheme.colors.onSecondaryContainer
-        ),
         onClick = { isPeriodic ->
             onAction(
                 AddScheduleAction.OnUpdateType(

@@ -27,7 +27,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.Red
 
 @Composable
 fun AppNavigationBarItem(
@@ -62,7 +61,7 @@ fun AppNavigationBarItem(
             badge = {
                 if (showBadge) {
                     Badge(
-                        containerColor = Red,
+                        containerColor = AppTheme.colors.error,
                         contentColor = Color.Unspecified
                     )
                 }
@@ -74,7 +73,7 @@ fun AppNavigationBarItem(
                 else barItem.icon,
                 contentDescription = stringResource(barItem.title),
                 tint = if (isSelected) AppTheme.colors.primary
-                else AppTheme.colors.onSecondaryContainer
+                else AppTheme.colors.onPrimaryContainer
             )
         }
 
@@ -82,7 +81,7 @@ fun AppNavigationBarItem(
             text = stringResource(barItem.title),
             style = AppTheme.typography.bodySmall,
             color = if (isSelected) AppTheme.colors.primary
-            else AppTheme.colors.onSecondaryContainer,
+            else AppTheme.colors.onPrimaryContainer,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
             textAlign = TextAlign.Center

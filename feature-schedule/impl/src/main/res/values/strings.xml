@@ -10,9 +10,10 @@
     <string name="schedule_create_class">Create class</string>
     <string name="schedule_create_schedule">Create schedule</string>
     <string name="schedule_current_on">Current on</string>
-    <string name="schedule_curriculum">Curriculum</string>
+    <string name="schedule_curriculum_list">Curriculums</string>
     <string name="schedule_dates">Dates</string>
     <string name="schedule_day_off">Day off</string>
+    <string name="schedule_day_with_week">%1$s, week %2$s</string>
     <string name="schedule_default">Default</string>
     <string name="schedule_delete">Delete</string>
     <string name="schedule_delete_event">Delete class</string>

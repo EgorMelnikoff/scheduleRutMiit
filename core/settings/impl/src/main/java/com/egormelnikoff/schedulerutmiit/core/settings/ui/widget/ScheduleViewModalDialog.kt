@@ -43,7 +43,7 @@ fun ScheduleViewModalDialog(
                                     ScheduleView.LIST -> AppTheme.icons.list
                                 },
                                 iconSize = 20.dp,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         center = {
@@ -64,7 +64,7 @@ fun ScheduleViewModalDialog(
                                         },
                                         maxLines = 2,
                                         typography = AppTheme.typography.bodyMedium,
-                                        color = AppTheme.colors.onSecondaryContainer,
+                                        color = AppTheme.colors.onPrimaryContainer,
                                     )
                                 },
 

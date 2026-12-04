@@ -8,6 +8,7 @@ import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendErrorEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
+import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.repos.CurriculumRepos
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,9 +30,9 @@ import kotlin.time.Duration.Companion.milliseconds
 @HiltViewModel
 internal class CurriculumListViewModel @Inject constructor(
     private val curriculumRepos: CurriculumRepos,
-    private val curriculumListUiStateConverter: CurriculumListUiStateConverter,
+    private val converter: CurriculumListUiStateConverter,
     private val appRouter: AppRouter
-) : BaseViewModel<CurriculumListState, CurriculumListUiState, CurriculumListAction>(
+) : BaseViewModel<CurriculumListState, CurriculumListAction>(
     CurriculumListState()
 ) {
     val savedPlans = curriculumRepos.observeSavedPlans()
@@ -44,8 +45,8 @@ internal class CurriculumListViewModel @Inject constructor(
     private val _uiEventFlow = MutableSharedFlow<UiEvent>()
     val uiEvent = _uiEventFlow.asSharedFlow()
 
-    override fun CurriculumListState.toUiState(): CurriculumListUiState =
-        curriculumListUiStateConverter.toUiState(this)
+    val uiState by uiStateDelegate(converter::toUiState)
+
 
     override fun onScreenInitialized() {
         viewModelScope.launch {

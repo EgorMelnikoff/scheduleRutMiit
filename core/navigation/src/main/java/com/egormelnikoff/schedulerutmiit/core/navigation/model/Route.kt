@@ -18,41 +18,41 @@ sealed interface Route : NavKey {
 
         data object Settings : Dialog
 
-        data class EventDialog(
+        data class EventDetail(
             val eventId: Long,
             val date: LocalDate?
         ) : Dialog
 
-        data class EditTaskDialog(
+        data class TaskDetail(
             val taskId: Long,
             val date: LocalDate
         ) : Dialog
 
-        data class EditEventDialog(
+        data class EditEvent(
             val eventId: Long?,
             val scheduleId: Long
         ) : Dialog
 
-        data class HiddenEventsDialog(
+        data class HiddenEventsList(
             val scheduleId: Long
         ) : Dialog
 
-        data class RenameNamedScheduleDialog(
+        data class RenameNamedSchedule(
             val namedScheduleId: Long
         ) : Dialog
 
-        data class NewsDialog(
+        data class NewsDetail(
             val newsId: Long
         ) : Dialog
 
-        data object SearchDialog : Dialog
+        data object Search : Dialog
 
-        data object Tasks : Dialog
+        data object TaskList : Dialog
 
         data class CurriculumDetail(
             val curriculumId: Int
         ) : Dialog
-        data object AddScheduleDialog : Dialog
-        data object AddTaskDialog : Dialog
+        data object AddSchedule : Dialog
+        data object AddTask : Dialog
     }
 }

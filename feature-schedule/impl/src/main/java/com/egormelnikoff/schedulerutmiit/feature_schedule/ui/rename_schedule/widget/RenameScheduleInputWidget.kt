@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
+import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFieldStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -34,6 +35,7 @@ internal fun RenameScheduleInputWidget(
             autoCorrectEnabled = false,
             imeAction = ImeAction.Default
         ),
+        style = AppTextFieldStyle.FLOOR_1,
         placeholderText = stringResource(R.string.schedule_name_hint),
         trailingIcon = {
             AnimatedVisibility(

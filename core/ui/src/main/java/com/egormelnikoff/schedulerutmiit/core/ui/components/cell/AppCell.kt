@@ -53,7 +53,6 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.Red
 
 interface AppCellScope : RowScope
 interface AppCellCenterScope : RowScope
@@ -122,7 +121,7 @@ fun AppCell(
                     modifier = Modifier.size(24.dp),
                     imageVector = AppTheme.icons.right,
                     contentDescription = null,
-                    tint = AppTheme.colors.onSecondaryContainer,
+                    tint = AppTheme.colors.onPrimaryContainer,
                 )
             }
         }
@@ -159,7 +158,7 @@ fun AppCellScope.Icon(
             badge = {
                 if (showBadge) {
                     Badge(
-                        containerColor = Red,
+                        containerColor = AppTheme.colors.error,
                         contentColor = Color.Unspecified
                     )
                 }
@@ -180,7 +179,7 @@ fun AppCellScope.IconButton(
     icon: ImageVector,
     iconSize: Dp = 24.dp,
     iconButtonColors: IconButtonColors = IconButtonDefaults.iconButtonColors().copy(
-        contentColor = AppTheme.colors.onSecondaryContainer
+        contentColor = AppTheme.colors.onPrimaryContainer
     ),
     onClick: () -> Unit
 ) {
@@ -248,17 +247,17 @@ private fun AppCellStartScope.Title(
             .size(imageSize)
             .border(
                 0.5.dp,
-                AppTheme.colors.onSecondaryContainer,
+                AppTheme.colors.onPrimaryContainer,
                 CircleShape
             )
             .clip(CircleShape)
-            .background(AppTheme.colors.secondaryContainer),
+            .background(AppTheme.colors.primaryContainer),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = title.uppercase(),
             style = AppTheme.typography.titleMedium,
-            color = AppTheme.colors.onSecondaryContainer,
+            color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
             fontSize = titleSize
         )
@@ -270,7 +269,7 @@ private fun AppCellStartScope.Title(
 fun <T> AppCellScope.AnimatedIcon(
     targetState: T,
     iconSize: Dp = 20.dp,
-    color: Color = AppTheme.colors.onSecondaryContainer,
+    color: Color = AppTheme.colors.onPrimaryContainer,
     transitionSpec: AnimatedContentTransitionScope<T>.() -> ContentTransform = {
         scaleIn() togetherWith scaleOut()
     },

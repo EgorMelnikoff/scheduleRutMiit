@@ -6,6 +6,7 @@
     <string name="curriculum_search_advice">Для поиска используйте идентификационный номер учебного плана</string>
     <string name="curriculum_list_search_hint">Код или название специальности</string>
     <string name="curriculum_list_all_years">Все</string>
+    <string name="curriculum_list_title">Учебные планы</string>
     <string name="curriculum_detail_title">Учебный план</string>
     <string name="curriculum_detail_cathedra">Кафедра</string>
     <string name="curriculum_detail_lecturers">Преподаватели</string>

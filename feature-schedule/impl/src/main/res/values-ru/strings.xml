@@ -10,9 +10,10 @@
     <string name="schedule_create_class">Создать пару</string>
     <string name="schedule_create_schedule">Создать расписание</string>
     <string name="schedule_current_on">Актуально на</string>
-    <string name="schedule_curriculum">Учебный план</string>
+    <string name="schedule_curriculum_list">Учебные планы</string>
     <string name="schedule_dates">Даты</string>
     <string name="schedule_day_off">Выходной</string>
+    <string name="schedule_day_with_week">%1$s, неделя %2$s</string>
     <string name="schedule_default">Основное</string>
     <string name="schedule_delete">Удалить</string>
     <string name="schedule_delete_event">Удалить пару</string>

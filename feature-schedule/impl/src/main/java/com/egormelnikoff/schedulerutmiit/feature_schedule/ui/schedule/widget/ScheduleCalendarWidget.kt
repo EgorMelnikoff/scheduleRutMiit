@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -51,6 +52,9 @@ internal fun ScheduleCalendarWidget(
     var showCalendarDialog by remember { mutableStateOf(false) }
 
     Calendar(
+        modifier = Modifier.padding(
+            top = AppTheme.paddings.padding8
+        ),
         calendarState = scheduleCalendarState,
         showCalendarDialog = showCalendarDialog,
         showMonth = true,
@@ -66,7 +70,7 @@ internal fun ScheduleCalendarWidget(
                     modifier = Modifier.size(3.dp),
                     imageVector = AppTheme.icons.circle,
                     contentDescription = null,
-                    tint = AppTheme.colors.onSecondaryContainer
+                    tint = AppTheme.colors.onPrimaryContainer
                 )
                 Text(
                     text = stringResource(
@@ -81,7 +85,7 @@ internal fun ScheduleCalendarWidget(
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)
-                        .background(AppTheme.colors.secondaryContainer),
+                        .background(AppTheme.colors.primaryContainer),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(

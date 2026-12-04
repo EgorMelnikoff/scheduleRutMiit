@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonColors
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
@@ -23,7 +22,6 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 
 @Composable
 fun <T> AppButtonRow(
-    colors: SegmentedButtonColors? = null,
     selectedElement: T,
     elements: List<T>,
     onClick: (T) -> Unit,
@@ -36,13 +34,13 @@ fun <T> AppButtonRow(
         ) {
             elements.forEachIndexed { index, element ->
                 SegmentedButton(
-                    colors = colors ?: SegmentedButtonDefaults.colors().copy(
+                    colors = SegmentedButtonDefaults.colors().copy(
                         activeContainerColor = AppTheme.colors.primary,
                         activeBorderColor = Color.Transparent,
                         activeContentColor = AppTheme.colors.onPrimary,
-                        inactiveContainerColor = AppTheme.colors.secondaryContainer,
+                        inactiveContainerColor = AppTheme.colors.primaryContainer,
                         inactiveBorderColor = Color.Transparent,
-                        inactiveContentColor = AppTheme.colors.onSecondaryContainer
+                        inactiveContentColor = AppTheme.colors.onPrimaryContainer
                     ),
                     border = BorderStroke(
                         width = 0.dp,

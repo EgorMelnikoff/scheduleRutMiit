@@ -9,22 +9,22 @@ import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.Initialize
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.widget.EventScreenWidget
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.eventStateMock
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.eventUiStateMock
 
 @Composable
 fun EventScreen(
-    eventDialog: Route.Dialog.EventDialog
+    eventDetail: Route.Dialog.EventDetail
 ) {
     val viewModel =
         hiltViewModel<EventViewModel, EventViewModel.Factory> { factory ->
-            factory.create(eventDialog.eventId, eventDialog.date)
+            factory.create(eventDetail.eventId, eventDetail.date)
         }
     viewModel.Initialize()
 
-    val eventScreenState by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     EventScreenWidget(
-        eventState = eventScreenState,
+        state = state,
         onAction = { action ->
             viewModel.onAction(action)
         }
@@ -35,6 +35,6 @@ fun EventScreen(
 @Composable
 internal fun EventScreenPreview() {
     PreviewLightTheme {
-        EventScreenWidget(eventStateMock) { }
+        EventScreenWidget(eventUiStateMock) { }
     }
 }

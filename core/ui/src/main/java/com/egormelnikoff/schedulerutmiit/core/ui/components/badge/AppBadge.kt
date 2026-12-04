@@ -11,8 +11,8 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 @Composable
 fun AppBadge(
     count: Int,
-    containerColor: Color = AppTheme.colors.secondaryContainer,
-    contentColor: Color = AppTheme.colors.onSecondaryContainer
+    containerColor: Color = AppTheme.colors.primaryContainer,
+    contentColor: Color = AppTheme.colors.onPrimaryContainer
 ) {
     Badge(
         containerColor = containerColor,

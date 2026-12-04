@@ -8,5 +8,9 @@ data class AppSnackbarVisuals(
     override val actionLabel: String? = null,
     override val withDismissAction: Boolean = true,
     override val duration: SnackbarDuration = SnackbarDuration.Short,
-    val isError: Boolean
+    val type: SnackBarType
 ) : SnackbarVisuals
+
+enum class SnackBarType {
+    SUCCESS, WARNING, ERROR, INFO
+}

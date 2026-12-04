@@ -4,6 +4,8 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.LocalAppSemanticColors
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.SemanticColors
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.icons.AppIcons
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.icons.LocalAppIcons
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.images.AppImages
@@ -22,6 +24,11 @@ object AppTheme {
         @Composable
         @ReadOnlyComposable
         get() = MaterialTheme.colorScheme
+
+    val semanticColors: SemanticColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalAppSemanticColors.current
 
     val paddings: AppPaddings
         @Composable

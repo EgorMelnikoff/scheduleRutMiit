@@ -21,7 +21,7 @@ fun CurriculumDetailScreen(
         }
     viewModel.Initialize()
 
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackBarHostState = remember { SnackbarHostState() }
 
     UiEventProcessor(

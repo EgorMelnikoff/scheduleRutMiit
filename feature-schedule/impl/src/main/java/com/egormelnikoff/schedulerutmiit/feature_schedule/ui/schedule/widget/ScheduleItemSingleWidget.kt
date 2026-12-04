@@ -32,7 +32,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.getColorByIndex
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.EventVo
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
 
 @Composable
 internal fun ScheduleItemSingleWidget(
@@ -63,7 +63,7 @@ internal fun ScheduleItemSingleWidget(
                 }
             )
     ) {
-        if (eventView.tagVisible && event.tag != null) {
+        if (eventView.tagVisible && event.tag != 0) {
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -88,7 +88,7 @@ internal fun ScheduleItemSingleWidget(
                 Text(
                     text = event.typeName,
                     style = AppTheme.typography.titleSmall,
-                    color = AppTheme.colors.onSecondaryContainer
+                    color = AppTheme.colors.onPrimaryContainer
                 )
             }
             Text(
@@ -110,13 +110,13 @@ internal fun ScheduleItemSingleWidget(
                             .size(14.dp),
                         imageVector = AppTheme.icons.group,
                         contentDescription = null,
-                        tint = AppTheme.colors.onSecondaryContainer
+                        tint = AppTheme.colors.onPrimaryContainer
                     )
                     event.groups.forEach { group ->
                         Text(
                             text = group.name,
                             style = AppTheme.typography.bodyMedium,
-                            color = AppTheme.colors.onSecondaryContainer,
+                            color = AppTheme.colors.onPrimaryContainer,
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1
                         )
@@ -135,12 +135,12 @@ internal fun ScheduleItemSingleWidget(
                             .size(14.dp),
                         imageVector = AppTheme.icons.room,
                         contentDescription = null,
-                        tint = AppTheme.colors.onSecondaryContainer
+                        tint = AppTheme.colors.onPrimaryContainer
                     )
                     event.rooms.forEach { room ->
                         Text(
                             text = room.name,
-                            color = AppTheme.colors.onSecondaryContainer,
+                            color = AppTheme.colors.onPrimaryContainer,
                             style = AppTheme.typography.bodyMedium,
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1
@@ -160,12 +160,12 @@ internal fun ScheduleItemSingleWidget(
                             .size(14.dp),
                         imageVector = AppTheme.icons.person,
                         contentDescription = null,
-                        tint = AppTheme.colors.onSecondaryContainer
+                        tint = AppTheme.colors.onPrimaryContainer
                     )
                     event.lecturers.forEach { lecturer ->
                         Text(
                             text = lecturer.shortFio,
-                            color = AppTheme.colors.onSecondaryContainer,
+                            color = AppTheme.colors.onPrimaryContainer,
                             style = AppTheme.typography.bodyMedium,
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1
@@ -174,7 +174,7 @@ internal fun ScheduleItemSingleWidget(
                 }
             }
 
-            if (eventView.commentVisible && event.comment != null) {
+            if (eventView.commentVisible && event.comment.isNotBlank()) {
                 HorizontalDivider(
                     modifier = Modifier.padding(vertical = AppTheme.paddings.padding4),
                     color = AppTheme.colors.outline,

@@ -4,13 +4,14 @@ import androidx.lifecycle.viewModelScope
 import com.egormelnikoff.schedulerutmiit.core.common.extension.toUtcDateTime
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.EventDataSource
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.EventLocal
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getTimeSlotName
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.DefaultEventParams
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Room
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.LoadEditEventUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -24,13 +25,13 @@ import java.time.LocalTime
 )
 internal class AddEventViewModel @AssistedInject constructor(
     private val loadEditEventUseCase: LoadEditEventUseCase,
-    private val eventDataSource: EventDataSource,
+    private val eventRepos: EventRepos,
     private val appRouter: AppRouter,
     @Assisted
     private val eventId: Long?,
     @Assisted
     private val scheduleId: Long
-) : BaseViewModel<AddEventState, AddEventState, AddEventAction>(AddEventState.Loading) {
+) : BaseViewModel<AddEventState, AddEventAction>(AddEventState.Loading) {
 
     override fun onScreenInitialized() {
         super.onScreenInitialized()
@@ -174,9 +175,9 @@ internal class AddEventViewModel @AssistedInject constructor(
                         )
 
                         if (it.editForm.isEdit) {
-                            eventDataSource.update(event)
+                            eventRepos.update(event)
                         } else {
-                            eventDataSource.save(event)
+                            eventRepos.save(event)
                         }
                     }
                 }

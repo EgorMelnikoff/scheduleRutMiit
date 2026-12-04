@@ -2,76 +2,40 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.widg
 
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalLocale
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.dayMonthYearFormatter
-import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.hourMinuteFormatter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.IconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.HiddenEventsAction
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.eventMock
-import java.time.format.TextStyle
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.model.HiddenEventVo
 
 @Composable
 internal fun HiddenEventItemWidget(
-    event: Event,
+    hiddenEvent: HiddenEventVo,
     onAction: (HiddenEventsAction) -> Unit
 ) {
-    val locale = LocalLocale.current.platformLocale
-
-    val startTime = remember(event) {
-        event.startDatetime
-            .toLocalTime()
-            .format(hourMinuteFormatter)
-    }
-
-    val endTime = remember(event) {
-        event.endDatetime
-            .toLocalTime()
-            .format(hourMinuteFormatter)
-    }
-
-    val day = remember(event) {
-        if (event.interval != null) {
-            event.startDatetime.dayOfWeek.getDisplayName(
-                TextStyle.FULL,
-                locale
-            ).replaceFirstChar { c -> c.uppercase() }
-        } else {
-            event.startDatetime.format(dayMonthYearFormatter)
-        }
-    }
-    RoundedBox {
+    RoundedBox(
+        backgroundColor = AppTheme.colors.surface
+    ) {
         AppCell(
             showChevron = false,
             center = {
                 CenterContent(
                     title = {
                         TextBlock(
-                            text = event.name,
+                            text = hiddenEvent.name,
                             maxLines = 1,
                         )
                     },
                     subtitle = {
                         TextBlock(
-                            text = buildString {
-                                event.typeName?.let {
-                                    append(it)
-                                }
-
-                                append(" ($day, $startTime - $endTime)")
-                            }.trim(),
+                            text = hiddenEvent.description,
                             maxLines = 2,
                             typography = AppTheme.typography.bodyMedium,
-                            color = AppTheme.colors.onSecondaryContainer,
+                            color = AppTheme.colors.onPrimaryContainer,
                         )
                     },
                 )
@@ -80,21 +44,13 @@ internal fun HiddenEventItemWidget(
                 IconButton(
                     icon = AppTheme.icons.visibility,
                     iconButtonColors = IconButtonDefaults.iconButtonColors().copy(
-                        contentColor = AppTheme.colors.onSecondaryContainer
+                        contentColor = AppTheme.colors.onPrimaryContainer
                     ),
                     iconSize = 24.dp
                 ) {
-                    onAction(HiddenEventsAction.OnShowEvent(event.id))
+                    onAction(HiddenEventsAction.OnShowEvent(hiddenEvent.eventId))
                 }
             },
         )
-    }
-}
-
-@Preview(locale = "ru")
-@Composable
-fun HiddenEventItemWidgetPreview() {
-    PreviewLightTheme {
-        HiddenEventItemWidget(eventMock) { }
     }
 }

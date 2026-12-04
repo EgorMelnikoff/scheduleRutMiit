@@ -39,7 +39,7 @@ fun EventViewModalDialog(
                             Icon(
                                 icon = AppTheme.icons.group,
                                 iconSize = 20.dp,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         center = {
@@ -72,7 +72,7 @@ fun EventViewModalDialog(
                             Icon(
                                 icon = AppTheme.icons.room,
                                 iconSize = 20.dp,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         center = {
@@ -105,7 +105,7 @@ fun EventViewModalDialog(
                             Icon(
                                 icon = AppTheme.icons.person,
                                 iconSize = 20.dp,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         center = {
@@ -144,7 +144,7 @@ fun EventViewModalDialog(
                             Icon(
                                 icon = AppTheme.icons.tag,
                                 iconSize = 20.dp,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         center = {
@@ -177,7 +177,7 @@ fun EventViewModalDialog(
                             Icon(
                                 icon = AppTheme.icons.comment,
                                 iconSize = 20.dp,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         center = {

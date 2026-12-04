@@ -1,7 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.widget
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.RadioButton
@@ -29,6 +27,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppAssistChip
+import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -79,7 +78,7 @@ internal fun ScheduleSheetWidget(
             onOpenRenameDialog = {
                 onAction(
                     ScheduleAction.OnOpenDialog(
-                        Route.Dialog.RenameNamedScheduleDialog(
+                        Route.Dialog.RenameNamedSchedule(
                             namedSchedule.id
                         )
                     )
@@ -105,15 +104,8 @@ internal fun ScheduleSheetWidget(
                 ) {
                     AppAssistChip(
                         imageVector = AppTheme.icons.download,
-                        colors = AssistChipDefaults.assistChipColors(
-                            containerColor = AppTheme.colors.background,
-                            labelColor = AppTheme.colors.onBackground,
-                            leadingIconContentColor = AppTheme.colors.onSecondaryContainer
-                        ),
-                        border = BorderStroke(
-                            color = AppTheme.colors.outline,
-                            width = 0.5.dp
-                        ),
+                        style = AppChipStyle.FLOOR_1,
+                        hasBorder = true,
                         title = stringResource(R.string.schedule_download_pdf),
                         onClick = {
                             schedule.downloadUrl?.let { url ->
@@ -127,21 +119,14 @@ internal fun ScheduleSheetWidget(
                 ) {
                     AppAssistChip(
                         imageVector = AppTheme.icons.add,
-                        colors = AssistChipDefaults.assistChipColors(
-                            containerColor = AppTheme.colors.background,
-                            labelColor = AppTheme.colors.onBackground,
-                            leadingIconContentColor = AppTheme.colors.onSecondaryContainer
-                        ),
-                        border = BorderStroke(
-                            color = AppTheme.colors.outline,
-                            width = 0.5.dp
-                        ),
+                        style = AppChipStyle.FLOOR_1,
+                        hasBorder = true,
                         title = stringResource(R.string.schedule_add_class),
                         onClick = {
                             onAction(ScheduleAction.OnDismissScheduleSheet)
                             onAction(
                                 ScheduleAction.OnOpenDialog(
-                                    Route.Dialog.EditEventDialog(
+                                    Route.Dialog.EditEvent(
                                         eventId = null,
                                         scheduleId = schedule.id
                                     )
@@ -155,21 +140,14 @@ internal fun ScheduleSheetWidget(
                 ) {
                     AppAssistChip(
                         imageVector = AppTheme.icons.visibilityOff,
-                        colors = AssistChipDefaults.assistChipColors(
-                            containerColor = AppTheme.colors.background,
-                            labelColor = AppTheme.colors.onBackground,
-                            leadingIconContentColor = AppTheme.colors.onSecondaryContainer
-                        ),
-                        border = BorderStroke(
-                            color = AppTheme.colors.outline,
-                            width = 0.5.dp
-                        ),
+                        style = AppChipStyle.FLOOR_1,
+                        hasBorder = true,
                         title = stringResource(R.string.schedule_hidden_events),
                         onClick = {
                             onAction(ScheduleAction.OnDismissScheduleSheet)
                             onAction(
                                 ScheduleAction.OnOpenDialog(
-                                    Route.Dialog.HiddenEventsDialog(schedule.id)
+                                    Route.Dialog.HiddenEventsList(schedule.id)
                                 )
                             )
                         }
@@ -222,7 +200,7 @@ internal fun ScheduleSheetWidget(
                                             } - " +
                                                     "${schedule.endDate.format(dayMonthYearFormatter)}",
                                             typography = AppTheme.typography.bodyMedium,
-                                            color = AppTheme.colors.onSecondaryContainer,
+                                            color = AppTheme.colors.onPrimaryContainer,
                                         )
                                     },
                                 )

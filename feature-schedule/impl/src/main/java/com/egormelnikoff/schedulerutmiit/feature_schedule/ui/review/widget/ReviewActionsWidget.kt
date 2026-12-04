@@ -89,7 +89,7 @@ internal fun LazyListScope.reviewActionsWidget(
                             }
                         )
                     }
-                )
+                ),
             )
         }
     }

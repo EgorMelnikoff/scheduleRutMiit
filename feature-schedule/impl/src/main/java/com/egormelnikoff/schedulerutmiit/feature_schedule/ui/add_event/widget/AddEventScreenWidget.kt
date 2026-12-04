@@ -12,7 +12,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.extension.toUtcDateTime
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.bottom_sheet.BottomSheetDatePicker
 import com.egormelnikoff.schedulerutmiit.core.ui.components.time_picker.AppTimePicker
-import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
+import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.PagerScreenContainer
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
@@ -32,11 +32,15 @@ internal fun AddEventScreenWidget(
 
     Scaffold(
         topBar = {
-            AppTopBar(
-                titleText = if (state is AddEventState.Loaded && state.editForm.isEdit) stringResource(
-                    R.string.schedule_editing
-                )
-                else stringResource(R.string.schedule_create_class),
+            AppCenteredTopBar(
+                titleText = if (state is AddEventState.Loaded && state.editForm.isEdit) {
+                    stringResource(
+                        R.string.schedule_editing
+                    )
+                } else {
+                    stringResource(R.string.schedule_create_class)
+                },
+                rounded = true,
                 navAction = {
                     onAction(AddEventAction.OnShowBackDialog(true))
                 }

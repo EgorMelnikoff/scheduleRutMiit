@@ -3,12 +3,16 @@ package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.widget
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppFilterChip
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
@@ -21,17 +25,25 @@ internal fun CurriculumListYearsWidget(
     onAction: (CurriculumListAction) -> Unit
 ) {
     AnimatedVisibility(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                AppTheme.colors.background
+            )
+            .padding(
+                bottom = AppTheme.paddings.padding8
+            ),
         enter = fadeIn(),
         exit = fadeOut(),
-        visible = state.years.isNotEmpty()
+        visible = state.years.size > 1
     ) {
         LazyRow(
-            contentPadding = PaddingValues(horizontal = AppTheme.paddings.padding8),
             horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
         ) {
             item {
                 AppFilterChip(
                     title = stringResource(R.string.curriculum_list_all_years),
+                    style = AppChipStyle.FLOOR_1,
                     selected = state.selectedYear == null
                 ) {
                     onAction(CurriculumListAction.OnYearClick(null))
@@ -44,6 +56,7 @@ internal fun CurriculumListYearsWidget(
             ) { year ->
                 AppFilterChip(
                     title = year.toString(),
+                    style = AppChipStyle.FLOOR_1,
                     selected = state.selectedYear == year
                 ) {
                     onAction(CurriculumListAction.OnYearClick(year))

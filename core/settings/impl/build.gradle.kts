@@ -30,6 +30,7 @@ android {
 
 dependencies {
     implementation(projects.core.settings.api)
+    implementation(projects.core.navigation)
     implementation(projects.core.common)
     implementation(projects.core.ui)
     implementation(projects.core.network)

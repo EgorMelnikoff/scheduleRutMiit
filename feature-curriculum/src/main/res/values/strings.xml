@@ -6,6 +6,7 @@
     <string name="curriculum_search_advice">Please use the curriculum identification number to search</string>
     <string name="curriculum_list_search_hint">Specialty code or name</string>
     <string name="curriculum_list_all_years">All</string>
+    <string name="curriculum_list_title">Curriculums</string>
     <string name="curriculum_detail_title">Curriculum</string>
     <string name="curriculum_detail_cathedra">Cathedra</string>
     <string name="curriculum_detail_lecturers">Lecturers</string>

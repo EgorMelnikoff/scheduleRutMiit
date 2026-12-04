@@ -18,8 +18,11 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.Theme
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ThemePreferences
-import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.amoledColorScheme
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.ColorTheme
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.LocalAppSemanticColors
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.SemanticColors
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.animation
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.createAmoledColorTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.defaultTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.themes
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.icons.AppIcons
@@ -41,9 +44,7 @@ fun ScheduleRutMiitTheme(
     content: @Composable () -> Unit
 ) {
     val isDarkTheme = themePreferences.theme.isDarkTheme()
-    val colorScheme = themePreferences.getCurrentColorScheme(
-        isDarkTheme = isDarkTheme
-    )
+    val colorTheme = themePreferences.resolveColorTheme(isDarkTheme)
 
     val view = LocalView.current
     val configuration = LocalConfiguration.current
@@ -74,10 +75,11 @@ fun ScheduleRutMiitTheme(
         LocalAppShapes provides shapes,
         LocalAppTypography provides typography,
         LocalAppIcons provides AppIcons(),
-        LocalAppImages provides AppImages()
+        LocalAppImages provides AppImages(),
+        LocalAppSemanticColors provides colorTheme.semanticColors()
     ) {
         MaterialTheme(
-            colorScheme = colorScheme,
+            colorScheme = colorTheme.toColorScheme(isDarkTheme),
             typography = Typography(
                 headlineLarge = typography.headlineLarge,
                 bodyLarge = typography.bodyLarge,
@@ -125,45 +127,86 @@ fun Theme.isDarkTheme() = when (this) {
 @Composable
 fun ThemePreferences.getCurrentColorScheme(
     isDarkTheme: Boolean
-): ColorScheme {
+): ColorScheme = resolveColorTheme(isDarkTheme).toColorScheme(isDarkTheme)
+
+@Composable
+internal fun ThemePreferences.resolveColorTheme(isDarkTheme: Boolean): ColorTheme {
     val currentColorTheme = themes[this.decorColorIndex] ?: defaultTheme
 
     val colorTheme = when {
-        isDarkTheme && this.usedAmoled -> amoledColorScheme.copy(
-            primary = currentColorTheme.dark.primary
-        )
-
+        isDarkTheme && this.usedAmoled -> createAmoledColorTheme(currentColorTheme.dark.primary)
         isDarkTheme -> currentColorTheme.dark
         else -> currentColorTheme.light
     }
 
-    val primary by animateColorAsState(colorTheme.primary, animation)
-    val onPrimary by animateColorAsState(colorTheme.onPrimary, animation)
-    val background by animateColorAsState(colorTheme.background, animation)
-    val onBackground by animateColorAsState(colorTheme.onBackground, animation)
-    val primaryContainer by animateColorAsState(colorTheme.primaryContainer, animation)
-    val onPrimaryContainer by animateColorAsState(colorTheme.onPrimaryContainer, animation)
-    val secondaryContainer by animateColorAsState(colorTheme.secondaryContainer, animation)
-    val onSecondaryContainer by animateColorAsState(colorTheme.onSecondaryContainer, animation)
-    val outline by animateColorAsState(colorTheme.outline, animation)
-    val error by animateColorAsState(colorTheme.error, animation)
+    return colorTheme.animateColors()
+}
 
+@Composable
+private fun ColorTheme.animateColors(): ColorTheme {
+    val primary by animateColorAsState(primary, animation)
+    val onPrimary by animateColorAsState(onPrimary, animation)
+    val floor0 by animateColorAsState(floor0, animation)
+    val onFloor0 by animateColorAsState(onFloor0, animation)
+    val floor1 by animateColorAsState(floor1, animation)
+    val onFloor1 by animateColorAsState(onFloor1, animation)
+    val floor2 by animateColorAsState(floor2, animation)
+    val onFloor2 by animateColorAsState(onFloor2, animation)
+    val error by animateColorAsState(error, animation)
+    val onError by animateColorAsState(onError, animation)
+    val warning by animateColorAsState(warning, animation)
+    val onWarning by animateColorAsState(onWarning, animation)
+    val success by animateColorAsState(success, animation)
+    val onSuccess by animateColorAsState(onSuccess, animation)
+    val outline by animateColorAsState(outline, animation)
+
+    return copy(
+        primary = primary,
+        onPrimary = onPrimary,
+        floor0 = floor0,
+        onFloor0 = onFloor0,
+        floor1 = floor1,
+        onFloor1 = onFloor1,
+        floor2 = floor2,
+        onFloor2 = onFloor2,
+        error = error,
+        onError = onError,
+        warning = warning,
+        onWarning = onWarning,
+        success = success,
+        onSuccess = onSuccess,
+        outline = outline
+    )
+}
+
+private fun ColorTheme.semanticColors() = SemanticColors(
+    error = error,
+    onError = onError,
+    warning = warning,
+    onWarning = onWarning,
+    success = success,
+    onSuccess = onSuccess
+)
+
+private fun ColorTheme.toColorScheme(isDarkTheme: Boolean): ColorScheme {
     val baseColorScheme = if (isDarkTheme) darkColorScheme() else lightColorScheme()
 
     return baseColorScheme.copy(
-        background = background,
-        onBackground = onBackground,
-
         primary = primary,
         onPrimary = onPrimary,
 
-        primaryContainer = primaryContainer,
-        onPrimaryContainer = onPrimaryContainer,
+        background = floor0,
+        onBackground = onFloor0,
 
-        secondaryContainer = secondaryContainer,
-        onSecondaryContainer = onSecondaryContainer,
+        surface = floor1,
+        onSurface = onFloor1,
+
+        primaryContainer = floor2,
+        onPrimaryContainer = onFloor2,
 
         outline = outline,
-        error = error
+
+        error = error,
+        onError = onError
     )
 }

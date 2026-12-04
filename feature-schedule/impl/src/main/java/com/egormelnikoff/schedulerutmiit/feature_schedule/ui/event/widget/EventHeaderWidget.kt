@@ -6,39 +6,38 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
+import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
+import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
+import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.resolve
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.customToString
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventAction
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventState
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.eventStateMock
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventUiState
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.eventUiStateMock
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun EventHeaderWidget(
-    eventState: EventState.Loaded,
+    state: EventUiState,
     onAction: (EventAction) -> Unit,
 ) {
-    val context = LocalContext.current
+    val shareText = state.shareText?.resolve()
 
-    AppTopBar(
+    AppCenteredTopBar(
         navAction = {
             onAction(EventAction.OnBackClicked)
         },
-        actions = {
+        rounded = true,
+        end = {
             IconButton(
                 onClick = {
-                    onAction(
-                        EventAction.OnSendClicked(
-                            eventState.event.customToString(
-                                context
-                            )
+                    shareText?.let {
+                        onAction(
+                            EventAction.OnSendClicked(it)
                         )
-                    )
+                    }
                 }
             ) {
                 Icon(
@@ -61,7 +60,10 @@ internal fun EventHeaderWidget(
                     tint = AppTheme.colors.onBackground
                 )
             }
-
+        },
+        bottomLevel = {
+            EventNameWidget(eventState = state)
+            SpacerHeight(AppTheme.paddings.padding4)
         }
     )
 }
@@ -70,6 +72,6 @@ internal fun EventHeaderWidget(
 @Composable
 internal fun EventHeaderPreview() {
     PreviewLightTheme {
-        EventHeaderWidget(eventStateMock) { }
+        EventHeaderWidget(eventUiStateMock) { }
     }
 }

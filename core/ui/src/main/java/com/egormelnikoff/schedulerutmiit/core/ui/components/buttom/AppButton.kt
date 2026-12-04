@@ -37,7 +37,7 @@ fun AppButton(
         border = if (!enabled) {
             BorderStroke(
                 width = 1.dp,
-                color = AppTheme.colors.secondaryContainer
+                color = AppTheme.colors.outline
             )
         } else null,
         shape = shape ?: AppTheme.shapes.large,
@@ -45,21 +45,21 @@ fun AppButton(
             ButtonType.FILLED -> ButtonColors(
                 containerColor = AppTheme.colors.primary,
                 contentColor = AppTheme.colors.onPrimary,
-                disabledContainerColor = AppTheme.colors.background,
+                disabledContainerColor = AppTheme.colors.surface,
                 disabledContentColor = AppTheme.colors.outline
             )
 
             ButtonType.OUTLINED -> ButtonColors(
-                containerColor = AppTheme.colors.background,
-                contentColor = AppTheme.colors.onBackground,
-                disabledContainerColor = AppTheme.colors.background,
+                containerColor = AppTheme.colors.surface,
+                contentColor = AppTheme.colors.onSurface,
+                disabledContainerColor = AppTheme.colors.surface,
                 disabledContentColor = AppTheme.colors.outline
             )
 
             ButtonType.ELEVATED -> ButtonColors(
-                containerColor = AppTheme.colors.secondaryContainer,
+                containerColor = AppTheme.colors.primaryContainer,
                 contentColor = AppTheme.colors.onBackground,
-                disabledContainerColor = AppTheme.colors.background,
+                disabledContainerColor = AppTheme.colors.surface,
                 disabledContentColor = AppTheme.colors.outline
             )
         }

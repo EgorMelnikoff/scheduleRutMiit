@@ -23,7 +23,8 @@ internal fun PlanItemWidget(
     onClick: () -> Unit
 ) {
     RoundedBox(
-        onClick = onClick
+        onClick = onClick,
+        backgroundColor = AppTheme.colors.surface
     ) {
         Column {
             AppCell(
@@ -37,7 +38,7 @@ internal fun PlanItemWidget(
                     Icon(
                         icon = AppTheme.icons.right,
                         iconSize = 20.dp,
-                        iconColor = AppTheme.colors.onSecondaryContainer
+                        iconColor = AppTheme.colors.onBackground
                     )
                 }
             ) {
@@ -85,7 +86,7 @@ fun PlanCellWidget(
                     TextBlock(
                         text = title,
                         typography = AppTheme.typography.bodyMedium,
-                        color = AppTheme.colors.onSecondaryContainer,
+                        color = AppTheme.colors.onBackground,
                     )
                 },
                 subtitle = {

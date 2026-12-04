@@ -5,19 +5,16 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheetButton
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableType
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BottomSheetEventWidget(
-    timetableType: TimetableType,
-    event: Event,
+    eventState: EventUiState,
     onHideEvent: (() -> Unit)? = null,
     onDeleteEvent: (() -> Unit)? = null,
     onEditEvent: (() -> Unit)? = null,
@@ -30,11 +27,11 @@ internal fun BottomSheetEventWidget(
     ) {
         EventNameWidget(
             modifier = Modifier.padding(
+                start = AppTheme.paddings.padding16,
+                end = AppTheme.paddings.padding16,
                 bottom = AppTheme.paddings.padding8
             ),
-            timetableType = timetableType,
-            event = event,
-            horizontalPadding = 16.dp
+            eventState = eventState,
         )
         onHideEvent?.let {
             AppBottomSheetButton(

@@ -1,14 +1,15 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case
 
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.EventExtraDataSource
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.EventExtraLocal
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.ScheduleDataSource
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedScheduleWithSchedules
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.WidgetDataUpdater
 import javax.inject.Inject
 
 internal class SetDefaultScheduleUseCase @Inject constructor(
     private val scheduleDataSource: ScheduleDataSource,
-    private val eventExtraDataSource: EventExtraDataSource,
+    private val eventRepos: EventRepos,
     private val widgetDataUpdater: WidgetDataUpdater,
 ) {
     suspend operator fun invoke(
@@ -33,7 +34,7 @@ internal class SetDefaultScheduleUseCase @Inject constructor(
                     schedule = schedule.schedule.copy(
                         isDefault = schedule.schedule.timetableId == timetableId
                     ),
-                    eventsExtraData = eventExtraDataSource.getByScheduleId(schedule.schedule.id)
+                    eventsExtraData = eventRepos.getExtraByScheduleId(schedule.schedule.id)
                 )
             }
 

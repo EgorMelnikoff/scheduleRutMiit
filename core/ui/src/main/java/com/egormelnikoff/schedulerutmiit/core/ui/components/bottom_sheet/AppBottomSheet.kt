@@ -37,6 +37,7 @@ fun AppBottomSheet(
     ),
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(AppTheme.paddings.padding8),
+
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {

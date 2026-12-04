@@ -8,20 +8,21 @@ object Endpoints {
     //API MIIT
     const val BASE_RUT_MIIT_URL = "https://rut-miit.ru"
     const val BASE_MIIT_URL = "https://www.miit.ru"
+    private const val API = "/api"
 
-    const val SCHEDULE_GROUP_V2 = "/api/timetable/{groupId}"
-    const val SCHEDULE_PERSON_V2 = "/api/profTimetable/{personId}"
+    const val SCHEDULE_GROUP_V2 = "$API/timetable/{groupId}"
+    const val SCHEDULE_PERSON_V2 = "$API/profTimetable/{personId}"
 
-    const val GROUPS_V2 = "/api/timetableCatalog"
-    const val PEOPLE_V2 = "/api/getPeopleByDeptAndName"
+    const val GROUPS_V2 = "$API/timetableCatalog"
+    const val PEOPLE_V2 = "$API/getPeopleByDeptAndName"
 
-    const val NEWS_CATEGORIES_V2 = "/api/getAllCategories"
-    const val NEWS_LIST_V2 = "/api/findArticleByName"
-    const val NEWS_V2 = "/api/getArticle/{newsId}"
+    const val NEWS_CATEGORIES_V2 = "$API/getAllCategories"
+    const val NEWS_LIST_V2 = "$API/findArticleByName"
+    const val NEWS_V2 = "$API/getArticle/{newsId}"
 
-    const val PLANS_LIST_V2 = "/api/sveden/eduPrograms"
-    const val PLAN_SEMESTERS_V2 = "/api/sveden/eduPlanItems/{planId}"
-    const val PLAN_LECTURERS_V2 = "/api/sveden/eduPlanPeople/{planId}"
+    const val PLANS_LIST_V2 = "$API/sveden/eduPrograms"
+    const val PLAN_SEMESTERS_V2 = "$API/sveden/eduPlanItems/{planId}"
+    const val PLAN_LECTURERS_V2 = "$API/sveden/eduPlanPeople/{planId}"
 
     fun downloadUrl(
         isPerson: Boolean,

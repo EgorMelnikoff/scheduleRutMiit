@@ -1,24 +1,29 @@
 package com.egormelnikoff.schedulerutmiit.core.ui.components.text_field
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.VisualTransformation
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
+enum class AppTextFieldStyle {
+    FLOOR_0, FLOOR_1
+}
+
 @Composable
 fun AppTextField(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     value: String,
     maxSymbols: Int = 200,
     keyboardOptions: KeyboardOptions? = null,
-    colors: TextFieldColors? = null,
+    style: AppTextFieldStyle = AppTextFieldStyle.FLOOR_0,
     maxLines: Int? = null,
     action: (() -> Unit)? = null,
     placeholderText: String? = null,
@@ -32,24 +37,40 @@ fun AppTextField(
     OutlinedTextField(
         value = value,
         maxLines = maxLines ?: Int.MAX_VALUE,
-        modifier = modifier,
-        colors = colors ?: TextFieldDefaults.colors(
-            focusedContainerColor = AppTheme.colors.secondaryContainer,
-            unfocusedContainerColor = AppTheme.colors.secondaryContainer,
+        modifier = modifier.fillMaxWidth(),
+        colors = when (style) {
+            AppTextFieldStyle.FLOOR_0 -> TextFieldDefaults.colors(
+                focusedContainerColor = AppTheme.colors.background,
+                unfocusedContainerColor = AppTheme.colors.background,
 
-            focusedTextColor = AppTheme.colors.onBackground,
-            unfocusedTextColor = AppTheme.colors.onBackground,
+                focusedTextColor = AppTheme.colors.onSurface,
+                unfocusedTextColor = AppTheme.colors.onSurface,
 
-            focusedIndicatorColor = AppTheme.colors.secondaryContainer,
-            unfocusedIndicatorColor = AppTheme.colors.secondaryContainer,
+                focusedIndicatorColor = AppTheme.colors.background,
+                unfocusedIndicatorColor = AppTheme.colors.background,
 
-            focusedLeadingIconColor = AppTheme.colors.onBackground,
-            unfocusedLeadingIconColor = AppTheme.colors.primary,
+                focusedLeadingIconColor = AppTheme.colors.onSurface,
+                unfocusedLeadingIconColor = AppTheme.colors.primary,
 
-            disabledContainerColor = AppTheme.colors.background,
-            disabledIndicatorColor = AppTheme.colors.outline,
-            disabledTextColor = AppTheme.colors.outline
-        ),
+                disabledContainerColor = AppTheme.colors.primaryContainer,
+                disabledIndicatorColor = AppTheme.colors.outline,
+                disabledTextColor = AppTheme.colors.outline
+            )
+
+            AppTextFieldStyle.FLOOR_1 -> TextFieldDefaults.colors(
+                focusedContainerColor = AppTheme.colors.surface,
+                unfocusedContainerColor = AppTheme.colors.surface,
+
+                focusedTextColor = AppTheme.colors.onSurface,
+                unfocusedTextColor = AppTheme.colors.onSurface,
+
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+
+                focusedLeadingIconColor = AppTheme.colors.onSurface,
+                unfocusedLeadingIconColor = AppTheme.colors.primary,
+            )
+        },
         textStyle = AppTheme.typography.bodyLarge,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
@@ -58,7 +79,7 @@ fun AppTextField(
                 Text(
                     text = it,
                     style = AppTheme.typography.titleSmall,
-                    color = AppTheme.colors.onSecondaryContainer
+                    color = AppTheme.colors.onPrimaryContainer
                 )
             }
         },

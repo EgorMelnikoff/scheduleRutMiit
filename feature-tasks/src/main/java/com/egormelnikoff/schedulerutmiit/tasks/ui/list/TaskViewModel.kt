@@ -49,11 +49,15 @@ internal class TaskViewModel @Inject constructor(
         }
     }
 
+    fun onBackClicked() {
+        appRouter.onBack()
+    }
+
     fun onEditTaskClicked(taskId: Long, date: LocalDate) {
-        appRouter.navigateTo(Route.Dialog.EditTaskDialog(taskId, date))
+        appRouter.navigateTo(Route.Dialog.TaskDetail(taskId, date))
     }
 
     fun onAddTaskClicked() {
-        appRouter.navigateTo(Route.Dialog.AddTaskDialog)
+        appRouter.navigateTo(Route.Dialog.AddTask)
     }
 }

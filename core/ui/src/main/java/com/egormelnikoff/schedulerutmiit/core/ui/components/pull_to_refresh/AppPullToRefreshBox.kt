@@ -32,7 +32,7 @@ fun AppPullToRefreshBox(
                 Indicator(
                     modifier = Modifier.align(Alignment.TopCenter),
                     isRefreshing = isRefreshing,
-                    containerColor = AppTheme.colors.secondaryContainer,
+                    containerColor = AppTheme.colors.primaryContainer,
                     color = AppTheme.colors.primary,
                     state = state
                 )

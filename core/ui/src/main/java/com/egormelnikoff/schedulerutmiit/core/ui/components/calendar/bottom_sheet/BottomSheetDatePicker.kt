@@ -70,7 +70,7 @@ fun BottomSheetDatePicker(
                     unfocusedContainerColor = AppTheme.colors.background,
 
                     focusedTextColor = AppTheme.colors.onBackground,
-                    unfocusedTextColor = AppTheme.colors.onSecondaryContainer,
+                    unfocusedTextColor = AppTheme.colors.onPrimaryContainer,
 
                     focusedIndicatorColor = AppTheme.colors.primary,
                     unfocusedIndicatorColor = AppTheme.colors.outline,

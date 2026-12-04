@@ -31,7 +31,7 @@ internal fun SchedulesWidget(
                                 ScheduleType.MY -> AppTheme.icons.edit
                             },
                             iconSize = 16.dp,
-                            iconColor = AppTheme.colors.onSecondaryContainer
+                            iconColor = AppTheme.colors.onPrimaryContainer
                         )
                     },
                     center = {

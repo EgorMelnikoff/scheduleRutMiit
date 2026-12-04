@@ -15,7 +15,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.renameSchedul
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RenameScheduleScreen(
-    renameDialog: Route.Dialog.RenameNamedScheduleDialog
+    renameDialog: Route.Dialog.RenameNamedSchedule
 ) {
     val viewModel =
         hiltViewModel<RenameScheduleViewModel, RenameScheduleViewModel.Factory> { factory ->

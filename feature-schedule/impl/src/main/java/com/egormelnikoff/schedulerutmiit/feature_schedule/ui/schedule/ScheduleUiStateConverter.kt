@@ -14,7 +14,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrenc
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.EventTimeGroupVo
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.EventVo
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.ScheduleVo
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -187,18 +187,23 @@ internal class ScheduleUiStateConverter @Inject constructor() {
         return EventVo(
             id = id,
             scheduleId = scheduleId,
+            isHiddenEvent = isHidden,
             isCustomEvent = isCustomEvent,
             startDatetime = startDatetime,
             endDatetime = endDatetime,
+            interval = interval,
+            periodNumber = periodNumber,
             name = name,
             typeName = typeName,
             timeSlotName = timeSlotName,
             lecturers = lecturers,
             rooms = rooms,
             groups = groups,
-            comment = extra?.comment?.takeIf { it.isNotBlank() }
-                ?.replace(Regex("\\s+"), " "),
-            tag = extra?.tag,
+            comment = extra?.comment
+                ?.takeIf { it.isNotBlank() }
+                ?.replace(Regex("\\s+"), " ")
+                .orEmpty(),
+            tag = extra?.tag ?: 0,
             dialogDate = if (eventExtraPolicy == EventExtraPolicy.BY_DATES) date else null
         )
     }

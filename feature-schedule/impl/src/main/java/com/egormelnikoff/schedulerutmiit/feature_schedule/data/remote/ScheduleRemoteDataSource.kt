@@ -20,8 +20,8 @@ internal class ScheduleRemoteDataSource @Inject constructor(
         type: ScheduleType
     ): NamedScheduleWithSchedules = coroutineScope {
         val scheduleDto = when (type) {
-            ScheduleType.GROUP -> scheduleApi.getGroupScheduleV2(apiId)
-            ScheduleType.PERSON -> scheduleApi.getPersonScheduleV2(apiId)
+            ScheduleType.GROUP -> scheduleApi.getGroupSchedule(apiId)
+            ScheduleType.PERSON -> scheduleApi.getPersonSchedule(apiId)
             else -> emptyList()
         }
 

@@ -94,26 +94,28 @@ fun BottomSheetDateRangePicker(
                 }
             },
             colors = DatePickerDefaults.colors(
-                containerColor = AppTheme.colors.background,
-                titleContentColor = AppTheme.colors.onBackground,
+                containerColor = AppTheme.colors.surface,
+                titleContentColor = AppTheme.colors.onSurface,
                 dividerColor = AppTheme.colors.outline,
                 dateTextFieldColors = TextFieldDefaults.colors(
-                    focusedContainerColor = AppTheme.colors.background,
-                    unfocusedContainerColor = AppTheme.colors.background,
+                    focusedContainerColor = AppTheme.colors.surface,
+                    unfocusedContainerColor = AppTheme.colors.surface,
 
-                    focusedTextColor = AppTheme.colors.onBackground,
-                    unfocusedTextColor = AppTheme.colors.onSecondaryContainer,
+                    focusedTextColor = AppTheme.colors.onSurface,
+                    unfocusedTextColor = AppTheme.colors.onPrimaryContainer,
 
                     focusedIndicatorColor = AppTheme.colors.primary,
                     unfocusedIndicatorColor = AppTheme.colors.outline,
 
                     focusedLabelColor = AppTheme.colors.primary,
                     unfocusedLabelColor = AppTheme.colors.outline,
-
                     errorLabelColor = AppTheme.colors.error,
-                    errorContainerColor = AppTheme.colors.background,
-                    errorIndicatorColor = AppTheme.colors.error
-                )
+                    errorContainerColor = AppTheme.colors.surface,
+                    errorIndicatorColor = AppTheme.colors.error,
+
+                ),
+
+                dayInSelectionRangeContainerColor = AppTheme.colors.background
             )
         )
     }

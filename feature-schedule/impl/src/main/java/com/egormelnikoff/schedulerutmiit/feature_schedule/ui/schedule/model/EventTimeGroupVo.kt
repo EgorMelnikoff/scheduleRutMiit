@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model
 
 import androidx.compose.runtime.Immutable
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
 import java.time.LocalTime
 
 @Immutable

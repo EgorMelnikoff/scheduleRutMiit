@@ -54,7 +54,7 @@ fun ExpandedItem(
                 Icon(
                     modifier = Modifier.size(16.dp),
                     imageVector = imageVector,
-                    tint = AppTheme.colors.onSecondaryContainer,
+                    tint = AppTheme.colors.onPrimaryContainer,
                     contentDescription = null
                 )
             }
@@ -62,7 +62,7 @@ fun ExpandedItem(
                 modifier = Modifier.weight(1f),
                 text = title,
                 style = AppTheme.typography.titleSmall,
-                color = AppTheme.colors.onSecondaryContainer,
+                color = AppTheme.colors.onPrimaryContainer,
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1
             )

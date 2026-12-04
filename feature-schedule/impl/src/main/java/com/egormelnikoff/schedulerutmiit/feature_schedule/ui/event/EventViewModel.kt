@@ -8,14 +8,15 @@ import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
+import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchScheduleEvent
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.EventDataSource
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.ScheduleDataSource
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Room
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.LoadEventUseCase
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.UpdateEventCommentUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.UpdateEventTagUseCase
 import dagger.assisted.Assisted
@@ -33,10 +34,11 @@ import kotlin.time.Duration.Companion.milliseconds
     assistedFactory = EventViewModel.Factory::class
 )
 internal class EventViewModel @AssistedInject constructor(
-    private val loadEventUseCase: LoadEventUseCase,
-    private val eventDataSource: EventDataSource,
+    private val eventRepos: EventRepos,
+    private val scheduleDataSource: ScheduleDataSource,
     private val updateEventCommentUseCase: UpdateEventCommentUseCase,
     private val updateEventTagUseCase: UpdateEventTagUseCase,
+    private val converter: EventConverter,
 
     private val appRouter: AppRouter,
     private val fetchScheduleCache: FetchScheduleCache,
@@ -46,14 +48,30 @@ internal class EventViewModel @AssistedInject constructor(
     private val eventId: Long,
     @Assisted
     private val date: LocalDate?
-) : BaseViewModel<EventState, EventState, EventAction>(EventState.Loading) {
+) : BaseViewModel<EventState, EventAction>(EventState()) {
 
     private var updateEventCommentJob: Job? = null
 
+    val uiState by uiStateDelegate(converter::toUiState)
+
     override fun onScreenInitialized() {
-        viewModelScope.launch {
-            val resultState = loadEventUseCase(eventId, date)
-            updateState { resultState }
+        launchToCoroutine(
+            handler = errorHandler(
+                tag = "EventViewModel"
+            )
+        ) {
+            val event = eventRepos.getById(eventId)
+            val eventExtraData = eventRepos.getExtraByEventId(eventId, date)
+            val schedule = scheduleDataSource.getById(event.scheduleId)
+
+            updateState {
+                toContent(
+                    event = event,
+                    schedule = schedule,
+                    eventExtraData = eventExtraData,
+                    date = date
+                )
+            }
         }
     }
 
@@ -68,15 +86,15 @@ internal class EventViewModel @AssistedInject constructor(
                 action.scheduleId
             )
 
-            is EventAction.OnShowDeleteDialog -> updateLoadedState {
+            is EventAction.OnShowDeleteDialog -> updateState {
                 showDeleteDialog(action.value)
             }
 
-            is EventAction.OnShowHideDialog -> updateLoadedState {
+            is EventAction.OnShowHideDialog -> updateState {
                 showHideDialog(action.value)
             }
 
-            is EventAction.OnShowMoreDialog -> updateLoadedState {
+            is EventAction.OnShowMoreDialog -> updateState {
                 showActionsDialog(action.value)
             }
 
@@ -100,15 +118,23 @@ internal class EventViewModel @AssistedInject constructor(
     }
 
     private fun onCommentChanged(comment: String) {
-        updateLoadedState {
-            copy(comment = comment)
+        updateState {
+            copy(
+                eventExtraData = eventExtraData?.copy(
+                    comment = comment
+                )
+            )
         }
         saveComment(comment)
     }
 
     private fun onTagChanged(tag: Int) {
-        updateLoadedState {
-            copy(tag = tag)
+        updateState {
+            copy(
+                eventExtraData = eventExtraData?.copy(
+                    tag = tag
+                )
+            )
         }
         saveTag(tag)
     }
@@ -173,13 +199,13 @@ internal class EventViewModel @AssistedInject constructor(
 
     private fun onHideEvent(eventId: Long) {
         viewModelScope.launch {
-            eventDataSource.updateIsHidden(eventId, false)
+            eventRepos.updateIsHidden(eventId, false)
         }
     }
 
     private fun onDeleteEvent(eventId: Long) {
         viewModelScope.launch {
-            eventDataSource.deleteById(eventId)
+            eventRepos.deleteById(eventId)
         }
     }
 
@@ -187,7 +213,7 @@ internal class EventViewModel @AssistedInject constructor(
         eventId: Long, scheduleId: Long
     ) {
         appRouter.navigateTo(
-            Route.Dialog.EditEventDialog(
+            Route.Dialog.EditEvent(
                 eventId, scheduleId
             ),
             true
@@ -206,7 +232,7 @@ internal class EventViewModel @AssistedInject constructor(
         comment: String
     ) {
         val state = screenState
-        if (state is EventState.Loaded) {
+        if (state.event != null) {
             viewModelScope.launch {
                 updateEventCommentJob?.cancelAndJoin()
                 delay(300.milliseconds)
@@ -226,12 +252,16 @@ internal class EventViewModel @AssistedInject constructor(
     private fun saveTag(
         tag: Int
     ) {
-        updateLoadedState {
-            copy(tag = tag)
+        updateState {
+            copy(
+                eventExtraData = eventExtraData?.copy(
+                    tag = tag
+                )
+            )
         }
         val state = screenState
 
-        if (state is EventState.Loaded) {
+        if (state.event != null) {
             viewModelScope.launch {
                 updateEventTagUseCase(
                     date,
@@ -243,11 +273,6 @@ internal class EventViewModel @AssistedInject constructor(
         }
     }
 
-    private fun updateLoadedState(update: EventState.Loaded.() -> EventState) {
-        updateState {
-            if (this is EventState.Loaded) this.update() else this
-        }
-    }
 
     @AssistedFactory
     interface Factory {

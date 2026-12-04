@@ -9,9 +9,9 @@ internal sealed interface SearchAction {
         val query: String? = null,
         val searchType: SearchType? = null
     ) : SearchAction
-
     data class OnSaveQuery(val searchQuery: SearchQuery) : SearchAction
     data class OnDeleteQuery(val queryId: Long) : SearchAction
     data class OnNavigateSchedule(val refreshArgs: RefreshArgs) : SearchAction
     data object OnClearParams : SearchAction
+    data object OnBackClicked : SearchAction
 }

@@ -2,7 +2,6 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule
 
 import android.net.Uri
 import androidx.lifecycle.viewModelScope
-import com.egormelnikoff.schedulerutmiit.core.common.error.AppError
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.common.time_provider.TimeProvider
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
@@ -13,12 +12,13 @@ import com.egormelnikoff.schedulerutmiit.core.settings.api.repos.SettingsRepos
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendErrorEvent
-import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendInfoEvent
+import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
+import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchScheduleEvent
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.EventDataSource
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.DeleteNamedScheduleUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.RefreshNamedScheduleUseCase
@@ -42,7 +42,7 @@ internal class ScheduleViewModel @Inject constructor(
 
     private val deleteNamedScheduleUseCase: DeleteNamedScheduleUseCase,
     private val setDefaultScheduleUseCase: SetDefaultScheduleUseCase,
-    private val eventDataSource: EventDataSource,
+    private val eventRepos: EventRepos,
     private val namedScheduleRepos: NamedScheduleRepos,
     private val settingsRepos: SettingsRepos,
     private val fetchScheduleCache: FetchScheduleCache,
@@ -50,11 +50,13 @@ internal class ScheduleViewModel @Inject constructor(
     private val exportDataUseCase: ExportDataUseCase,
     private val appRouter: AppRouter,
     private val timeProvider: TimeProvider,
-    private val scheduleUiStateConverter: ScheduleUiStateConverter
-) : BaseViewModel<ScheduleState, ScheduleUiState, ScheduleAction>(ScheduleState()) {
+    private val converter: ScheduleUiStateConverter
+) : BaseViewModel<ScheduleState, ScheduleAction>(ScheduleState()) {
 
     private val _uiEventFlow = MutableSharedFlow<UiEvent>()
     val uiEvent = _uiEventFlow.asSharedFlow()
+
+    val uiState by uiStateDelegate(converter::toUiState)
 
     private var fetchScheduleJob: Job? = null
     private var updateScheduleJob: Job? = null
@@ -65,10 +67,6 @@ internal class ScheduleViewModel @Inject constructor(
                 handleFetchEvent(event)
             }
             .launchIn(viewModelScope)
-    }
-
-    override fun ScheduleState.toUiState(): ScheduleUiState {
-        return scheduleUiStateConverter.toUiState(this)
     }
 
     override fun onScreenInitialized() {
@@ -198,7 +196,7 @@ internal class ScheduleViewModel @Inject constructor(
 
             is ScheduleAction.OnEventClicked -> onEventClicked(action.id, action.date)
             is ScheduleAction.OnEditEventClicked -> appRouter.navigateTo(
-                Route.Dialog.EditEventDialog(
+                Route.Dialog.EditEvent(
                     eventId = action.eventId,
                     scheduleId = action.scheduleId
                 )
@@ -232,7 +230,7 @@ internal class ScheduleViewModel @Inject constructor(
 
     private fun onEventClicked(eventId: Long, date: LocalDate?) {
         appRouter.navigateTo(
-            Route.Dialog.EventDialog(
+            Route.Dialog.EventDetail(
                 eventId = eventId,
                 date = date
             )
@@ -242,14 +240,18 @@ internal class ScheduleViewModel @Inject constructor(
     private fun onImportData(uri: Uri?) {
         viewModelScope.launch {
             if (uri == null) {
-                _uiEventFlow.sendErrorEvent(AppError.EmptyBodyError)
+                _uiEventFlow.sendEvent(
+                    UiEvent.WarningMessage(
+                        UiText.Simple("Нет данных")
+                    )
+                )
                 return@launch
             }
             try {
                 importDataUseCase(uri)
-                _uiEventFlow.sendInfoEvent(
-                    UiEvent.InfoMessage(
-                        UiText.StringResource(R.string.schedule_success)
+                _uiEventFlow.sendEvent(
+                    UiEvent.SuccessMessage(
+                        UiText.Resource(R.string.schedule_success)
                     )
                 )
             } catch (e: Exception) {
@@ -262,9 +264,9 @@ internal class ScheduleViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 exportDataUseCase(uri)
-                _uiEventFlow.sendInfoEvent(
+                _uiEventFlow.sendEvent(
                     UiEvent.InfoMessage(
-                        UiText.StringResource(R.string.schedule_success)
+                        UiText.Resource(R.string.schedule_success)
                     )
                 )
             } catch (e: Exception) {
@@ -430,13 +432,13 @@ internal class ScheduleViewModel @Inject constructor(
 
     private fun onDeleteEvent(eventId: Long) {
         viewModelScope.launch {
-            eventDataSource.deleteById(eventId)
+            eventRepos.deleteById(eventId)
         }
     }
 
     private fun onHideEvent(eventId: Long) {
         viewModelScope.launch {
-            eventDataSource.updateIsHidden(eventId, true)
+            eventRepos.updateIsHidden(eventId, true)
         }
     }
 }

@@ -41,6 +41,7 @@
     <string name="settings_synchronized">Cинхронизированно</string>
     <string name="settings_tag">Тег</string>
     <string name="settings_theme">Тема</string>
+    <string name="settings_title">Настройки</string>
     <string name="settings_use_amoled">Использовать AMOLED</string>
     <string name="settings_use_image">Использовать изображение</string>
 </resources>

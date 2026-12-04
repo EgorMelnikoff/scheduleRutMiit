@@ -114,7 +114,7 @@ fun Page(
             )
             Text(
                 text = subtitle,
-                color = AppTheme.colors.onSecondaryContainer,
+                color = AppTheme.colors.onPrimaryContainer,
                 style = AppTheme.typography.bodyMedium,
             )
         }

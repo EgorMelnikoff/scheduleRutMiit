@@ -7,7 +7,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,8 +27,7 @@ internal fun SearchHeaderWidget(
     onAction: (SearchAction) -> Unit
 ) {
     Column(
-        modifier = Modifier.padding(horizontal = AppTheme.paddings.padding8),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
+        verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
     ) {
         AppTextField(
             modifier = Modifier.fillMaxWidth(),
@@ -50,7 +48,7 @@ internal fun SearchHeaderWidget(
                 Icon(
                     imageVector = AppTheme.icons.search,
                     contentDescription = null,
-                    tint = AppTheme.colors.onSecondaryContainer
+                    tint = AppTheme.colors.onPrimaryContainer
                 )
             },
             trailingIcon = {

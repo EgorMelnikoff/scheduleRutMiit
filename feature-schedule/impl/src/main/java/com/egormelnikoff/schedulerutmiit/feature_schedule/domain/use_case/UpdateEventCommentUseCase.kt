@@ -24,11 +24,11 @@ internal class UpdateEventCommentUseCase @Inject constructor(
             },
 
             onUpdate = { e, d ->
-                core.eventExtraDataSource.updateComment(e, d, comment)
+                core.eventRepos.updateComment(e, d, comment)
             },
 
             onCreate = { e, d ->
-                core.eventExtraDataSource.save(
+                core.eventRepos.saveExtra(
                     EventExtraData(
                         scheduleId = e.scheduleId,
                         eventId = e.id,

@@ -45,7 +45,7 @@ fun CountEventsModalDialog(
                                     EventsCountView.OFF -> AppTheme.icons.visibilityOff
                                 },
                                 iconSize = 20.dp,
-                                iconColor = AppTheme.colors.onSecondaryContainer
+                                iconColor = AppTheme.colors.onPrimaryContainer
                             )
                         },
                         center = {
@@ -67,7 +67,7 @@ fun CountEventsModalDialog(
                                             EventsCountView.OFF -> null
                                         },
                                         typography = AppTheme.typography.bodyMedium,
-                                        color = AppTheme.colors.onSecondaryContainer,
+                                        color = AppTheme.colors.onPrimaryContainer,
                                     )
                                 }
                             )

@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
+import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBarTitle
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
@@ -32,15 +33,20 @@ internal fun ScheduleHeaderWidget(
     }
 
     AppTopBar(
-        titleText = namedSchedule.shortName,
-        subtitleText = if (scheduleTypeName != null && !isCustomSchedule) {
-            scheduleTypeName
-        } else null,
-        onTitleClick = {
-            onAction(ScheduleAction.OnTitleClicked)
+
+        title = {
+            AppTopBarTitle(
+                titleText = namedSchedule.shortName,
+                subtitleText = if (scheduleTypeName != null && !isCustomSchedule) {
+                    scheduleTypeName
+                } else null,
+                showTitleChevron = true,
+                onClick = {
+                    onAction(ScheduleAction.OnTitleClicked)
+                },
+            )
         },
-        showTitleChevron = true,
-        actions = {
+        end = {
             IconButton(
                 onClick = {
                     onAction(ScheduleAction.OnViewClicked(scheduleView))

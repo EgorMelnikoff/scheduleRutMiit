@@ -1,15 +1,11 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.widget
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
@@ -20,6 +16,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AsyncImage
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.search.R
@@ -31,14 +28,13 @@ import com.egormelnikoff.schedulerutmiit.search.utils.SearchType
 @Composable
 internal fun SearchContentWidget(
     state: SearchState,
-    contentPadding: PaddingValues,
+    paddingValues: PaddingValues,
     onAction: (SearchAction) -> Unit
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding()),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8),
-        horizontalAlignment = Alignment.Start
+    ScaffoldLazyColumn(
+        paddingValues = paddingValues,
+        disableHorizontalPadding = true,
+        itemSpacing = AppTheme.paddings.padding8,
     ) {
         if (state.groups.isNotEmpty() && (state.searchType == SearchType.ALL || state.searchType == SearchType.GROUPS)) {
             item {
@@ -46,7 +42,7 @@ internal fun SearchContentWidget(
                     modifier = Modifier.padding(horizontal = AppTheme.paddings.padding8),
                     text = stringResource(R.string.search_groups),
                     style = AppTheme.typography.titleSmall,
-                    color = AppTheme.colors.onSecondaryContainer
+                    color = AppTheme.colors.onPrimaryContainer
                 )
             }
             items(
@@ -89,7 +85,7 @@ internal fun SearchContentWidget(
                     modifier = Modifier.padding(horizontal = AppTheme.paddings.padding8),
                     text = stringResource(R.string.search_people),
                     style = AppTheme.typography.titleSmall,
-                    color = AppTheme.colors.onSecondaryContainer
+                    color = AppTheme.colors.onPrimaryContainer
                 )
             }
             items(
@@ -124,7 +120,7 @@ internal fun SearchContentWidget(
                                         text = person.position,
                                         maxLines = Int.MAX_VALUE,
                                         typography = AppTheme.typography.bodyMedium,
-                                        color = AppTheme.colors.onSecondaryContainer,
+                                        color = AppTheme.colors.onPrimaryContainer,
                                     )
                                 },
                             )

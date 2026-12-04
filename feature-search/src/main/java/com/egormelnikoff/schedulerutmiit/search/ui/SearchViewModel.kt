@@ -1,6 +1,5 @@
 package com.egormelnikoff.schedulerutmiit.search.ui
 
-import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
@@ -38,7 +37,7 @@ internal class SearchViewModel @Inject constructor(
     private val fetchScheduleCache: FetchScheduleCache,
     private val searchUseCase: SearchUseCase,
     private val appRouter: AppRouter,
-) : BaseViewModel<SearchState, SearchState, SearchAction>(SearchState()) {
+) : BaseViewModel<SearchState, SearchAction>(SearchState()) {
 
     val history = searchRepos.observeHistory()
         .stateIn(
@@ -68,7 +67,6 @@ internal class SearchViewModel @Inject constructor(
                     try {
                         searchUseCase(params)
                     } catch (e: Exception) {
-                        Log.e("", "", e)
                         _uiEventFlow.sendErrorEvent(e.toAppError())
                         setDefaultSearchState()
                         null
@@ -100,6 +98,8 @@ internal class SearchViewModel @Inject constructor(
                     searchType = SearchType.ALL
                 )
             }
+
+            SearchAction.OnBackClicked -> onBackClicked()
         }
     }
 
@@ -110,6 +110,10 @@ internal class SearchViewModel @Inject constructor(
                 searchType = searchType ?: this.searchType
             )
         }
+    }
+
+    private fun onBackClicked() {
+        appRouter.onBack()
     }
 
     private fun saveQueryToHistory(searchQuery: SearchQuery) {

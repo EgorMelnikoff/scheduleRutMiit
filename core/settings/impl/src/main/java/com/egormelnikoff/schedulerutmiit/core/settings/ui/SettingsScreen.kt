@@ -1,14 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.core.settings.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -34,9 +27,11 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
+import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyStaggeredGrid
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.theme.StatusBarProtection
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.isDarkTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.LoadingScreen
 
@@ -54,7 +49,17 @@ fun SettingsScreen(
     state: SettingsState,
     onAction: (SettingsAction) -> Unit,
 ) {
-    Scaffold { contentPadding ->
+    AppScaffold(
+        header = {
+            AppCenteredTopBar(
+                titleText = stringResource(R.string.settings_title),
+                rounded = true,
+                navAction = {
+                    onAction(SettingsAction.OnBackClicked)
+                }
+            )
+        }
+    ) { paddingValues ->
         if (state.appSettings == null) {
             LoadingScreen()
         } else {
@@ -73,20 +78,10 @@ fun SettingsScreen(
 
             val visibleSettings = visibleSettingsIds.map { stringResource(it) }
 
-            LazyVerticalStaggeredGrid(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(AppTheme.colors.background),
-                columns = StaggeredGridCells.Adaptive(minSize = 300.dp),
-                verticalItemSpacing = AppTheme.paddings.padding16,
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding16),
-                contentPadding = PaddingValues(
-                    start = AppTheme.paddings.padding16,
-                    end = AppTheme.paddings.padding16,
-                    top = contentPadding.calculateTopPadding() + AppTheme.paddings.padding16,
-                    bottom = contentPadding.calculateBottomPadding()
-                ),
-                state = settingsListState
+            ScaffoldLazyStaggeredGrid(
+                state = settingsListState,
+                itemSpacing = AppTheme.paddings.padding16,
+                paddingValues = paddingValues
             ) {
                 item {
                     ColumnGroup(
@@ -124,7 +119,7 @@ fun SettingsScreen(
                                                         ScheduleView.LIST -> stringResource(R.string.settings_full_list)
                                                     },
                                                     typography = AppTheme.typography.bodyMedium,
-                                                    color = AppTheme.colors.onSecondaryContainer,
+                                                    color = AppTheme.colors.onPrimaryContainer,
                                                 )
                                             },
                                         )
@@ -143,7 +138,7 @@ fun SettingsScreen(
                                         Icon(
                                             icon = AppTheme.icons.eventView,
                                             iconSize = 20.dp,
-                                            iconColor = AppTheme.colors.onSecondaryContainer
+                                            iconColor = AppTheme.colors.onPrimaryContainer
                                         )
                                     },
                                     center = {
@@ -161,7 +156,7 @@ fun SettingsScreen(
                                                         .replaceFirstChar { it.uppercase() },
                                                     maxLines = 1,
                                                     typography = AppTheme.typography.bodyMedium,
-                                                    color = AppTheme.colors.onSecondaryContainer,
+                                                    color = AppTheme.colors.onPrimaryContainer,
                                                 )
                                             }
                                         )
@@ -211,7 +206,7 @@ fun SettingsScreen(
                                                         EventsCountView.OFF -> stringResource(R.string.settings_off)
                                                     },
                                                     typography = AppTheme.typography.bodyMedium,
-                                                    color = AppTheme.colors.onSecondaryContainer,
+                                                    color = AppTheme.colors.onPrimaryContainer,
                                                 )
                                             }
                                         )
@@ -230,7 +225,7 @@ fun SettingsScreen(
                                         Icon(
                                             icon = AppTheme.icons.sun,
                                             iconSize = 20.dp,
-                                            iconColor = AppTheme.colors.onSecondaryContainer
+                                            iconColor = AppTheme.colors.onPrimaryContainer
                                         )
                                     },
                                     center = {
@@ -307,7 +302,7 @@ fun SettingsScreen(
                                                         EventExtraPolicy.BY_DATES -> stringResource(R.string.settings_by_dates)
                                                     },
                                                     typography = AppTheme.typography.bodyMedium,
-                                                    color = AppTheme.colors.onSecondaryContainer,
+                                                    color = AppTheme.colors.onPrimaryContainer,
                                                 )
                                             }
                                         )
@@ -326,7 +321,7 @@ fun SettingsScreen(
                                         Icon(
                                             icon = AppTheme.icons.undelete,
                                             iconSize = 20.dp,
-                                            iconColor = AppTheme.colors.onSecondaryContainer
+                                            iconColor = AppTheme.colors.onPrimaryContainer
                                         )
                                     },
                                     center = {
@@ -341,7 +336,7 @@ fun SettingsScreen(
                                                     text = stringResource(R.string.settings_not_delete_schedules_message),
                                                     maxLines = 3,
                                                     typography = AppTheme.typography.bodyMedium,
-                                                    color = AppTheme.colors.onSecondaryContainer,
+                                                    color = AppTheme.colors.onPrimaryContainer,
                                                 )
                                             },
                                         )
@@ -401,7 +396,7 @@ fun SettingsScreen(
                                                         Theme.SYSTEM -> stringResource(R.string.settings_auto)
                                                     },
                                                     typography = AppTheme.typography.bodyMedium,
-                                                    color = AppTheme.colors.onSecondaryContainer,
+                                                    color = AppTheme.colors.onPrimaryContainer,
                                                 )
                                             },
                                         )
@@ -420,7 +415,7 @@ fun SettingsScreen(
                                         Icon(
                                             icon = AppTheme.icons.info,
                                             iconSize = 20.dp,
-                                            iconColor = AppTheme.colors.onSecondaryContainer,
+                                            iconColor = AppTheme.colors.onPrimaryContainer,
                                             showBadge = state.updatesAvailable,
                                         )
                                     },
@@ -445,7 +440,6 @@ fun SettingsScreen(
                     )
                 }
             }
-            StatusBarProtection()
 
             when (state.activeDialog) {
                 is SettingsDialog.ScheduleView -> {

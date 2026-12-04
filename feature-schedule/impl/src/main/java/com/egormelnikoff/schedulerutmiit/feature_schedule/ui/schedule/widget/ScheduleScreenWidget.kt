@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
@@ -81,7 +80,7 @@ internal fun ScheduleScreenWidget(
                                         imageVector = AppTheme.icons.search,
                                         shape = shape,
                                         onClick = {
-                                            onAction(ScheduleAction.OnOpenDialog(Route.Dialog.SearchDialog))
+                                            onAction(ScheduleAction.OnOpenDialog(Route.Dialog.Search))
                                         },
                                     )
                                 },
@@ -92,7 +91,7 @@ internal fun ScheduleScreenWidget(
                                         imageVector = AppTheme.icons.add,
                                         shape = shape,
                                         onClick = {
-                                            onAction(ScheduleAction.OnOpenDialog(Route.Dialog.AddScheduleDialog))
+                                            onAction(ScheduleAction.OnOpenDialog(Route.Dialog.AddSchedule))
                                         },
                                     )
                                 }
@@ -111,7 +110,7 @@ internal fun ScheduleScreenWidget(
                         )
                     )
                 },
-                paddingBottom = contentPadding.calculateBottomPadding() - 16.dp
+                paddingValues = contentPadding
             )
         }
 
@@ -119,7 +118,7 @@ internal fun ScheduleScreenWidget(
             ErrorScreen(
                 title = stringResource(R.string.schedule_error),
                 subtitle = stringResource(R.string.schedule_error_load_schedule),
-                paddingTop = contentPadding.calculateTopPadding(),
+                paddingValues = contentPadding,
                 button = {
                     AppButton(
                         modifier = Modifier.fillMaxWidth(),
@@ -129,8 +128,7 @@ internal fun ScheduleScreenWidget(
                             onAction(ScheduleAction.OnReturnToDefault)
                         },
                     )
-                },
-                paddingBottom = contentPadding.calculateBottomPadding()
+                }
             )
         }
 
@@ -143,7 +141,7 @@ internal fun ScheduleScreenWidget(
                     title = "¯\\_(ツ)_/¯",
                     subtitle = stringResource(R.string.schedule_empty_here),
                     isBoldTitle = false,
-                    paddingBottom = contentPadding.calculateBottomPadding()
+                    paddingValues = contentPadding
                 )
             } else {
                 ScheduleContentWidget(

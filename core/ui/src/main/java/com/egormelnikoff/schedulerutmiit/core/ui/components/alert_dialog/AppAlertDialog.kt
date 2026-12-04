@@ -66,9 +66,9 @@ fun AppAlertDialog(
                 )
             }
         },
-        containerColor = AppTheme.colors.background,
-        titleContentColor = AppTheme.colors.onBackground,
-        textContentColor = AppTheme.colors.onSecondaryContainer,
-        iconContentColor = AppTheme.colors.onSecondaryContainer
+        containerColor = AppTheme.colors.surface,
+        titleContentColor = AppTheme.colors.onSurface,
+        textContentColor = AppTheme.colors.onBackground,
+        iconContentColor = AppTheme.colors.onBackground
     )
 }

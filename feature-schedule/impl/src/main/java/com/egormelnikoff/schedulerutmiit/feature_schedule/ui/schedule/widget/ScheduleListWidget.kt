@@ -93,7 +93,9 @@ internal fun ScheduleListWidget(
             title = "¯\\_(ツ)_/¯",
             subtitle = stringResource(R.string.schedule_no_classes),
             isBoldTitle = false,
-            paddingBottom = paddingBottom
+            paddingValues = PaddingValues(
+                bottom = paddingBottom
+            )
         )
     }
 }

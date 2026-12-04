@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.widget
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -10,17 +10,21 @@ import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.AppShimmerCard
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.ShimmerBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
-internal fun SearchLoadingWidget() {
+internal fun SearchLoadingWidget(
+    paddingValues: PaddingValues
+) {
     ShimmerBox(
-        modifier = Modifier.padding(
-            horizontal = AppTheme.paddings.padding8
-        )
+        modifier = Modifier
+            .padding(
+                horizontal = AppTheme.paddings.padding8
+            )
     ) { brush ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding20)
+        ScaffoldColumn(
+            paddingValues = paddingValues
         ) {
             SearchBlockLoading(brush, 3)
             SearchBlockLoading(brush, 2)

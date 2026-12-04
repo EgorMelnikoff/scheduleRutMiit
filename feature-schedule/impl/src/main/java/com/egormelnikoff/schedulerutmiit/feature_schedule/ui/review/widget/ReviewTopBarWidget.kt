@@ -18,6 +18,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.dayMonthYearFormatter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
+import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBarTitle
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.ReviewAction
@@ -46,33 +47,37 @@ internal fun ReviewTopBarWidget(
     )
 
     AppTopBar(
-        titleText = when (reviewState.dayPeriod) {
-            DayPeriod.MORNING -> stringResource(R.string.schedule_good_morning)
-            DayPeriod.DAY -> stringResource(R.string.schedule_good_afternoon)
-            DayPeriod.EVENING -> stringResource(R.string.schedule_good_evening)
-            DayPeriod.NIGHT -> stringResource(R.string.schedule_good_night)
-        } + "!",
-        subtitleText = reviewState.summaryState?.let { reviewData ->
-            buildString {
-                when (reviewData.date) {
-                    reviewState.currentDate -> append(stringResource(R.string.schedule_today))
-                    reviewState.currentDate?.plusDays(1) -> append(stringResource(R.string.schedule_tomorrow))
-                    else -> reviewData.date.format(dayMonthYearFormatter)
-                }
+        title = {
+            AppTopBarTitle(
+                titleText = when (reviewState.dayPeriod) {
+                    DayPeriod.MORNING -> stringResource(R.string.schedule_good_morning)
+                    DayPeriod.DAY -> stringResource(R.string.schedule_good_afternoon)
+                    DayPeriod.EVENING -> stringResource(R.string.schedule_good_evening)
+                    DayPeriod.NIGHT -> stringResource(R.string.schedule_good_night)
+                } + "!",
+                subtitleText = reviewState.summaryState?.let { reviewData ->
+                    buildString {
+                        when (reviewData.date) {
+                            reviewState.currentDate -> append(stringResource(R.string.schedule_today))
+                            reviewState.currentDate?.plusDays(1) -> append(stringResource(R.string.schedule_tomorrow))
+                            else -> reviewData.date.format(dayMonthYearFormatter)
+                        }
 
-                append(" ")
+                        append(" ")
 
-                if (reviewData.events.isEmpty()) {
-                    append(stringResource(R.string.schedule_no_events).replaceFirstChar { it.lowercase() })
-                } else {
-                    append(
-                        "${reviewData.events.size} " + pluralStringResource(
-                            R.plurals.schedule_events,
-                            reviewData.events.size
-                        )
-                    )
-                }
-            }
+                        if (reviewData.events.isEmpty()) {
+                            append(stringResource(R.string.schedule_no_events).replaceFirstChar { it.lowercase() })
+                        } else {
+                            append(
+                                "${reviewData.events.size} " + pluralStringResource(
+                                    R.plurals.schedule_events,
+                                    reviewData.events.size
+                                )
+                            )
+                        }
+                    }
+                },
+            )
         },
         scrollBehavior = if (usedPhoto) scrollBehavior else null,
         contentColor = contentColor

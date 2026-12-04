@@ -28,7 +28,7 @@ internal fun CurriculumSemesterHeaderWidget(
         targetValue = if (expanded) 180f else 0f,
     )
     val backgroundColor by animateColorAsState(
-        targetValue = if (expanded) AppTheme.colors.primary else AppTheme.colors.secondaryContainer,
+        targetValue = if (expanded) AppTheme.colors.primary else AppTheme.colors.surface,
         animationSpec = tween(durationMillis = 300),
         label = "BackgroundColorAnimation"
     )
@@ -38,7 +38,7 @@ internal fun CurriculumSemesterHeaderWidget(
         label = "ContentColorAnimation"
     )
     val secondaryContentColor by animateColorAsState(
-        targetValue = if (expanded) AppTheme.colors.onPrimary else AppTheme.colors.onSecondaryContainer,
+        targetValue = if (expanded) AppTheme.colors.onPrimary else AppTheme.colors.onPrimaryContainer,
         animationSpec = tween(durationMillis = 300),
         label = "SecondaryContentColorAnimation"
     )

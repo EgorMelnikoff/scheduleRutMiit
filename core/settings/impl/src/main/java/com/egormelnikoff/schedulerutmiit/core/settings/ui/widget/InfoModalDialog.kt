@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
 import android.widget.Toast
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -45,6 +43,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppAssistChip
+import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
@@ -132,7 +131,7 @@ fun InfoModalDialog(
                                         shape = AppTheme.shapes.small
                                     )
                                     .padding(AppTheme.paddings.padding4),
-                                imageVector = AppTheme.icons.alert,
+                                imageVector = AppTheme.icons.error,
                                 contentDescription = null,
                                 tint = AppTheme.colors.onPrimary
                             )
@@ -153,15 +152,8 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.logoGithub,
-                            colors = AssistChipDefaults.assistChipColors(
-                                containerColor = AppTheme.colors.background,
-                                labelColor = AppTheme.colors.onBackground,
-                                leadingIconContentColor = AppTheme.colors.onSecondaryContainer
-                            ),
-                            border = BorderStroke(
-                                color = AppTheme.colors.outline,
-                                width = 0.5.dp
-                            ),
+                            style = AppChipStyle.FLOOR_1,
+                            hasBorder = true,
                             title = stringResource(R.string.settings_github),
                             onClick = {
                                 uriHandler.openUri(Links.GITHUB_APP_LATEST_RELEASE)
@@ -172,16 +164,9 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.logoGooglePlay,
-                            colors = AssistChipDefaults.assistChipColors(
-                                containerColor = AppTheme.colors.background,
-                                labelColor = AppTheme.colors.onBackground,
-                                leadingIconContentColor = Color.Unspecified
-                            ),
+                            style = AppChipStyle.FLOOR_1_UNSPECIFIED,
                             isUnspecifiedIconColor = true,
-                            border = BorderStroke(
-                                color = AppTheme.colors.outline,
-                                width = 0.5.dp
-                            ),
+                            hasBorder = true,
                             title = stringResource(R.string.settings_google_play),
                             onClick = {
                                 uriHandler.openUri(Links.GOOGLE_PLAY)
@@ -192,16 +177,9 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.logoRustore,
-                            colors = AssistChipDefaults.assistChipColors(
-                                containerColor = AppTheme.colors.background,
-                                labelColor = AppTheme.colors.onBackground,
-                                leadingIconContentColor = Color.Unspecified
-                            ),
+                            style = AppChipStyle.FLOOR_1_UNSPECIFIED,
                             isUnspecifiedIconColor = true,
-                            border = BorderStroke(
-                                color = AppTheme.colors.outline,
-                                width = 0.5.dp
-                            ),
+                            hasBorder = true,
                             title = stringResource(R.string.settings_rustore),
                             onClick = {
                                 uriHandler.openUri(Links.RU_STORE)
@@ -223,16 +201,9 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.logoTelegram,
-                            colors = AssistChipDefaults.assistChipColors(
-                                containerColor = AppTheme.colors.background,
-                                labelColor = AppTheme.colors.onBackground,
-                                leadingIconContentColor = Color.Unspecified
-                            ),
+                            style = AppChipStyle.FLOOR_1_UNSPECIFIED,
                             isUnspecifiedIconColor = true,
-                            border = BorderStroke(
-                                color = AppTheme.colors.outline,
-                                width = 0.5.dp
-                            ),
+                            hasBorder = true,
                             title = stringResource(R.string.settings_telegram),
                             onClick = {
                                 uriHandler.openUri(Links.TG_APP_CHANNEL_URL)
@@ -243,15 +214,8 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.email,
-                            colors = AssistChipDefaults.assistChipColors(
-                                containerColor = AppTheme.colors.background,
-                                labelColor = AppTheme.colors.onBackground,
-                                leadingIconContentColor = AppTheme.colors.onSecondaryContainer
-                            ),
-                            border = BorderStroke(
-                                color = AppTheme.colors.outline,
-                                width = 0.5.dp
-                            ),
+                            style = AppChipStyle.FLOOR_1_UNSPECIFIED,
+                            hasBorder = true,
                             title = stringResource(R.string.settings_email),
                             onClick = {
                                 val intent = Intent(Intent.ACTION_SENDTO).apply {
@@ -276,7 +240,9 @@ fun InfoModalDialog(
             }
 
 
-            RoundedBox {
+            RoundedBox(
+                backgroundColor = AppTheme.colors.surface
+            ) {
                 AppCell(
                     center = {
                         CenterContent(
@@ -289,7 +255,7 @@ fun InfoModalDialog(
                                 TextBlock(
                                     text = stringResource(R.string.settings_developer),
                                     typography = AppTheme.typography.bodyMedium,
-                                    color = AppTheme.colors.onSecondaryContainer,
+                                    color = AppTheme.colors.onPrimaryContainer,
                                 )
                             }
                         )
@@ -305,7 +271,9 @@ fun InfoModalDialog(
                 )
             }
 
-            RoundedBox {
+            RoundedBox(
+                backgroundColor = AppTheme.colors.surface
+            ) {
                 AppCell(
                     center = {
                         TextBlock(

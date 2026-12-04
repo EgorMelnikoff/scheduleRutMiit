@@ -1,24 +1,30 @@
 package com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event
 
 import android.content.Context
-import android.widget.Toast
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import com.egormelnikoff.schedulerutmiit.core.common.error.AppError
 import com.egormelnikoff.schedulerutmiit.core.common.error.getMessage
 
 import com.egormelnikoff.schedulerutmiit.core.ui.components.snackbar_host.AppSnackbarVisuals
+import com.egormelnikoff.schedulerutmiit.core.ui.components.snackbar_host.SnackBarType
 import kotlinx.coroutines.flow.MutableSharedFlow
 
 sealed interface UiEvent {
     data class ErrorMessage(
         val appError: AppError,
-        val useSnackBar: Boolean = true
     ) : UiEvent
 
     data class InfoMessage(
         val message: UiText,
-        val useSnackBar: Boolean = true
+    ) : UiEvent
+
+    data class SuccessMessage(
+        val message: UiText,
+    ) : UiEvent
+
+    data class WarningMessage(
+        val message: UiText,
     ) : UiEvent
 }
 
@@ -29,31 +35,42 @@ suspend fun UiEvent.handle(
     val message = this.toMessage(context)
     when (this) {
         is UiEvent.ErrorMessage -> {
-            if (this.useSnackBar) {
-                snackBarHostState.showSnackbar(
-                    AppSnackbarVisuals(
-                        message = message,
-                        isError = true,
-                        duration = SnackbarDuration.Long
-                    )
+            snackBarHostState.showSnackbar(
+                AppSnackbarVisuals(
+                    message = message,
+                    type = SnackBarType.ERROR,
+                    duration = SnackbarDuration.Long
                 )
-            } else {
-                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
-            }
+            )
         }
 
         is UiEvent.InfoMessage -> {
-            if (this.useSnackBar) {
-                snackBarHostState.showSnackbar(
-                    AppSnackbarVisuals(
-                        message = message,
-                        isError = false,
-                        duration = SnackbarDuration.Short
-                    )
+            snackBarHostState.showSnackbar(
+                AppSnackbarVisuals(
+                    message = message,
+                    type = SnackBarType.INFO,
+                    duration = SnackbarDuration.Short
                 )
-            } else {
-                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-            }
+            )
+        }
+
+        is UiEvent.SuccessMessage -> {
+            snackBarHostState.showSnackbar(
+                AppSnackbarVisuals(
+                    message = message,
+                    type = SnackBarType.SUCCESS,
+                    duration = SnackbarDuration.Short
+                )
+            )
+        }
+        is UiEvent.WarningMessage -> {
+            snackBarHostState.showSnackbar(
+                AppSnackbarVisuals(
+                    message = message,
+                    type = SnackBarType.WARNING,
+                    duration = SnackbarDuration.Short
+                )
+            )
         }
     }
 }
@@ -62,6 +79,8 @@ fun UiEvent.toMessage(context: Context): String {
     return when (this) {
         is UiEvent.ErrorMessage -> appError.getMessage(context)
         is UiEvent.InfoMessage -> message.asString(context)
+        is UiEvent.SuccessMessage -> message.asString(context)
+        is UiEvent.WarningMessage -> message.asString(context)
     }
 }
 
@@ -71,6 +90,6 @@ suspend fun MutableSharedFlow<UiEvent>.sendErrorEvent(appError: AppError) {
         UiEvent.ErrorMessage(appError)
     )
 }
-suspend fun MutableSharedFlow<UiEvent>.sendInfoEvent(infoMessage: UiEvent.InfoMessage) {
+suspend fun MutableSharedFlow<UiEvent>.sendEvent(infoMessage: UiEvent) {
     this.emit(infoMessage)
 }

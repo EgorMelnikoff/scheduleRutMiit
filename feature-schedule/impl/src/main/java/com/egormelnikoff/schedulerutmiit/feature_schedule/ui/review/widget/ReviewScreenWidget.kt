@@ -1,12 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.widget
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -22,6 +17,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.AppSettings
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.isDarkTheme
@@ -58,9 +55,10 @@ internal fun ReviewScreenWidget(
         )
     }
 
-    Scaffold(
+    AppScaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
+        contentPadding = contentPadding,
+        header = {
             ReviewTopBarWidget(
                 scrollBehavior = scrollBehavior,
                 overlappedFraction = overlappedFraction,
@@ -70,16 +68,11 @@ internal fun ReviewScreenWidget(
                 onAction = onAction
             )
         }
-    ) { internalPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(AppTheme.colors.background),
-            contentPadding = PaddingValues(
-                top = if (appSettings?.usedImageInReview == true) 0.dp else internalPadding.calculateTopPadding() + AppTheme.paddings.padding12,
-                bottom = contentPadding.calculateBottomPadding()
-            ),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
+    ) { paddingValues ->
+        ScaffoldLazyColumn(
+            paddingValues = paddingValues,
+            disableHorizontalPadding = true,
+            disableTopPadding = true
         ) {
             if (appSettings?.usedImageInReview == true) {
                 reviewImageWidget(reviewState)

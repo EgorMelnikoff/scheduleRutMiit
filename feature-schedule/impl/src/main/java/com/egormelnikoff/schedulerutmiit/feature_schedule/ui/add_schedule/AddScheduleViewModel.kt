@@ -14,7 +14,7 @@ internal class AddScheduleViewModel @Inject constructor(
     private val addCustomNamedScheduleUseCase: AddCustomNamedScheduleUseCase,
     private val appRouter: AppRouter,
     private val namedScheduleRepos: NamedScheduleRepos
-) : BaseViewModel<AddScheduleState, AddScheduleState, AddScheduleAction>(AddScheduleState()) {
+) : BaseViewModel<AddScheduleState, AddScheduleAction>(AddScheduleState()) {
 
     override fun onAction(action: AddScheduleAction) {
         when (action) {

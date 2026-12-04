@@ -2,14 +2,14 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.widg
 
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.HiddenEventsAction
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.model.HiddenEventVo
 
 internal fun LazyListScope.hiddenEventsContentWidget(
-    hiddenEvents: List<Event>,
+    items: List<HiddenEventVo>,
     onAction: (HiddenEventsAction) -> Unit
 ) {
-    items(hiddenEvents) { event ->
+    items(items) { event ->
         HiddenEventItemWidget(
             event, onAction
         )

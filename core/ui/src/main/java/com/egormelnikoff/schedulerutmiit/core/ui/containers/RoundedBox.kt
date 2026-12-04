@@ -17,8 +17,9 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
 fun RoundedBox(
+    modifier: Modifier = Modifier,
     title: String? = null,
-    backgroundColor: Color = AppTheme.colors.secondaryContainer,
+    backgroundColor: Color = AppTheme.colors.background,
     shape: CornerBasedShape? = AppTheme.shapes.medium,
     onClick: () -> Unit = {},
     content: @Composable () -> Unit
@@ -31,14 +32,14 @@ fun RoundedBox(
                 modifier = Modifier.padding(horizontal = AppTheme.paddings.padding4),
                 text = it,
                 style = AppTheme.typography.titleSmall,
-                color = AppTheme.colors.onSecondaryContainer,
+                color = AppTheme.colors.onPrimaryContainer,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
 
         Box(
-            modifier = Modifier
+            modifier = modifier
                 .let {
                     if (shape != null) it.clip(shape) else it
                 }
