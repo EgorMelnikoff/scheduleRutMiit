@@ -1,6 +1,5 @@
 package com.egormelnikoff.schedulerutmiit.core.ui.view_model
 
-import android.app.Notification
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.ViewModel

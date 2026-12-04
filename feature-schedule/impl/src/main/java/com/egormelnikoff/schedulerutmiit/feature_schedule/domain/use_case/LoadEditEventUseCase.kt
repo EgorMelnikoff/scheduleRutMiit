@@ -1,6 +1,5 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case
 
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.EventLocal
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.ScheduleDataSource
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventState

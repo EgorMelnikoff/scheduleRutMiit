@@ -31,8 +31,8 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAler
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.getColorByIndex
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 
 @Composable
 internal fun ScheduleItemSingleWidget(
