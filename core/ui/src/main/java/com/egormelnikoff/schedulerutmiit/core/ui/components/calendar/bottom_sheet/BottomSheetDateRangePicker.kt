@@ -94,7 +94,7 @@ fun BottomSheetDateRangePicker(
                 }
             },
             colors = DatePickerDefaults.colors(
-                containerColor = AppTheme.colors.surface,
+                containerColor = AppTheme.colors.background,
                 titleContentColor = AppTheme.colors.onSurface,
                 dividerColor = AppTheme.colors.outline,
                 dateTextFieldColors = TextFieldDefaults.colors(
@@ -115,7 +115,7 @@ fun BottomSheetDateRangePicker(
 
                 ),
 
-                dayInSelectionRangeContainerColor = AppTheme.colors.background
+                dayInSelectionRangeContainerColor = AppTheme.colors.surface
             )
         )
     }
