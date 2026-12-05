@@ -199,7 +199,8 @@ internal class EventViewModel @AssistedInject constructor(
 
     private fun onHideEvent(eventId: Long) {
         viewModelScope.launch {
-            eventRepos.updateIsHidden(eventId, false)
+            eventRepos.updateIsHidden(eventId, true)
+            appRouter.onBack()
         }
     }
 
