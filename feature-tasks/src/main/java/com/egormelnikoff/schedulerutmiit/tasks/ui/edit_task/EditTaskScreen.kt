@@ -23,6 +23,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
+import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFieldStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.time_picker.AppTimePicker
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
@@ -78,6 +79,7 @@ fun EditTaskScreen(
                     item {
                         AppTextField(
                             modifier = Modifier.fillMaxWidth(),
+                            style = AppTextFieldStyle.FLOOR_1,
                             value = editTaskState.editTaskForm.text,
                             placeholderText = stringResource(R.string.tasks_class_name),
                             keyboardOptions = KeyboardOptions(

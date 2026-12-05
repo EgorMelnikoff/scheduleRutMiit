@@ -238,7 +238,9 @@ internal fun SingleTask(
 ) {
     var showExpandedMenu by remember { mutableStateOf(false) }
 
-    RoundedBox {
+    RoundedBox(
+        backgroundColor = AppTheme.colors.surface
+    ) {
         AppCell(
             start = {
                 if (task.tag != 0) {
