@@ -19,7 +19,7 @@ internal fun BadgeWidget(
     Row(
         modifier = Modifier
             .clip(AppTheme.shapes.small)
-            .background(AppTheme.colors.background)
+            .background(AppTheme.colors.primaryContainer)
             .padding(
                 horizontal = AppTheme.paddings.padding8,
                 vertical = AppTheme.paddings.padding4
