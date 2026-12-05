@@ -26,9 +26,7 @@ internal fun CurriculumSavedPlansWidget(
         item {
             Text(
                 modifier = Modifier.padding(
-                    top = AppTheme.paddings.padding4,
-                    start = AppTheme.paddings.padding4,
-                    end = AppTheme.paddings.padding4
+                   horizontal = AppTheme.paddings.padding4
                 ),
                 text = stringResource(R.string.currivulum_favorites),
                 style = AppTheme.typography.titleSmall,

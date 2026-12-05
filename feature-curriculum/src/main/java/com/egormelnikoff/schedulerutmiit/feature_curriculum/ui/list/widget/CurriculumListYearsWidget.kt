@@ -50,8 +50,7 @@ internal fun CurriculumListYearsWidget(
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8),
                 state = lazyListState,
                 contentPadding = PaddingValues(
-                    vertical = AppTheme.paddings.padding12,
-                    horizontal = AppTheme.paddings.padding8
+                    AppTheme.paddings.padding12,
                 )
             ) {
                 item {
