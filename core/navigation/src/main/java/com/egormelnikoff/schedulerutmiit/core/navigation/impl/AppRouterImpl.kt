@@ -14,14 +14,18 @@ class AppRouterImpl @Inject constructor() : AppRouter {
         route: Route,
         back: Boolean
     ) {
+
+
         when (route) {
-            is Route.Page -> openPage(route)
+            is Route.Page -> {
+                openPage(route)
+                if (back) onBack()
+            }
             is Route.Dialog -> {
+                if (back) onBack()
                 dialogBackStack.add(route)
             }
         }
-
-        if (back) onBack()
     }
 
     override fun onBack() {

@@ -191,7 +191,7 @@ internal fun ScheduleItemSingleWidget(
         }
 
         DropdownMenu(
-            containerColor = AppTheme.colors.background,
+            containerColor = AppTheme.colors.surface,
             expanded = showExpandedMenu,
             shape = AppTheme.shapes.medium,
             onDismissRequest = { showExpandedMenu = false }

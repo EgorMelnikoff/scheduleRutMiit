@@ -206,6 +206,7 @@ internal class EventViewModel @AssistedInject constructor(
     private fun onDeleteEvent(eventId: Long) {
         viewModelScope.launch {
             eventRepos.deleteById(eventId)
+            appRouter.onBack()
         }
     }
 

@@ -57,6 +57,7 @@ internal fun FirstStepAddEventWidget(
         }
         RoundedBox(
             backgroundColor = Color.Unspecified,
+            shape = AppTheme.shapes.none,
             title = stringResource(R.string.schedule_class_type),
         ) {
             FlowRow(
@@ -71,7 +72,7 @@ internal fun FirstStepAddEventWidget(
                         title = type
                             ?: stringResource(R.string.schedule_not_specified),
                         imageVector = null,
-                        style = AppChipStyle.TRANSPARENT,
+                        style = AppChipStyle.SURFACE,
                         selected = type == state.editForm.type,
                         onClick = {
                             onAction(AddEventAction.OnTypeChanged(type))

@@ -34,6 +34,7 @@ fun DaySelector(
 
     RoundedBox(
         title = stringResource(R.string.ui_day_of_week),
+        shape = AppTheme.shapes.none,
         backgroundColor = Color.Unspecified
     ) {
         Row(
@@ -50,7 +51,7 @@ fun DaySelector(
                         LocalLocale.current.platformLocale
                     ) ?: stringResource(R.string.ui_not_specified),
                     imageVector = null,
-                    style = AppChipStyle.TRANSPARENT,
+                    style = AppChipStyle.SURFACE,
                     selected = currentDate.dayOfWeek == dateEvent?.dayOfWeek,
                     onClick = {
                         onSelectDateEvent(currentDate)
