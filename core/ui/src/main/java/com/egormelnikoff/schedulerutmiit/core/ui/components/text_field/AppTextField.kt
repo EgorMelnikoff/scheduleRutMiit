@@ -61,7 +61,7 @@ fun AppTextField(
                 focusedContainerColor = AppTheme.colors.surface,
                 unfocusedContainerColor = AppTheme.colors.surface,
 
-                focusedTextColor = AppTheme.colors.onSurface,
+                focusedTextColor = AppTheme.colors.onBackground,
                 unfocusedTextColor = AppTheme.colors.onSurface,
 
                 focusedIndicatorColor = Color.Transparent,
