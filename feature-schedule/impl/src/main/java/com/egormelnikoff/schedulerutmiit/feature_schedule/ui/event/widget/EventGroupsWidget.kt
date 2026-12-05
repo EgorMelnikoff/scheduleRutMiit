@@ -36,7 +36,7 @@ internal fun LazyListScope.eventGroupsWidget(
                         groups.forEach { group ->
                             AppAssistChip (
                                 title = group.name,
-                                style = AppChipStyle.FLOOR_1,
+                                style = AppChipStyle.SURFACE_ACTION,
                                 enabled = !event.isCustomEvent,
                                 onClick = {
                                     onAction(

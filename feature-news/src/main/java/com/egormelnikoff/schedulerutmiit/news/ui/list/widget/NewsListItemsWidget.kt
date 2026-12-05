@@ -52,9 +52,9 @@ internal fun LazyStaggeredGridScope.newsListItemsWidget(
                 Image(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .alpha(transition)
                         .height(150.dp)
-                        .background(AppTheme.colors.background),
+                        .background(AppTheme.colors.primaryContainer)
+                        .alpha(transition),
                     contentScale = ContentScale.Crop,
                     painter = model,
                     contentDescription = null,

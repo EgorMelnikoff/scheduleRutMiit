@@ -8,6 +8,7 @@ import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
 internal data class CurriculumListUiState(
     val searchQuery: String = "",
     val plansList: List<Plan> = emptyList(),
+    val savedPlans: List<Plan> = emptyList(),
     val years: List<Int> = emptyList(),
     val selectedYear: Int? = null,
     val isEmptyQuery: Boolean = true,

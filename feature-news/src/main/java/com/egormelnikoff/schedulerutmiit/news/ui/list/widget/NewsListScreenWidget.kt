@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.news.ui.list.widget
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.paging.LoadState
@@ -15,6 +16,7 @@ import com.egormelnikoff.schedulerutmiit.news.ui.list.NewsListAction
 internal fun NewsListScreenWidget(
     contentPadding: PaddingValues,
     newsList: LazyPagingItems<NewsShort>,
+    lazyListState: LazyStaggeredGridState,
     onAction: (NewsListAction) -> Unit
 ) {
     AppScaffold(
@@ -36,6 +38,7 @@ internal fun NewsListScreenWidget(
             is LoadState.NotLoading -> NewsListContentWidget(
                 paddingValues = paddingValues,
                 newsList = newsList,
+                lazyListState = lazyListState,
                 onAction = onAction
             )
         }

@@ -31,7 +31,7 @@ fun ScaffoldLazyColumn(
             .then(
                 if (ScaffoldPaddingSide.Top in enabledSides) {
                     Modifier.padding(
-                        top = paddingValues.calculateTopPadding() + AppTheme.paddings.padding12
+                        top = paddingValues.calculateTopPadding()
                     )
                 } else {
                     Modifier
@@ -45,6 +45,11 @@ fun ScaffoldLazyColumn(
             },
             end = if (ScaffoldPaddingSide.End in enabledSides) {
                 paddingValues.calculateEndPadding(layoutDirection)
+            } else {
+                0.dp
+            },
+            top = if (ScaffoldPaddingSide.Top in enabledSides) {
+                AppTheme.paddings.padding12
             } else {
                 0.dp
             },

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -70,6 +71,8 @@ fun PageHost(
     appRouter: AppRouter,
     settingsState: SettingsState,
 ) {
+    val newsLazyListState = rememberLazyStaggeredGridState()
+
     Scaffold(
         containerColor = AppTheme.colors.background,
         bottomBar = {
@@ -119,6 +122,7 @@ fun PageHost(
 
                 entry<Route.Page.News> {
                     NewsScreen(
+                        lazyListState = newsLazyListState,
                         contentPadding = contentPadding
                     )
                 }

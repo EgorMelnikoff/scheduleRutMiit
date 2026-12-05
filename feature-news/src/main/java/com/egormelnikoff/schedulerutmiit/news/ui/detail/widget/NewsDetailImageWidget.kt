@@ -44,7 +44,7 @@ internal fun LazyListScope.newsDetailImageWidget(
                     modifier = Modifier
                         .fillMaxSize()
                         .height(270.dp)
-                        .background(AppTheme.colors.background)
+                        .background(AppTheme.colors.primaryContainer)
                         .alpha(transition),
                     painter = model,
                     contentScale = ContentScale.Crop,

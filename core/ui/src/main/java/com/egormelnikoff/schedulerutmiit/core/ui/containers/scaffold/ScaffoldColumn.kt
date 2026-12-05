@@ -44,13 +44,13 @@ fun ScaffoldColumn(
         verticalArrangement = Arrangement.spacedBy(itemSpacing)
     ) {
         if (ScaffoldPaddingSide.Top in enabledSides) {
-            SpacerHeight(paddingValues.calculateTopPadding() + AppTheme.paddings.padding12)
+            SpacerHeight(paddingValues.calculateTopPadding())
         }
 
         content.invoke(this)
 
         if (ScaffoldPaddingSide.Bottom in enabledSides) {
-            SpacerHeight(paddingValues.calculateBottomPadding() + AppTheme.paddings.padding12)
+            SpacerHeight(paddingValues.calculateBottomPadding())
         }
     }
 }

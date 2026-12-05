@@ -25,7 +25,7 @@ fun AppFilterChip(
     imageVector: ImageVector? = null,
     selected: Boolean = false,
     hasBorder: Boolean = false,
-    style: AppChipStyle = AppChipStyle.FLOOR_0,
+    style: AppChipStyle = AppChipStyle.TRANSPARENT,
     onClick: ((Boolean) -> Unit)? = null
 ) {
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
@@ -40,9 +40,11 @@ fun AppFilterChip(
             },
             colors = FilterChipDefaults.filterChipColors(
                 containerColor = when (style) {
-                    AppChipStyle.FLOOR_0 -> AppTheme.colors.background
-                    AppChipStyle.FLOOR_1 -> AppTheme.colors.surface
-                    AppChipStyle.FLOOR_1_UNSPECIFIED -> Color.Unspecified
+                    AppChipStyle.SURFACE -> AppTheme.colors.surface
+                    AppChipStyle.ON_SURFACE -> AppTheme.colors.background
+                    AppChipStyle.SURFACE_ACTION -> AppTheme.colors.surface
+                    AppChipStyle.TRANSPARENT -> Color.Transparent
+                    AppChipStyle.UNSPECIFIED -> Color.Unspecified
                 },
                 labelColor = AppTheme.colors.onPrimaryContainer,
                 iconColor = AppTheme.colors.onPrimaryContainer,

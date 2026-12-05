@@ -104,7 +104,7 @@ internal fun ScheduleSheetWidget(
                 ) {
                     AppAssistChip(
                         imageVector = AppTheme.icons.download,
-                        style = AppChipStyle.FLOOR_1,
+                        style = AppChipStyle.TRANSPARENT,
                         hasBorder = true,
                         title = stringResource(R.string.schedule_download_pdf),
                         onClick = {
@@ -119,7 +119,7 @@ internal fun ScheduleSheetWidget(
                 ) {
                     AppAssistChip(
                         imageVector = AppTheme.icons.add,
-                        style = AppChipStyle.FLOOR_1,
+                        style = AppChipStyle.TRANSPARENT,
                         hasBorder = true,
                         title = stringResource(R.string.schedule_add_class),
                         onClick = {
@@ -140,7 +140,7 @@ internal fun ScheduleSheetWidget(
                 ) {
                     AppAssistChip(
                         imageVector = AppTheme.icons.visibilityOff,
-                        style = AppChipStyle.FLOOR_1,
+                        style = AppChipStyle.TRANSPARENT,
                         hasBorder = true,
                         title = stringResource(R.string.schedule_hidden_events),
                         onClick = {

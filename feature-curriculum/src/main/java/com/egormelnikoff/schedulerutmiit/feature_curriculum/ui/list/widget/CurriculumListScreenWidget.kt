@@ -17,7 +17,6 @@ import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.curriculum.R
-import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListAction
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListUiState
 
@@ -25,7 +24,6 @@ import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumLi
 @Composable
 internal fun CurriculumListScreenWidget(
     state: CurriculumListUiState,
-    savedPlans: List<Plan>,
     contentPadding: PaddingValues,
     onAction: (CurriculumListAction) -> Unit
 ) {
@@ -65,7 +63,7 @@ internal fun CurriculumListScreenWidget(
                     )
                 }
 
-                animatedState.isEmptyQuery && savedPlans.isEmpty() -> {
+                animatedState.isEmptyQuery && animatedState.savedPlans.isEmpty() -> {
                     EmptyScreen(
                         imageVector = AppTheme.icons.search,
                         paddingValues = paddingValues,
@@ -75,7 +73,7 @@ internal fun CurriculumListScreenWidget(
 
                 animatedState.isEmptyQuery -> {
                     CurriculumSavedPlansWidget(
-                        savedPlans = savedPlans,
+                        savedPlans = animatedState.savedPlans,
                         padding = paddingValues,
                         onAction = onAction
                     )

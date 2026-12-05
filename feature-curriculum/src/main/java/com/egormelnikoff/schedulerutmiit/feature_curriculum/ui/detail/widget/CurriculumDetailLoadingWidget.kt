@@ -16,7 +16,7 @@ fun CurriculumDetailLoadingWidget(
         ScaffoldColumn(
             paddingValues = paddingValues
         ) {
-            repeat(8){
+            repeat(8) {
                 AppShimmerCard(
                     brush = brush,
                     height = 68.dp,

@@ -7,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppFilterChip
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.search.R
@@ -24,6 +25,7 @@ internal fun SearchFilterRowWidget(
         AppFilterChip(
             title = stringResource(R.string.search_all),
             imageVector = null,
+            style = AppChipStyle.ON_SURFACE,
             selected = selectedOption == SearchType.ALL,
             onClick = {
                 onSelectOption(SearchType.ALL)
@@ -31,6 +33,7 @@ internal fun SearchFilterRowWidget(
         )
         AppFilterChip(
             title = stringResource(R.string.search_groups),
+            style = AppChipStyle.ON_SURFACE,
             imageVector = AppTheme.icons.group,
             selected = selectedOption == SearchType.GROUPS,
             onClick = {
@@ -39,6 +42,7 @@ internal fun SearchFilterRowWidget(
         )
         AppFilterChip(
             title = stringResource(R.string.search_people),
+            style = AppChipStyle.ON_SURFACE,
             imageVector = AppTheme.icons.person,
             selected = selectedOption == SearchType.PEOPLE,
             onClick = {

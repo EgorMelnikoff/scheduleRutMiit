@@ -17,7 +17,7 @@ internal fun CurriculumListContentWidget(
     ScaffoldLazyColumn(
         paddingValues = paddingValues,
     ) {
-        stickyHeader {
+        item {
             CurriculumListYearsWidget(
                 state = state,
                 onAction = onAction

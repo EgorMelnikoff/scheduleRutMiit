@@ -9,11 +9,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppFilterChip
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -26,6 +26,8 @@ internal fun CurriculumListYearsWidget(
     state: CurriculumListUiState,
     onAction: (CurriculumListAction) -> Unit
 ) {
+    val lazyListState = rememberLazyListState()
+
     AnimatedVisibility(
         modifier = Modifier
             .fillMaxWidth()
@@ -46,6 +48,7 @@ internal fun CurriculumListYearsWidget(
         ) {
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8),
+                state = lazyListState,
                 contentPadding = PaddingValues(
                     vertical = AppTheme.paddings.padding12,
                     horizontal = AppTheme.paddings.padding8
@@ -54,7 +57,6 @@ internal fun CurriculumListYearsWidget(
                 item {
                     AppFilterChip(
                         title = stringResource(R.string.curriculum_list_all_years),
-                        style = AppChipStyle.FLOOR_1,
                         selected = state.selectedYear == null
                     ) {
                         onAction(CurriculumListAction.OnYearClick(null))

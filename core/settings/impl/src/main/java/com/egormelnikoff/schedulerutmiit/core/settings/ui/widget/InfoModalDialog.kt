@@ -152,7 +152,7 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.logoGithub,
-                            style = AppChipStyle.FLOOR_1,
+                            style = AppChipStyle.TRANSPARENT,
                             hasBorder = true,
                             title = stringResource(R.string.settings_github),
                             onClick = {
@@ -164,7 +164,7 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.logoGooglePlay,
-                            style = AppChipStyle.FLOOR_1_UNSPECIFIED,
+                            style = AppChipStyle.UNSPECIFIED,
                             isUnspecifiedIconColor = true,
                             hasBorder = true,
                             title = stringResource(R.string.settings_google_play),
@@ -177,7 +177,7 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.logoRustore,
-                            style = AppChipStyle.FLOOR_1_UNSPECIFIED,
+                            style = AppChipStyle.UNSPECIFIED,
                             isUnspecifiedIconColor = true,
                             hasBorder = true,
                             title = stringResource(R.string.settings_rustore),
@@ -201,7 +201,7 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.logoTelegram,
-                            style = AppChipStyle.FLOOR_1_UNSPECIFIED,
+                            style = AppChipStyle.UNSPECIFIED,
                             isUnspecifiedIconColor = true,
                             hasBorder = true,
                             title = stringResource(R.string.settings_telegram),
@@ -214,7 +214,7 @@ fun InfoModalDialog(
                     item {
                         AppAssistChip(
                             imageVector = AppTheme.icons.email,
-                            style = AppChipStyle.FLOOR_1_UNSPECIFIED,
+                            style = AppChipStyle.UNSPECIFIED,
                             hasBorder = true,
                             title = stringResource(R.string.settings_email),
                             onClick = {

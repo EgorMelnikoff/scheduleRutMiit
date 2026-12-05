@@ -15,13 +15,13 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
@@ -35,19 +35,22 @@ internal class CurriculumListViewModel @Inject constructor(
 ) : BaseViewModel<CurriculumListState, CurriculumListAction>(
     CurriculumListState()
 ) {
-    val savedPlans = curriculumRepos.observeSavedPlans()
-        .stateIn(
-            viewModelScope,
-            SharingStarted.WhileSubscribed(5000),
-            emptyList()
-        )
-
     private val _uiEventFlow = MutableSharedFlow<UiEvent>()
     val uiEvent = _uiEventFlow.asSharedFlow()
 
     val uiState by uiStateDelegate(converter::toUiState)
 
     override fun onScreenInitialized() {
+        curriculumRepos.observeSavedPlans()
+            .onEach { savedPlans ->
+                updateState {
+                    copy(
+                        savedPlans = savedPlans
+                    )
+                }
+            }
+            .launchIn(viewModelScope)
+
         viewModelScope.launch {
             state
                 .map { it.searchQuery }

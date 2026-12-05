@@ -3,7 +3,7 @@ package com.egormelnikoff.schedulerutmiit.core.ui.components.chip
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.AssistChipDefaults.assistChipColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
@@ -23,7 +23,7 @@ fun AppAssistChip(
     title: String,
     imageVector: ImageVector? = null,
     hasBorder: Boolean = false,
-    style: AppChipStyle = AppChipStyle.FLOOR_0,
+    style: AppChipStyle = AppChipStyle.SURFACE,
     enabled: Boolean = true,
     isUnspecifiedIconColor: Boolean = false,
     onClick: () -> Unit,
@@ -39,22 +39,36 @@ fun AppAssistChip(
                 null
             },
             colors = when (style) {
-                AppChipStyle.FLOOR_0 -> AssistChipDefaults.assistChipColors(
+                AppChipStyle.SURFACE -> assistChipColors(
                     containerColor = AppTheme.colors.surface,
                     labelColor = AppTheme.colors.onSurface,
                     leadingIconContentColor = AppTheme.colors.onPrimaryContainer,
                     trailingIconContentColor = AppTheme.colors.onPrimaryContainer
                 )
+                
+                AppChipStyle.SURFACE_ACTION -> assistChipColors(
+                    containerColor = AppTheme.colors.surface,
+                    labelColor = AppTheme.colors.onBackground,
+                    leadingIconContentColor = AppTheme.colors.onPrimaryContainer,
+                    trailingIconContentColor = AppTheme.colors.onPrimaryContainer
+                )
 
-                AppChipStyle.FLOOR_1 -> AssistChipDefaults.assistChipColors(
+                AppChipStyle.ON_SURFACE -> assistChipColors(
                     containerColor = AppTheme.colors.background,
                     labelColor = AppTheme.colors.onBackground,
                     leadingIconContentColor = AppTheme.colors.onPrimaryContainer,
                     trailingIconContentColor = AppTheme.colors.onPrimaryContainer
                 )
 
-                AppChipStyle.FLOOR_1_UNSPECIFIED -> AssistChipDefaults.assistChipColors(
-                    containerColor = AppTheme.colors.background,
+                AppChipStyle.TRANSPARENT -> assistChipColors(
+                    containerColor = Color.Transparent,
+                    labelColor = AppTheme.colors.onBackground,
+                    leadingIconContentColor = AppTheme.colors.onPrimaryContainer,
+                    trailingIconContentColor = AppTheme.colors.onPrimaryContainer
+                )
+
+                AppChipStyle.UNSPECIFIED -> assistChipColors(
+                    containerColor = Color.Transparent,
                     labelColor = AppTheme.colors.onBackground,
                     leadingIconContentColor = Color.Unspecified,
                     trailingIconContentColor = Color.Unspecified

@@ -48,34 +48,35 @@ fun AppCenteredTopBar(
     ) {
         CenterAlignedTopAppBar(
             title = {
-                titleText?.let {
-                    Column(
-                        modifier = Modifier.clickable(
-                            enabled = onTitleClick != null,
-                            indication = null,
-                            interactionSource = null,
-                        ) {
-                            onTitleClick?.invoke()
-                        },
-                        verticalArrangement = spacedBy(AppTheme.paddings.padding4),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                Column(
+                    modifier = Modifier.clickable(
+                        enabled = onTitleClick != null,
+                        indication = null,
+                        interactionSource = null,
                     ) {
+                        onTitleClick?.invoke()
+                    },
+                    verticalArrangement = spacedBy(AppTheme.paddings.padding4),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    titleText?.let {
                         Text(
                             text = titleText,
                             style = AppTheme.typography.titleMedium,
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1
                         )
-                        subtitleText?.let {
-                            Text(
-                                text = subtitleText,
-                                style = AppTheme.typography.bodyMedium,
-                                overflow = TextOverflow.Ellipsis,
-                                maxLines = 1
-                            )
-                        }
+                    }
+                    subtitleText?.let {
+                        Text(
+                            text = subtitleText,
+                            style = AppTheme.typography.bodyMedium,
+                            overflow = TextOverflow.Ellipsis,
+                            maxLines = 1
+                        )
                     }
                 }
+
             },
             navigationIcon = {
                 navAction?.let {
@@ -102,7 +103,7 @@ fun AppCenteredTopBar(
         )
 
         bottomLevel?.let {
-            Column (
+            Column(
                 modifier = Modifier.padding(
                     start = AppTheme.paddings.padding16,
                     end = AppTheme.paddings.padding16,

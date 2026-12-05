@@ -18,7 +18,6 @@ fun CurriculumListScreen(
     val viewModel = hiltViewModel<CurriculumListViewModel>()
     viewModel.Initialize()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val savedPlans by viewModel.savedPlans.collectAsStateWithLifecycle()
 
     val snackBarHostState = remember { SnackbarHostState() }
 
@@ -29,7 +28,6 @@ fun CurriculumListScreen(
 
     CurriculumListScreenWidget(
         state = state,
-        savedPlans = savedPlans,
         contentPadding = contentPadding,
         onAction = viewModel::onAction
     )

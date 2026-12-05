@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.news.ui.list.widget
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.runtime.Composable
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
@@ -13,12 +13,11 @@ import com.egormelnikoff.schedulerutmiit.news.ui.list.NewsListAction
 internal fun NewsListContentWidget(
     paddingValues: PaddingValues,
     newsList: LazyPagingItems<NewsShort>,
+    lazyListState: LazyStaggeredGridState,
     onAction: (NewsListAction) -> Unit
 ) {
-    val newsListState = rememberLazyStaggeredGridState()
-
     ScaffoldLazyStaggeredGrid(
-        state = newsListState,
+        state = lazyListState,
         paddingValues = paddingValues
     ) {
         newsListItemsWidget(newsList, onAction)

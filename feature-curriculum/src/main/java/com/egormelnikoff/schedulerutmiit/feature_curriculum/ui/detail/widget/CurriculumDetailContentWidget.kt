@@ -58,9 +58,9 @@ internal fun CurriculumDetailContentWidget(
                     }
                 ) { _, discipline ->
                     CurriculumDisciplineItemWidget(
+                        modifier = Modifier.animateItem(),
                         discipline = discipline,
                         uriHandler = uriHandler,
-                        modifier = Modifier.animateItem(),
                         onAction = onAction
                     )
                 }

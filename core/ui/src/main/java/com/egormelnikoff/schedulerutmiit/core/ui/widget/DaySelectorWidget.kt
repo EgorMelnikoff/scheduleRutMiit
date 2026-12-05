@@ -50,7 +50,7 @@ fun DaySelector(
                         LocalLocale.current.platformLocale
                     ) ?: stringResource(R.string.ui_not_specified),
                     imageVector = null,
-                    style = AppChipStyle.FLOOR_1,
+                    style = AppChipStyle.TRANSPARENT,
                     selected = currentDate.dayOfWeek == dateEvent?.dayOfWeek,
                     onClick = {
                         onSelectDateEvent(currentDate)

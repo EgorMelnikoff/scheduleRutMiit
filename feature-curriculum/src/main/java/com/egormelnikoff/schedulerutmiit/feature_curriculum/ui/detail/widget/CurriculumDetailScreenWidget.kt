@@ -30,7 +30,6 @@ internal fun CurriculumDetailScreenWidget(
     snackBarHostState: SnackbarHostState,
     onAction: (CurriculumDetailAction) -> Unit
 ) {
-
     AppScaffold(
         header = {
             AppCenteredTopBar(

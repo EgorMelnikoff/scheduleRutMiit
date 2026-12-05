@@ -19,6 +19,7 @@ internal class CurriculumListUiStateConverter @Inject constructor() {
             plansList = matchedPlans.filter { plan ->
                 selectedYear == null || plan.year == selectedYear
             },
+            savedPlans = state.savedPlans,
             years = years,
             selectedYear = selectedYear,
             isEmptyQuery = state.isEmptyQuery,

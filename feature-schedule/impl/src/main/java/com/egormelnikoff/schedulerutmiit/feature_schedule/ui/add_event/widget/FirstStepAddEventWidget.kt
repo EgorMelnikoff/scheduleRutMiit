@@ -71,7 +71,7 @@ internal fun FirstStepAddEventWidget(
                         title = type
                             ?: stringResource(R.string.schedule_not_specified),
                         imageVector = null,
-                        style = AppChipStyle.FLOOR_1,
+                        style = AppChipStyle.TRANSPARENT,
                         selected = type == state.editForm.type,
                         onClick = {
                             onAction(AddEventAction.OnTypeChanged(type))
