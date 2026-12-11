@@ -10,7 +10,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RowGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppRowIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import java.time.LocalTime
 
@@ -22,7 +22,7 @@ fun TimeSelector(
     onShowDialogEndTime: (Boolean) -> Unit,
     focusManager: FocusManager
 ) {
-    RowGroup(
+    AppRowIslands(
         title = stringResource(R.string.ui_time),
         items = listOf(
             {

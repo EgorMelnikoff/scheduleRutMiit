@@ -17,7 +17,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.extension.getFirstDayOfWeek
 import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppFilterChip
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -32,7 +32,7 @@ fun DaySelector(
         LocalDate.now().getFirstDayOfWeek()
     }
 
-    RoundedBox(
+    AppIsland(
         title = stringResource(R.string.ui_day_of_week),
         shape = AppTheme.shapes.none,
         backgroundColor = Color.Unspecified

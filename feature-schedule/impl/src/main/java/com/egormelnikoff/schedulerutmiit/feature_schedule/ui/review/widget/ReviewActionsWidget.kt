@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RowGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppRowIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.ReviewAction
@@ -34,19 +34,18 @@ internal fun LazyListScope.reviewActionsWidget(
                     onChangeTopBarVisibility(y)
                 }
         ) {
-            RowGroup(
+            AppRowIslands(
                 items = listOf(
                     {
                         AppCell(
                             contentPadding = PaddingValues(
-                                horizontal = AppTheme.paddings.padding12,
-                                vertical = AppTheme.paddings.padding16
+                                AppTheme.paddings.padding16
                             ),
                             start = {
                                 Icon(
                                     icon = AppTheme.icons.search,
                                     iconSize = 20.dp,
-                                    iconColor = AppTheme.colors.onBackground
+                                    iconColor = AppTheme.colors.onSurface
                                 )
                             },
                             center = {
@@ -63,14 +62,13 @@ internal fun LazyListScope.reviewActionsWidget(
                     }, {
                         AppCell(
                             contentPadding = PaddingValues(
-                                horizontal = AppTheme.paddings.padding12,
-                                vertical = AppTheme.paddings.padding16
+                                AppTheme.paddings.padding16
                             ),
                             start = {
                                 Icon(
                                     icon = AppTheme.icons.add,
                                     iconSize = 20.dp,
-                                    iconColor = AppTheme.colors.onBackground
+                                    iconColor = AppTheme.colors.onSurface
                                 )
                             },
                             center = {

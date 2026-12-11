@@ -12,7 +12,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
@@ -22,7 +22,7 @@ internal fun PlanItemWidget(
     plan: Plan,
     onClick: () -> Unit
 ) {
-    RoundedBox(
+    AppIsland(
         onClick = onClick,
         backgroundColor = AppTheme.colors.surface
     ) {
@@ -34,6 +34,13 @@ internal fun PlanItemWidget(
                     top = AppTheme.paddings.padding12,
                     bottom = AppTheme.paddings.none
                 ),
+                center = {
+                    TextBlock(
+                        text = plan.profileDisplay ?: "${plan.kodSpec} ${plan.nameSpec}",
+                        typography = AppTheme.typography.titleLarge,
+                        maxLines = 3
+                    )
+                },
                 end = {
                     Icon(
                         icon = AppTheme.icons.right,
@@ -41,13 +48,7 @@ internal fun PlanItemWidget(
                         iconColor = AppTheme.colors.onBackground
                     )
                 }
-            ) {
-                TextBlock(
-                    text = plan.profileDisplay ?: "${plan.kodSpec} ${plan.nameSpec}",
-                    typography = AppTheme.typography.titleLarge,
-                    maxLines = 3
-                )
-            }
+            )
             plan.profileDisplay?.let {
                 PlanCellWidget(
                     title = stringResource(R.string.curriculum_plan_specialty),

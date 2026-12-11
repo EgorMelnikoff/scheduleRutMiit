@@ -58,7 +58,7 @@ fun AppBottomSheet(
                     Box(Modifier.size(width = 36.dp, height = 4.dp))
                 }
             } else {
-                SpacerHeight(AppTheme.paddings.padding28)
+                SpacerHeight(AppTheme.paddings.padding20)
             }
         },
         sheetState = sheetState ?: rememberModalBottomSheetState(),

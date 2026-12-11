@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.core.settings.ui.widget
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.RadioButton
@@ -10,13 +11,14 @@ import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.settings.R
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventExtraPolicy
 import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsAction
+import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -29,10 +31,15 @@ fun EventExtraPolicyModalDialog(
     AppBottomSheet(
         modifier = Modifier.padding(horizontal = AppTheme.paddings.padding16),
         showHandle = false,
+        verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.none),
         onDismiss = onDismiss
     ) {
-        ColumnGroup(
+        SheetHeaderWidget(
             title = stringResource(R.string.settings_comments_and_tags),
+            onDismiss = onDismiss
+        )
+        SpacerHeight(AppTheme.paddings.padding16)
+        AppColumnIslands(
             items = EventExtraPolicy.entries.map {
                 {
                     AppCell(

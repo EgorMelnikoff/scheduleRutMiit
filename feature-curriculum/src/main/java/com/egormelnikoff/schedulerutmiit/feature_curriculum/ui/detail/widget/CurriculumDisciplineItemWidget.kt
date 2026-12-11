@@ -9,7 +9,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailAction
@@ -22,22 +22,40 @@ internal fun CurriculumDisciplineItemWidget(
     modifier: Modifier = Modifier,
     onAction: (CurriculumDetailAction) -> Unit
 ) {
-    ColumnGroup(
+    AppColumnIslands(
         modifier = modifier,
         items = buildList {
             add {
-                AppCell {
-                    TextBlock(
-                        text = discipline.name,
-                        maxLines = 3,
-                        typography = AppTheme.typography.titleLarge,
-                    )
-                }
+                AppCell(
+                    center = {
+                        TextBlock(
+                            text = discipline.name,
+                            maxLines = 3,
+                            typography = AppTheme.typography.titleLarge,
+                        )
+                    }
+                )
             }
 
             discipline.kafedra?.let { cathedra ->
                 add {
                     AppCell(
+                        center = {
+                            CenterContent(
+                                title = {
+                                    TextBlock(
+                                        text = stringResource(R.string.curriculum_detail_cathedra),
+                                        typography = AppTheme.typography.bodyMedium,
+                                        color = AppTheme.colors.onPrimaryContainer,
+                                    )
+                                },
+                                subtitle = {
+                                    TextBlock(
+                                        text = cathedra.text,
+                                    )
+                                }
+                            )
+                        },
                         end = {
                             Icon(
                                 icon = AppTheme.icons.openInNew,
@@ -48,22 +66,7 @@ internal fun CurriculumDisciplineItemWidget(
                             uriHandler.openUri(cathedra.url)
                         },
                         showChevron = false
-                    ) {
-                        CenterContent(
-                            title = {
-                                TextBlock(
-                                    text = stringResource(R.string.curriculum_detail_cathedra),
-                                    typography = AppTheme.typography.bodyMedium,
-                                    color = AppTheme.colors.onPrimaryContainer,
-                                )
-                            },
-                            subtitle = {
-                                TextBlock(
-                                    text = cathedra.text,
-                                )
-                            }
-                        )
-                    }
+                    )
                 }
             }
 
@@ -91,23 +94,25 @@ internal fun CurriculumDisciplineItemWidget(
             discipline.itemGroups.forEach { itemGroup ->
                 if (itemGroup.displayText.isNotBlank()) {
                     add {
-                        AppCell {
-                            CenterContent(
-                                title = {
-                                    TextBlock(
-                                        text = itemGroup.name,
-                                        typography = AppTheme.typography.bodyMedium,
-                                        color = AppTheme.colors.onPrimaryContainer,
-                                    )
-                                },
-                                subtitle = {
-                                    TextBlock(
-                                        text = itemGroup.displayText,
-                                        maxLines = 2
-                                    )
-                                }
-                            )
-                        }
+                        AppCell(
+                            center = {
+                                CenterContent(
+                                    title = {
+                                        TextBlock(
+                                            text = itemGroup.name,
+                                            typography = AppTheme.typography.bodyMedium,
+                                            color = AppTheme.colors.onPrimaryContainer,
+                                        )
+                                    },
+                                    subtitle = {
+                                        TextBlock(
+                                            text = itemGroup.displayText,
+                                            maxLines = 2
+                                        )
+                                    }
+                                )
+                            }
+                        )
                     }
                 }
             }

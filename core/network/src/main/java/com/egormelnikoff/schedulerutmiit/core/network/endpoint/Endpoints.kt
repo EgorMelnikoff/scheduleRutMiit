@@ -15,6 +15,7 @@ object Endpoints {
 
     const val GROUPS_V2 = "$API/timetableCatalog"
     const val PEOPLE_V2 = "$API/getPeopleByDeptAndName"
+    const val PERSON_V2 = "$API/getPersonById/{personId}"
 
     const val NEWS_CATEGORIES_V2 = "$API/getAllCategories"
     const val NEWS_LIST_V2 = "$API/findArticleByName"

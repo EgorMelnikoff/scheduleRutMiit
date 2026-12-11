@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.core.settings.ui.widget
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -16,7 +17,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBott
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.isDarkTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.ColorSelectorWidget
@@ -33,10 +34,15 @@ internal fun ThemeModalDialog(
         isDarkTheme = themePreferences.theme.isDarkTheme(),
         modifier = Modifier.padding(horizontal = AppTheme.paddings.padding16),
         showHandle = false,
+        verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.none),
         onDismiss = onDismiss
     ) {
-        ColumnGroup(
+        SheetHeaderWidget(
             title = stringResource(R.string.settings_theme),
+            onDismiss = onDismiss
+        )
+        SpacerHeight(AppTheme.paddings.padding16)
+        AppColumnIslands(
             items = listOf(
                 {
                     Box(
@@ -70,9 +76,9 @@ internal fun ThemeModalDialog(
                 }
             )
         )
-        SpacerHeight(0.dp)
+        SpacerHeight(AppTheme.paddings.padding12)
 
-        ColumnGroup(
+        AppColumnIslands(
             title = stringResource(R.string.settings_color_style),
             items = listOf {
                 ColorSelectorWidget(

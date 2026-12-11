@@ -1,9 +1,10 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.containers
+package com.egormelnikoff.schedulerutmiit.core.ui.containers.island
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerBasedShape
@@ -16,13 +17,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
-fun RoundedBox(
+fun AppIsland(
     modifier: Modifier = Modifier,
     title: String? = null,
     backgroundColor: Color = AppTheme.colors.background,
     shape: CornerBasedShape? = AppTheme.shapes.medium,
-    onClick: () -> Unit = {},
-    content: @Composable () -> Unit
+    onClick: (() -> Unit)? = null,
+    content: @Composable BoxScope.() -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
@@ -43,13 +44,11 @@ fun RoundedBox(
                 .let {
                     if (shape != null) it.clip(shape) else it
                 }
-                .clickable {
-                    onClick()
+                .let {
+                    if (onClick != null) it.clickable(onClick = onClick) else it
                 }
-                .background(backgroundColor)
-        ) {
-            content.invoke()
-        }
+                .background(backgroundColor),
+            content = content
+        )
     }
-
 }

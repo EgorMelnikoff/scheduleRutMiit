@@ -2,7 +2,7 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.widget
 
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.ui.res.stringResource
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.ColorSelectorWidget
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -14,7 +14,7 @@ internal fun LazyListScope.eventTagWidget(
     onAction: (EventAction) -> Unit
 ) {
     item {
-        ColumnGroup(
+        AppColumnIslands(
             title = stringResource(R.string.schedule_tag),
             titleColor = AppTheme.colors.primary,
             withBackground = false,

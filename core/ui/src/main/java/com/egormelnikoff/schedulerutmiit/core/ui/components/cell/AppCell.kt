@@ -83,22 +83,24 @@ fun AppCell(
     start: @Composable AppCellStartScope.() -> Unit = {},
     end: @Composable AppCellEndScope.() -> Unit = {},
     center: @Composable AppCellCenterScope.() -> Unit = {},
+    bottom: @Composable () -> Unit = {},
 ) {
+
     Column(
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier
+            .fillMaxWidth()
+            .let { modifier ->
+                onClick?.let {
+                    modifier.combinedClickable(
+                        onClick = onClick,
+                        onLongClick = onLongClick,
+                    )
+                } ?: modifier
+            }
+            .padding(contentPadding)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .let { modifier ->
-                    onClick?.let {
-                        modifier.combinedClickable(
-                            onClick = onClick,
-                            onLongClick = onLongClick,
-                        )
-                    } ?: modifier
-                }
-                .padding(contentPadding),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
         ) {
@@ -125,6 +127,8 @@ fun AppCell(
                 )
             }
         }
+
+        bottom.invoke()
 
         if (showSeparator) {
             HorizontalDivider(

@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.containers
+package com.egormelnikoff.schedulerutmiit.core.ui.containers.island
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.Dp
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
-fun AnimatedAlert(
+fun AnimatedIsland(
     paddingVertical: Dp = AppTheme.paddings.padding8,
     paddingHorizontal: Dp = AppTheme.paddings.padding16,
     isHidden: Boolean,

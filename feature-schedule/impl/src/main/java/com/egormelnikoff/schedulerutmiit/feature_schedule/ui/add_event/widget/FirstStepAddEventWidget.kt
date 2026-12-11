@@ -22,7 +22,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppFilterChip
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFieldStyle
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -55,7 +55,7 @@ internal fun FirstStepAddEventWidget(
         ) { name ->
             onAction(AddEventAction.OnNameChanged(name))
         }
-        RoundedBox(
+        AppIsland(
             backgroundColor = Color.Unspecified,
             shape = AppTheme.shapes.none,
             title = stringResource(R.string.schedule_class_type),

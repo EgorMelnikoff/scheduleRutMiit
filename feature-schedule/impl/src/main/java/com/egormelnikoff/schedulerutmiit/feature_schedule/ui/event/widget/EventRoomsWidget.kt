@@ -5,7 +5,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
@@ -18,7 +18,7 @@ internal fun LazyListScope.eventRoomsWidget(
     if (!event.rooms.isNullOrEmpty()) {
         val rooms = event.rooms
         item {
-            ColumnGroup(
+            AppColumnIslands(
                 title = stringResource(R.string.schedule_room),
                 titleColor = AppTheme.colors.primary,
                 items = rooms.map { room ->

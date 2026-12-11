@@ -14,8 +14,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRow
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -30,7 +30,7 @@ internal fun RecurrenceWidget(
     onSelectPeriod: (Int) -> Unit
 ) {
     Column {
-        RoundedBox(
+        AppIsland(
             backgroundColor = Color.Unspecified,
             title = stringResource(R.string.schedule_repetition),
         ) {
@@ -61,7 +61,7 @@ internal fun RecurrenceWidget(
             exit = shrinkVertically() + fadeOut()
         ) {
             Column {
-                ColumnGroup(
+                AppColumnIslands(
                     title = stringResource(R.string.schedule_week, ""),
                     withBackground = false,
                     items = listOf {

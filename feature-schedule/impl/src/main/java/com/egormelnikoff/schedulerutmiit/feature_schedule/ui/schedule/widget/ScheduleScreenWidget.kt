@@ -16,7 +16,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarData
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarState
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.rememberCalendarState
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.GridGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppGridIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.ErrorScreen
@@ -70,7 +70,7 @@ internal fun ScheduleScreenWidget(
                 title = stringResource(R.string.schedule_no_saved_schedule),
                 subtitle = stringResource(R.string.schedule_empty_base),
                 button = {
-                    GridGroup(
+                    AppGridIslands(
                         items = listOf(
                             listOf(
                                 { shape ->

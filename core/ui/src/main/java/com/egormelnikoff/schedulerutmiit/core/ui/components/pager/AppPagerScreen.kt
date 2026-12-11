@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.containers
+package com.egormelnikoff.schedulerutmiit.core.ui.components.pager
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -41,7 +41,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 @Composable
-fun PagerScreenContainer(
+fun AppPagerScreen(
     modifier: Modifier = Modifier,
     scope: CoroutineScope = rememberCoroutineScope(),
     pagerState: PagerState,

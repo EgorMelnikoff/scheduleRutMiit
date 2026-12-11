@@ -42,7 +42,7 @@ fun createLightColorTheme(
     primary = primaryColor,
     onPrimary = White,
     floor0 = floor0Color,
-    onFloor0 = Black,
+    onFloor0 = fakeBlack,
     floor1 = floor1Color,
     onFloor1 = Grey,
     floor2 = floor2Color,
@@ -65,7 +65,7 @@ fun createDarkColorTheme(
     primary = primaryColor,
     onPrimary = White,
     floor0 = floor0Color,
-    onFloor0 = White,
+    onFloor0 = fakeWhite,
     floor1 = floor1Color,
     onFloor1 = LightGrey,
     floor2 = floor2Color,
@@ -83,5 +83,5 @@ fun createAmoledColorTheme(primaryColor: Color) = createDarkColorTheme(
     primaryColor = primaryColor,
     floor0Color = Black,
     floor1Color = Floor0Dark,
-    floor2Color = Black
+    floor2Color = fakeBlack
 )

@@ -17,7 +17,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFieldStyle
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -31,7 +31,7 @@ internal fun AddScheduleInfoWidget(
     addScheduleState: AddScheduleState,
     onAction: (AddScheduleAction) -> Unit
 ) {
-    ColumnGroup(
+    AppColumnIslands(
         items = listOf(
             {
                 AppTextField(

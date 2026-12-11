@@ -26,7 +26,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFi
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFieldStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.time_picker.AppTimePicker
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -91,7 +91,7 @@ fun EditTaskScreen(
                     }
 
                     item {
-                        ColumnGroup(
+                        AppColumnIslands(
                             items = listOf {
                                 AppCell(
                                     start = {
@@ -119,7 +119,7 @@ fun EditTaskScreen(
                     }
 
                     item {
-                        ColumnGroup(
+                        AppColumnIslands(
                             title = stringResource(R.string.tasks_tag),
                             titleColor = AppTheme.colors.primary,
                             withBackground = false,

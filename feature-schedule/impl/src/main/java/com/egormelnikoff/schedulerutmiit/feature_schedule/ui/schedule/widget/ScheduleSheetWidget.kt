@@ -28,7 +28,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppAssistChip
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
@@ -157,7 +157,7 @@ internal fun ScheduleSheetWidget(
         }
 
         if (namedSchedule.type != ScheduleType.MY) {
-            ColumnGroup(
+            AppColumnIslands(
                 modifier = Modifier.padding(horizontal = AppTheme.paddings.padding16),
                 items = schedules.map { schedule ->
                     {

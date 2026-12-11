@@ -40,14 +40,14 @@ fun AppTextField(
         modifier = modifier.fillMaxWidth(),
         colors = when (style) {
             AppTextFieldStyle.FLOOR_0 -> TextFieldDefaults.colors(
-                focusedContainerColor = AppTheme.colors.background,
-                unfocusedContainerColor = AppTheme.colors.background,
+                focusedContainerColor = AppTheme.colors.primaryContainer,
+                unfocusedContainerColor = AppTheme.colors.primaryContainer,
 
                 focusedTextColor = AppTheme.colors.onBackground,
                 unfocusedTextColor = AppTheme.colors.onSurface,
 
-                focusedIndicatorColor = AppTheme.colors.background,
-                unfocusedIndicatorColor = AppTheme.colors.background,
+                focusedIndicatorColor = AppTheme.colors.primaryContainer,
+                unfocusedIndicatorColor = AppTheme.colors.primaryContainer,
 
                 focusedLeadingIconColor = AppTheme.colors.onSurface,
                 unfocusedLeadingIconColor = AppTheme.colors.primary,

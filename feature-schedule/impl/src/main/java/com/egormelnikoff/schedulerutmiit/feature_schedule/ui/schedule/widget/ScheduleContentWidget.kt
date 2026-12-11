@@ -31,7 +31,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.pull_to_refresh.AppPullToRefreshBox
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.AnimatedAlert
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AnimatedIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
@@ -85,7 +85,7 @@ internal fun ScheduleContentWidget(
                 isRefreshing = state.isRefreshing
             ) {
                 Column {
-                    AnimatedAlert(
+                    AnimatedIsland(
                         isHidden = state.isSaved
                     ) {
                         Box(

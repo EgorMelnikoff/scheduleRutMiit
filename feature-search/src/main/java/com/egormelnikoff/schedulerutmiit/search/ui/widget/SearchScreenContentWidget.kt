@@ -50,9 +50,7 @@ internal fun SearchScreenContentWidget(
         }
     ) { paddingValues ->
         AnimatedContent(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = AppTheme.paddings.padding8),
+            modifier = Modifier.fillMaxSize(),
             targetState = state,
             transitionSpec = {
                 fadeIn() togetherWith fadeOut()

@@ -8,5 +8,5 @@ internal data class PeopleDtoV2(
     @SerialName("size")
     val size: Int,
     @SerialName("simplePersons")
-    val simplePersons: List<PersonDtoV2>
+    val simplePersons: List<PeopleItemDtoV2>
 )

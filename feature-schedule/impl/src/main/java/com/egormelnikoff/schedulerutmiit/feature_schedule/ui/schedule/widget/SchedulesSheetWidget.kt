@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.dayMonthNameFormatter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
+import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppBadge
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AnimatedIcon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
@@ -99,7 +100,7 @@ internal fun SchedulesSheetWidget(
                                     text = namedSchedule.shortName,
                                     label = if (namedSchedule.isDefault) {
                                         {
-                                            BadgeWidget(
+                                            AppBadge(
                                                 title = stringResource(R.string.schedule_default),
                                             )
                                         }

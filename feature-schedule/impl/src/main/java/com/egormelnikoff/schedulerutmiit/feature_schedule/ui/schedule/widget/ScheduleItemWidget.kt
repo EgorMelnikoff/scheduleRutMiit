@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventView
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.EventTimeGroupVo
@@ -45,7 +45,7 @@ internal fun ScheduleItemWidget(
             )
         }
 
-        ColumnGroup(
+        AppColumnIslands(
             items = timeGroup.events.map { event ->
                 {
                     ScheduleItemSingleWidget(

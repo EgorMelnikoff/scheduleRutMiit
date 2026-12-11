@@ -16,7 +16,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFieldStyle
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
@@ -27,7 +27,7 @@ internal fun LazyListScope.eventCommentWidget(
     onAction: (EventAction) -> Unit
 ) {
     item {
-        ColumnGroup(
+        AppColumnIslands(
             title = stringResource(R.string.schedule_comment),
             titleColor = AppTheme.colors.primary,
             withBackground = false,

@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.egormelnikoff.schedulerutmiit.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.PagerScreenContainer
+import com.egormelnikoff.schedulerutmiit.core.ui.components.pager.AppPagerScreen
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
@@ -37,7 +37,7 @@ fun WelcomePage(
             initialPage = 0
         )
 
-        PagerScreenContainer(
+        AppPagerScreen(
             pagerState = pagerState,
             scope = scope,
             isNextEnabled = { true },

@@ -2,9 +2,7 @@ package com.egormelnikoff.schedulerutmiit.search.ui.widget
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
@@ -17,12 +15,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 internal fun SearchLoadingWidget(
     paddingValues: PaddingValues
 ) {
-    ShimmerBox(
-        modifier = Modifier
-            .padding(
-                horizontal = AppTheme.paddings.padding8
-            )
-    ) { brush ->
+    ShimmerBox { brush ->
         ScaffoldColumn(
             paddingValues = paddingValues
         ) {

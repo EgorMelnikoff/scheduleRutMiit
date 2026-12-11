@@ -41,7 +41,7 @@ fun AppFilterChip(
             colors = FilterChipDefaults.filterChipColors(
                 containerColor = when (style) {
                     AppChipStyle.SURFACE -> AppTheme.colors.surface
-                    AppChipStyle.ON_SURFACE -> AppTheme.colors.background
+                    AppChipStyle.ON_SURFACE -> AppTheme.colors.primaryContainer
                     AppChipStyle.SURFACE_ACTION -> AppTheme.colors.surface
                     AppChipStyle.TRANSPARENT -> Color.Transparent
                     AppChipStyle.UNSPECIFIED -> Color.Unspecified

@@ -14,8 +14,9 @@ import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppFilterChip
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListAction
@@ -42,7 +43,7 @@ internal fun CurriculumListYearsWidget(
         exit = fadeOut(),
         visible = state.years.size > 1
     ) {
-        RoundedBox(
+        AppIsland(
             shape = AppTheme.shapes.large,
             backgroundColor = AppTheme.colors.surface
         ) {
@@ -56,6 +57,7 @@ internal fun CurriculumListYearsWidget(
                 item {
                     AppFilterChip(
                         title = stringResource(R.string.curriculum_list_all_years),
+                        style = AppChipStyle.ON_SURFACE,
                         selected = state.selectedYear == null
                     ) {
                         onAction(CurriculumListAction.OnYearClick(null))
@@ -68,6 +70,7 @@ internal fun CurriculumListYearsWidget(
                 ) { year ->
                     AppFilterChip(
                         title = year.toString(),
+                        style = AppChipStyle.ON_SURFACE,
                         selected = state.selectedYear == year
                     ) {
                         onAction(CurriculumListAction.OnYearClick(year))

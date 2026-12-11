@@ -54,7 +54,7 @@ fun AppAssistChip(
                 )
 
                 AppChipStyle.ON_SURFACE -> assistChipColors(
-                    containerColor = AppTheme.colors.background,
+                    containerColor = AppTheme.colors.primaryContainer,
                     labelColor = AppTheme.colors.onBackground,
                     leadingIconContentColor = AppTheme.colors.onPrimaryContainer,
                     trailingIconContentColor = AppTheme.colors.onPrimaryContainer

@@ -13,7 +13,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAler
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.bottom_sheet.BottomSheetDatePicker
 import com.egormelnikoff.schedulerutmiit.core.ui.components.time_picker.AppTimePicker
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.PagerScreenContainer
+import com.egormelnikoff.schedulerutmiit.core.ui.components.pager.AppPagerScreen
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.LoadingScreen
@@ -53,7 +53,7 @@ internal fun AddEventScreenWidget(
                     initialPage = 0
                 ) { 3 }
 
-                PagerScreenContainer(
+                AppPagerScreen(
                     pagerState = pagerState,
                     isNextEnabled = { page ->
                         when (page) {

@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.core.settings.ui.widget
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -16,7 +17,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.check_box.AppCheckBox
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -28,10 +29,16 @@ fun EventViewModalDialog(
 ) {
     AppBottomSheet(
         modifier = Modifier.padding(horizontal = AppTheme.paddings.padding16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.none),
         showHandle = false,
         onDismiss = onDismiss
     ) {
-        ColumnGroup(
+        SheetHeaderWidget(
+            title = stringResource(R.string.settings_event_view),
+            onDismiss = onDismiss
+        )
+        SpacerHeight(AppTheme.paddings.padding16)
+        AppColumnIslands(
             items = listOf(
                 {
                     AppCell(
@@ -135,8 +142,8 @@ fun EventViewModalDialog(
                 }
             )
         )
-        SpacerHeight(0.dp)
-        ColumnGroup(
+        SpacerHeight(AppTheme.paddings.padding12)
+        AppColumnIslands(
             items = listOf(
                 {
                     AppCell(

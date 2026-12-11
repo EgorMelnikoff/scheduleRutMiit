@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventView
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventsCountView
-import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppBadge
+import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppCountBadge
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.Calendar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.CalendarBarItem
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.bottom_sheet.BottomSheetDatePicker
@@ -119,7 +119,7 @@ internal fun ScheduleCalendarWidget(
                     }
 
                     eventsCountView == EventsCountView.BRIEFLY && timeGroups.isNotEmpty() -> {
-                        AppBadge(
+                        AppCountBadge(
                             count = scheduleVo.eventsCountByDate[currentDate] ?: 0
                         )
                     }

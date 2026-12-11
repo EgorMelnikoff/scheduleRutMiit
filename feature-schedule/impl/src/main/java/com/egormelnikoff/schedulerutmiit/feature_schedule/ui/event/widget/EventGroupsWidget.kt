@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppAssistChip
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
@@ -22,7 +22,7 @@ internal fun LazyListScope.eventGroupsWidget(
         val groups = event.groups
 
         item {
-            ColumnGroup(
+            AppColumnIslands(
                 title = stringResource(R.string.schedule_groups),
                 titleColor = AppTheme.colors.primary,
                 withBackground = false,

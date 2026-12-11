@@ -10,7 +10,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.GridGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppGridIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import java.time.LocalDate
 import java.time.LocalTime
@@ -25,8 +25,7 @@ fun DateTimeSelectorWidget(
     onShowDialogEndTime: (Boolean) -> Unit,
     focusManager: FocusManager
 ) {
-    GridGroup(
-
+    AppGridIslands(
         title = stringResource(R.string.ui_date_and_time),
         items = listOf(
             listOf {

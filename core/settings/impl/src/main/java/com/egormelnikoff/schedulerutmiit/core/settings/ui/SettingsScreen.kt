@@ -28,7 +28,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyStaggeredGrid
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -84,7 +84,7 @@ fun SettingsScreen(
                 paddingValues = paddingValues
             ) {
                 item {
-                    ColumnGroup(
+                    AppColumnIslands(
                         title = stringResource(R.string.settings_interface),
                         items = listOf(
                             {
@@ -259,7 +259,7 @@ fun SettingsScreen(
                 }
 
                 item {
-                    ColumnGroup(
+                    AppColumnIslands(
                         title = stringResource(R.string.settings_schedule),
                         items = listOf(
                             {
@@ -364,7 +364,7 @@ fun SettingsScreen(
                 }
 
                 item {
-                    ColumnGroup(
+                    AppColumnIslands(
                         title = stringResource(R.string.settings_general),
                         items = listOf(
                             {

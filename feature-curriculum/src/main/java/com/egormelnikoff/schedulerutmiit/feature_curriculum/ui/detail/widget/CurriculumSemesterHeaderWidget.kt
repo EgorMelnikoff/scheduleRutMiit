@@ -13,7 +13,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 
@@ -42,7 +42,7 @@ internal fun CurriculumSemesterHeaderWidget(
         animationSpec = tween(durationMillis = 300),
         label = "SecondaryContentColorAnimation"
     )
-    RoundedBox(
+    AppIsland(
         backgroundColor = backgroundColor
     ) {
         AppCell(

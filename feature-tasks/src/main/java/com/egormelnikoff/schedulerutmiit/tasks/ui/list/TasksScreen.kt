@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters
-import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppBadge
+import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppCountBadge
 import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.Calendar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.CalendarBarItem
@@ -44,7 +44,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.check_box.AppCheckBox
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBarTitle
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.getColorByIndex
@@ -117,7 +117,7 @@ fun TasksScreen() {
                     }
                 ) {
                     tasksPerDate?.let {
-                        AppBadge(
+                        AppCountBadge(
                             count = tasksPerDate.size
                         )
                     }
@@ -238,7 +238,7 @@ internal fun SingleTask(
 ) {
     var showExpandedMenu by remember { mutableStateOf(false) }
 
-    RoundedBox(
+    AppIsland(
         backgroundColor = AppTheme.colors.surface
     ) {
         AppCell(

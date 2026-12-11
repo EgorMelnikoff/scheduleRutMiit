@@ -4,6 +4,8 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.ui.graphics.Color
 
+val fakeWhite = Color(0xFFE0E0E0)
+val fakeBlack = Color(0xFF0d0d0d)
 val White = Color(0xFFFFFFFF)
 val Black = Color(0xFF000000)
 

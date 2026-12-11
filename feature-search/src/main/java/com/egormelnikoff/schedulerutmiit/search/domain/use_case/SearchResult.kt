@@ -1,9 +1,9 @@
 package com.egormelnikoff.schedulerutmiit.search.domain.use_case
 
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Group
-import com.egormelnikoff.schedulerutmiit.search.domain.model.Person
+import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem
 
 internal data class SearchResult(
     val groups: List<Group>?,
-    val people: List<Person>?
+    val people: List<PeopleItem>?
 )

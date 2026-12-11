@@ -14,7 +14,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBott
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AsyncImage
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.ColumnGroup
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailAction
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.model.LecturersSheetVo
@@ -40,7 +40,7 @@ internal fun CurriculumLecturersSheetWidget(
             color = AppTheme.colors.onBackground
         )
 
-        ColumnGroup(
+        AppColumnIslands(
             modifier = Modifier
                 .padding(horizontal = AppTheme.paddings.padding16)
                 .verticalScroll(rememberScrollState()),
