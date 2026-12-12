@@ -4,6 +4,7 @@ import com.egormelnikoff.schedulerutmiit.search.data.local.SearchLocalDataSource
 import com.egormelnikoff.schedulerutmiit.search.data.remote.SearchRemoteDataSource
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem
+import com.egormelnikoff.schedulerutmiit.search.domain.model.Person
 import com.egormelnikoff.schedulerutmiit.search.domain.model.SearchQuery
 import com.egormelnikoff.schedulerutmiit.search.domain.repos.SearchRepos
 import kotlinx.coroutines.flow.Flow
@@ -33,5 +34,9 @@ internal class SearchReposImpl @Inject constructor(
 
     override suspend fun getPeopleV2(query: String): List<PeopleItem> {
         return searchRemoteDataSource.getPeopleV2(query)
+    }
+
+    override suspend fun getPersonV2(id: Int): Person {
+        return searchRemoteDataSource.getPersonV2(id)
     }
 }

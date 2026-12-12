@@ -7,7 +7,7 @@ interface AppRouter {
     val pageBackStack: SnapshotStateList<Route.Page>
     val dialogBackStack: SnapshotStateList<Route.Dialog>
 
-    fun navigateTo(route: Route, back: Boolean = false)
+    fun navigateTo(route: Route, resetGraph: Boolean = false)
 
     fun onBack()
     fun lastPage(): Route.Page

@@ -12,17 +12,19 @@ class AppRouterImpl @Inject constructor() : AppRouter {
 
     override fun navigateTo(
         route: Route,
-        back: Boolean
+        resetGraph: Boolean,
     ) {
-
-
         when (route) {
             is Route.Page -> {
                 openPage(route)
-                if (back) onBack()
+                if (resetGraph && dialogBackStack.size > 1) {
+                    dialogBackStack.removeRange(1, dialogBackStack.size)
+                }
             }
             is Route.Dialog -> {
-                if (back) onBack()
+                if (resetGraph && dialogBackStack.size > 1) {
+                    dialogBackStack.removeRange(1, dialogBackStack.size)
+                }
                 dialogBackStack.add(route)
             }
         }

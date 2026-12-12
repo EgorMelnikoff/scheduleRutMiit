@@ -11,11 +11,11 @@ import com.egormelnikoff.schedulerutmiit.news.ui.detail.widget.NewsDetailScreenW
 
 @Composable
 fun NewsScreen(
-    newsDetail: Route.Dialog.NewsDetail,
+    screen: Route.Dialog.NewsDetail,
 ) {
     val viewModel =
         hiltViewModel<NewsDetailViewModel, NewsDetailViewModel.Factory> { factory ->
-            factory.create(newsDetail.newsId)
+            factory.create(screen.newsId)
         }
 
     viewModel.Initialize()

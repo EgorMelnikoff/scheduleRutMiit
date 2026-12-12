@@ -47,6 +47,10 @@ sealed interface Route : NavKey {
 
         data object Search : Dialog
 
+        data class Person(
+            val personId: Int
+        ) : Dialog
+
         data object TaskList : Dialog
 
         data class CurriculumDetail(

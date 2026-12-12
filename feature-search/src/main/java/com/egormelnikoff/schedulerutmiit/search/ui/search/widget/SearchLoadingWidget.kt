@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.search.ui.widget
+package com.egormelnikoff.schedulerutmiit.search.ui.search.widget
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues

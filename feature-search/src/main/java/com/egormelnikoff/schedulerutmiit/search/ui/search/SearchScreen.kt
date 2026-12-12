@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.search.ui
+package com.egormelnikoff.schedulerutmiit.search.ui.search
 
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -8,7 +8,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEventProcessor
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.Initialize
-import com.egormelnikoff.schedulerutmiit.search.ui.widget.SearchScreenContentWidget
+import com.egormelnikoff.schedulerutmiit.search.ui.search.widget.SearchScreenContentWidget
 
 @Composable
 fun SearchScreen() {

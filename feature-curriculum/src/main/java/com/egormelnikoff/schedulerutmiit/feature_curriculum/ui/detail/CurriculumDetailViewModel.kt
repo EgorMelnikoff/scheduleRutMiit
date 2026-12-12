@@ -14,9 +14,6 @@ import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.repos.CurriculumRepos
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.use_case.LoadCurriculumDetailUseCase
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchScheduleEvent
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -30,7 +27,6 @@ import kotlinx.coroutines.launch
 )
 internal class CurriculumDetailViewModel @AssistedInject constructor(
     private val curriculumRepos: CurriculumRepos,
-    private val fetchScheduleCache: FetchScheduleCache,
     private val loadCurriculumDetailUseCase: LoadCurriculumDetailUseCase,
     private val converter: CurriculumDetailUiStateConverter,
     private val appRouter: AppRouter,
@@ -61,7 +57,7 @@ internal class CurriculumDetailViewModel @AssistedInject constructor(
             }
 
             CurriculumDetailAction.OnRetryClick -> loadDetail()
-            is CurriculumDetailAction.OnLecturerClick -> onLecturerClick(action.id, action.name)
+            is CurriculumDetailAction.OnLecturerClick -> onLecturerClick(action.id)
 
             is CurriculumDetailAction.OnDisciplineLecturersClick -> updateState {
                 copy(disciplineSheet = action.disciplineName)
@@ -138,15 +134,15 @@ internal class CurriculumDetailViewModel @AssistedInject constructor(
         }
     }
 
-    private fun onLecturerClick(id: Long, name: String) {
-        fetchScheduleCache.addFetchEvent(
-            FetchScheduleEvent(
-                apiId = id.toInt(),
-                name = name,
-                type = ScheduleType.PERSON
+    private fun onLecturerClick(id: Long) {
+        updateState {
+            copy(disciplineSheet = null)
+        }
+        appRouter.navigateTo(
+            Route.Dialog.Person(
+                personId = id.toInt()
             )
         )
-        appRouter.navigateTo(Route.Page.Schedule, true)
     }
 
     @AssistedFactory

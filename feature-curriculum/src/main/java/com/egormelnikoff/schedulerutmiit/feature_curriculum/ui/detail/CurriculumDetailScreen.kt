@@ -13,11 +13,11 @@ import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.widget.Cur
 
 @Composable
 fun CurriculumDetailScreen(
-    curriculumDetail: Route.Dialog.CurriculumDetail
+    screen: Route.Dialog.CurriculumDetail
 ) {
     val viewModel =
         hiltViewModel<CurriculumDetailViewModel, CurriculumDetailViewModel.Factory> { factory ->
-            factory.create(curriculumDetail.curriculumId)
+            factory.create(screen.curriculumId)
         }
     viewModel.Initialize()
 

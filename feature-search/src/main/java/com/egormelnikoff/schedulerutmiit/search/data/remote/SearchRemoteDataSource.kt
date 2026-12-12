@@ -3,6 +3,7 @@ package com.egormelnikoff.schedulerutmiit.search.data.remote
 import com.egormelnikoff.schedulerutmiit.search.data.remote.mapper.toDomain
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem
+import com.egormelnikoff.schedulerutmiit.search.domain.model.Person
 import javax.inject.Inject
 
 internal class SearchRemoteDataSource @Inject constructor(
@@ -18,5 +19,12 @@ internal class SearchRemoteDataSource @Inject constructor(
             name = query
         )
         return people.simplePersons.map { it.toDomain() }
+    }
+
+    suspend fun getPersonV2(id: Int): Person{
+        val people = searchApi.getPerson(
+            id = id
+        )
+        return people.first().toDomain()
     }
 }

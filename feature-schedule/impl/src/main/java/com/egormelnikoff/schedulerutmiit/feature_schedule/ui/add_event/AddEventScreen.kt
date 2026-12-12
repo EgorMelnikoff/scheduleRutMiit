@@ -14,11 +14,11 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.addEventState
 
 @Composable
 fun AddEventScreen(
-    editEvent: Route.Dialog.EditEvent,
+    screen: Route.Dialog.EditEvent,
 ) {
     val viewModel =
         hiltViewModel<AddEventViewModel, AddEventViewModel.Factory> { factory ->
-            factory.create(editEvent.eventId, editEvent.scheduleId)
+            factory.create(screen.eventId, screen.scheduleId)
         }
     viewModel.Initialize()
     val addEventState by viewModel.state.collectAsStateWithLifecycle()

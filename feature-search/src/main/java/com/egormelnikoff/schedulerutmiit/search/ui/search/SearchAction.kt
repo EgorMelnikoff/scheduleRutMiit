@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.search.ui
+package com.egormelnikoff.schedulerutmiit.search.ui.search
 
 import com.egormelnikoff.schedulerutmiit.search.domain.model.RefreshArgs
 import com.egormelnikoff.schedulerutmiit.search.domain.model.SearchQuery
@@ -9,6 +9,8 @@ internal sealed interface SearchAction {
         val query: String? = null,
         val searchType: SearchType? = null
     ) : SearchAction
+
+    data class OnPersonInfoClicked(val personId: Int) : SearchAction
     data class OnSaveQuery(val searchQuery: SearchQuery) : SearchAction
     data class OnDeleteQuery(val queryId: Long) : SearchAction
     data class OnNavigateSchedule(val refreshArgs: RefreshArgs) : SearchAction

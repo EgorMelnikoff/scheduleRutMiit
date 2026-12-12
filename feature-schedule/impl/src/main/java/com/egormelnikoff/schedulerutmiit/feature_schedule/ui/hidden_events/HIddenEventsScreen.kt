@@ -12,10 +12,10 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.widge
 
 @Composable
 fun HiddenEventsScreen(
-    hiddenEventsList: Route.Dialog.HiddenEventsList
+    screen: Route.Dialog.HiddenEventsList
 ) {
     val viewModel = hiltViewModel<HiddenEventsViewModel, HiddenEventsViewModel.Factory> { factory ->
-        factory.create(hiddenEventsList.scheduleId)
+        factory.create(screen.scheduleId)
     }
     viewModel.Initialize()
 

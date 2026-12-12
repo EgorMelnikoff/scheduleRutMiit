@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.search.ui
+package com.egormelnikoff.schedulerutmiit.search.ui.search
 
 import androidx.lifecycle.viewModelScope
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
@@ -99,7 +99,9 @@ internal class SearchViewModel @Inject constructor(
                 )
             }
 
+            is SearchAction.OnPersonInfoClicked -> onPersonInfoClicked(action.personId)
             SearchAction.OnBackClicked -> onBackClicked()
+
         }
     }
 
@@ -114,6 +116,16 @@ internal class SearchViewModel @Inject constructor(
 
     private fun onBackClicked() {
         appRouter.onBack()
+    }
+
+    private fun onPersonInfoClicked(
+        personId: Int
+    ) {
+        appRouter.navigateTo(
+            Route.Dialog.Person(
+                personId = personId
+            )
+        )
     }
 
     private fun saveQueryToHistory(searchQuery: SearchQuery) {

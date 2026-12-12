@@ -1,0 +1,340 @@
+package com.egormelnikoff.schedulerutmiit.search.ui.person.widget
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
+import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
+import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AsyncImage
+import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
+import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonUiState
+import com.egormelnikoff.schedulerutmiit.search.ui.person.model.AboutVo
+import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PositionListVo
+import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PracticeVo
+import com.egormelnikoff.schedulerutmiit.search.ui.person.model.ScientificVo
+
+@Composable
+internal fun PersonScreenContentWidget(
+    paddingValues: PaddingValues,
+    state: PersonUiState
+) {
+    ScaffoldLazyColumn(
+        paddingValues = paddingValues
+    ) {
+        state.about?.let { aboutVo ->
+            item {
+                AboutPersonWidget(
+                    aboutVo = aboutVo
+                )
+            }
+        }
+
+        state.positionList?.let { positionList ->
+            item {
+                PositionsWidget(
+                    positionList = positionList
+                )
+            }
+        }
+
+        state.scientific?.let { scientific ->
+            item {
+                PersonScienceWidget(
+                    scientific = scientific
+                )
+            }
+        }
+
+        state.practice?.let { practice ->
+            item {
+                PersonPracticeWidget(
+                    practice = practice
+                )
+            }
+        }
+
+        if (!state.disciplines.isNullOrEmpty()) {
+            item {
+                PersonListDataWidget(
+                    title = "Преподаваемые дисциплины",
+                    items = state.disciplines
+                )
+            }
+        }
+    }
+}
+
+
+@Composable
+internal fun PositionsWidget(
+    positionList: PositionListVo
+) {
+    AppColumnIslands(
+        items = positionList.items.map { position ->
+            {
+                AppCell(
+                    center = {
+                        if (position.dept != null) {
+                            CenterContent(
+                                title = {
+                                    TextBlock(
+                                        text = position.dept,
+                                        maxLines = 2,
+                                        typography = AppTheme.typography.bodyMedium,
+                                        color = AppTheme.colors.onPrimaryContainer,
+                                    )
+                                },
+                                subtitle = {
+                                    TextBlock(
+                                        text = position.position,
+                                        maxLines = 1,
+                                    )
+                                },
+                            )
+                        } else {
+                            TextBlock(
+                                text = position.position,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                )
+            }
+        }
+    )
+}
+
+@Composable
+internal fun AboutPersonWidget(
+    aboutVo: AboutVo
+) {
+    AppIsland(
+        backgroundColor = AppTheme.colors.surface,
+        shape = AppTheme.shapes.large,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    AppTheme.paddings.padding12
+                ),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
+        ) {
+            if (aboutVo.photoUrl != null) {
+                AsyncImage(
+                    imageUrl = aboutVo.photoUrl,
+                    imageTitle = aboutVo.fio,
+                    titleSize = 48.sp,
+                    imageSize = 102.dp,
+                    shape = AppTheme.shapes.small
+                )
+            }
+
+            Column {
+                Text(
+                    text = aboutVo.fio,
+                    maxLines = 2,
+                    style = AppTheme.typography.titleLarge,
+                    color = AppTheme.colors.onBackground,
+                )
+
+                SpacerHeight(AppTheme.paddings.padding8)
+
+                aboutVo.birthday?.let {
+                    AboutPersonItemWidget(
+                        icon = AppTheme.icons.birthday,
+                        description = aboutVo.birthday
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AboutPersonItemWidget(
+    icon: ImageVector,
+    description: String
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = AppTheme.colors.onPrimaryContainer
+        )
+
+        Text(
+            text = description,
+            maxLines = 1,
+            style = AppTheme.typography.bodyMedium,
+            color = AppTheme.colors.onPrimaryContainer,
+        )
+    }
+}
+
+@Composable
+internal fun PersonPracticeWidget(
+   practice: PracticeVo
+) {
+    AppColumnIslands(
+        items = listOf(
+            {
+                AppCell(
+                    contentPadding = PaddingValues(
+                        horizontal = AppTheme.paddings.padding12,
+                        vertical = AppTheme.paddings.padding8
+                    ),
+                    center = {
+                        CenterContent(
+                            title = {
+                                TextBlock(
+                                    text = "Опыт работы",
+                                    maxLines = 1,
+                                    typography = AppTheme.typography.bodyMedium,
+                                    color = AppTheme.colors.onPrimaryContainer,
+                                )
+                            },
+                            subtitle = {
+                                TextBlock(
+                                    text = practice.practice,
+                                    maxLines = 1,
+                                )
+                            },
+                        )
+                    }
+                )
+            }, {
+                AppCell(
+                    contentPadding = PaddingValues(
+                        horizontal = AppTheme.paddings.padding12,
+                        vertical = AppTheme.paddings.padding8
+                    ),
+                    center = {
+                        CenterContent(
+                            title = {
+                                TextBlock(
+                                    text = "Опыт по специальности",
+                                    maxLines = 1,
+                                    typography = AppTheme.typography.bodyMedium,
+                                    color = AppTheme.colors.onPrimaryContainer,
+                                )
+                            },
+                            subtitle = {
+                                TextBlock(
+                                    text = practice.practicePps,
+                                    maxLines = 1,
+                                )
+                            },
+                        )
+                    }
+                )
+            }
+        )
+    )
+}
+
+@Composable
+internal fun PersonListDataWidget(
+    title: String,
+    items: List<String>
+) {
+    AppIsland(
+        title = title,
+    ) {
+        AppColumnIslands(
+            items = items.map { item ->
+                {
+                    AppCell(
+                        center = {
+                            TextBlock(
+                                text = item,
+                                maxLines = 2,
+                            )
+                        }
+                    )
+                }
+            }
+        )
+    }
+}
+
+
+@Composable
+internal fun PersonScienceWidget(
+    scientific: ScientificVo
+) {
+    AppColumnIslands(
+        items = listOf(
+            {
+                AppCell(
+                    contentPadding = PaddingValues(
+                        horizontal = AppTheme.paddings.padding12,
+                        vertical = AppTheme.paddings.padding8
+                    ),
+                    center = {
+                        CenterContent(
+                            title = {
+                                TextBlock(
+                                    text = "Ученое звание",
+                                    maxLines = 1,
+                                    typography = AppTheme.typography.bodyMedium,
+                                    color = AppTheme.colors.onPrimaryContainer,
+                                )
+                            },
+                            subtitle = {
+                                TextBlock(
+                                    text = scientific.rank,
+                                    maxLines = 1,
+                                )
+                            },
+                        )
+                    }
+                )
+            }, {
+                AppCell(
+                    contentPadding = PaddingValues(
+                        horizontal = AppTheme.paddings.padding12,
+                        vertical = AppTheme.paddings.padding8
+                    ),
+                    center = {
+                        CenterContent(
+                            title = {
+                                TextBlock(
+                                    text = "Ученое звание",
+                                    maxLines = 1,
+                                    typography = AppTheme.typography.bodyMedium,
+                                    color = AppTheme.colors.onBackground,
+                                )
+                            },
+                            subtitle = {
+                                TextBlock(
+                                    text = scientific.degree,
+                                    maxLines = 1,
+                                )
+                            },
+                        )
+                    }
+                )
+            }
+        )
+    )
+}

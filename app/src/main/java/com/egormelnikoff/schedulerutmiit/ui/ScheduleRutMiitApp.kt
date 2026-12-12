@@ -37,7 +37,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.ReviewScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScreenSchedule
 import com.egormelnikoff.schedulerutmiit.news.ui.detail.NewsScreen
 import com.egormelnikoff.schedulerutmiit.news.ui.list.NewsScreen
-import com.egormelnikoff.schedulerutmiit.search.ui.SearchScreen
+import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchScreen
+import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonScreen
 import com.egormelnikoff.schedulerutmiit.tasks.ui.add_task.AddTaskScreen
 import com.egormelnikoff.schedulerutmiit.tasks.ui.edit_task.EditTaskScreen
 import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TasksScreen
@@ -189,55 +190,52 @@ fun RootHost(
                 )
             }
 
-            entry<Route.Dialog.EventDetail> { dialog ->
-                EventScreen(
-                    eventDetail = dialog,
-                )
-            }
-
-            entry<Route.Dialog.NewsDetail> { dialog ->
-                NewsScreen(
-                    newsDetail = dialog
-                )
-            }
-
             entry<Route.Dialog.AddTask> {
                 AddTaskScreen()
             }
 
-            entry<Route.Dialog.TaskDetail> { dialog ->
-                EditTaskScreen(
-                    taskDetail = dialog
-                )
-            }
-
-            entry<Route.Dialog.EditEvent> { editEventDialog ->
-                AddEventScreen(
-                    editEvent = editEventDialog
-                )
+            entry<Route.Dialog.AddSchedule> {
+                AddScheduleScreen()
             }
 
             entry<Route.Dialog.Search> {
                 SearchScreen()
             }
+
             entry<Route.Dialog.TaskList> {
                 TasksScreen()
             }
-            entry<Route.Dialog.CurriculumDetail> { curriculumDetail ->
-                CurriculumDetailScreen(curriculumDetail)
+
+            entry<Route.Dialog.EventDetail> { screen ->
+                EventScreen(screen)
             }
-            entry<Route.Dialog.AddSchedule> {
-                AddScheduleScreen()
+
+            entry<Route.Dialog.NewsDetail> { screen ->
+                NewsScreen(screen)
             }
-            entry<Route.Dialog.RenameNamedSchedule> { renameDialog ->
-                RenameScheduleScreen(
-                    renameDialog
-                )
+
+            entry<Route.Dialog.TaskDetail> { screen ->
+                EditTaskScreen(screen)
             }
-            entry<Route.Dialog.HiddenEventsList> { hiddenEventsDialog ->
-                HiddenEventsScreen(
-                    hiddenEventsDialog
-                )
+
+            entry<Route.Dialog.EditEvent> { screen ->
+                AddEventScreen(screen)
+            }
+
+            entry<Route.Dialog.Person> { screen ->
+                PersonScreen(screen)
+            }
+
+            entry<Route.Dialog.CurriculumDetail> { screen ->
+                CurriculumDetailScreen(screen)
+            }
+
+            entry<Route.Dialog.RenameNamedSchedule> { screen ->
+                RenameScheduleScreen(screen)
+            }
+
+            entry<Route.Dialog.HiddenEventsList> { screen ->
+                HiddenEventsScreen(screen)
             }
         }
     )

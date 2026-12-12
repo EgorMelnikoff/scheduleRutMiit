@@ -37,10 +37,10 @@ import com.egormelnikoff.schedulerutmiit.tasks.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditTaskScreen(
-    taskDetail: Route.Dialog.TaskDetail
+    screen: Route.Dialog.TaskDetail
 ) {
     val editTaskViewModel = hiltViewModel<EditTaskViewModel, EditTaskViewModel.Factory> { factory ->
-        factory.create(taskDetail.taskId, taskDetail.date)
+        factory.create(screen.taskId, screen.date)
     }
 
     when (val editTaskState = editTaskViewModel.editTaskState.collectAsStateWithLifecycle().value) {

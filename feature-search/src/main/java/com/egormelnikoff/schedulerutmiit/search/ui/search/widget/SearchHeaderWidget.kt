@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.search.ui.widget
+package com.egormelnikoff.schedulerutmiit.search.ui.search.widget
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -17,8 +17,8 @@ import androidx.compose.ui.text.input.ImeAction
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.search.R
-import com.egormelnikoff.schedulerutmiit.search.ui.SearchAction
-import com.egormelnikoff.schedulerutmiit.search.ui.SearchState
+import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchAction
+import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchState
 import com.egormelnikoff.schedulerutmiit.search.utils.SearchType
 
 @Composable

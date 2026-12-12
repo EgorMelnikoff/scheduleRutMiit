@@ -7,10 +7,26 @@ import kotlinx.serialization.Serializable
 internal data class PersonDtoV2(
     @SerialName("fio")
     val fio: String,
-    @SerialName("idE")
-    val idE: Int,
+    @SerialName("profileUrl")
+    val profileUrl: String,
     @SerialName("photoUrl")
-    val photoUrl: String?,
+    val photoUrl: String? = null,
+    @SerialName("scientificRank")
+    val scientificRank: String? = null,
+    @SerialName("scientificDegree")
+    val scientificDegree: String? = null,
+    @SerialName("seniority")
+    val seniority: String? = null,
+    @SerialName("specName")
+    val specName: String? = null,
+    @SerialName("discName")
+    val discName: String? = null,
+    @SerialName("seniorityPps")
+    val seniorityPps: String? = null,
+    @SerialName("levelEducation")
+    val levelEducation: String? = null,
+    @SerialName("aboutPerson")
+    val aboutPerson: PersonAboutDtoV2? = null,
     @SerialName("postNames")
-    val postNames: List<PostNameDtoV2>
+    val postNames: List<PostNameDtoV2>,
 )

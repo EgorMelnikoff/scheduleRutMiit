@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.search.ui.widget
+package com.egormelnikoff.schedulerutmiit.search.ui.search.widget
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.IconButtonDefaults
@@ -8,18 +8,18 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.IconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.search.domain.model.RefreshArgs
 import com.egormelnikoff.schedulerutmiit.search.domain.model.SearchQuery
-import com.egormelnikoff.schedulerutmiit.search.ui.SearchAction
+import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchAction
 
 @Composable
 internal fun SearchHistoryItemWidget(
     searchQuery: SearchQuery,
     onAction: (SearchAction) -> Unit
 ) {
-    RoundedBox {
+    AppIsland {
         AppCell(
             contentPadding = PaddingValues(
                 horizontal = AppTheme.paddings.padding8,

@@ -6,5 +6,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 internal data class PostNameDtoV2(
     @SerialName("post_name")
-    val postName: String
+    val postName: String,
+    @SerialName("deptName")
+    val deptName: String? = null,
+    @SerialName("deptUrl")
+    val deptUrl: String? = null
 )

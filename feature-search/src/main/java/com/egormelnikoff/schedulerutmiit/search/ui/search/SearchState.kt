@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.search.ui
+package com.egormelnikoff.schedulerutmiit.search.ui.search
 
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem

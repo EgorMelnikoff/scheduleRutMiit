@@ -14,7 +14,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
     assistedFactory = NewsDetailViewModel.Factory::class
 )
 internal class NewsDetailViewModel @AssistedInject constructor(
-    private val newsRemoteDataSource: NewsRepos,
+    private val newsRepos: NewsRepos,
     private val appRouter: AppRouter,
     @Assisted
     private val newsId: Long
@@ -46,7 +46,7 @@ internal class NewsDetailViewModel @AssistedInject constructor(
                 }
             }
         ) {
-            val news = newsRemoteDataSource.getNewsV2(id)
+            val news = newsRepos.getNewsV2(id)
 
             updateState {
                 NewsDetailState.Loaded(news)

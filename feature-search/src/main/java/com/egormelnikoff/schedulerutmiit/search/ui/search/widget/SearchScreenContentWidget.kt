@@ -1,11 +1,10 @@
-package com.egormelnikoff.schedulerutmiit.search.ui.widget
+package com.egormelnikoff.schedulerutmiit.search.ui.search.widget
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -17,8 +16,8 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.search.R
 import com.egormelnikoff.schedulerutmiit.search.domain.model.SearchQuery
-import com.egormelnikoff.schedulerutmiit.search.ui.SearchAction
-import com.egormelnikoff.schedulerutmiit.search.ui.SearchState
+import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchAction
+import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchState
 
 @Composable
 internal fun SearchScreenContentWidget(

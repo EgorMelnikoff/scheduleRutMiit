@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -56,25 +55,20 @@ fun AppScaffold(
         val padding8 = AppTheme.paddings.padding8
         val padding16 = AppTheme.paddings.padding16
 
-        val paddingValues = remember(
-            contentPadding,
-            scaffoldPadding,
-        ) {
-            PaddingValues(
-                top = if (header != null || contentPadding == null) {
-                    scaffoldPadding.calculateTopPadding()
-                } else {
-                    contentPadding.calculateTopPadding() + padding8
-                },
-                bottom = if (footer != null || contentPadding == null) {
-                    scaffoldPadding.calculateBottomPadding() + padding8
-                } else {
-                    contentPadding.calculateBottomPadding() + padding8
-                },
-                start = padding16,
-                end = padding16
-            )
-        }
+        val paddingValues = PaddingValues(
+            top = if (header != null || contentPadding == null) {
+                scaffoldPadding.calculateTopPadding()
+            } else {
+                contentPadding.calculateTopPadding() + padding8
+            },
+            bottom = if (footer != null || contentPadding == null) {
+                scaffoldPadding.calculateBottomPadding() + padding8
+            } else {
+                contentPadding.calculateBottomPadding() + padding8
+            },
+            start = padding16,
+            end = padding16
+        )
 
         Box(
             modifier = Modifier

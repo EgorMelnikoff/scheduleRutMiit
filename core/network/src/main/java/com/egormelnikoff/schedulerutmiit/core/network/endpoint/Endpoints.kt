@@ -25,6 +25,9 @@ object Endpoints {
     const val PLAN_SEMESTERS_V2 = "$API/sveden/eduPlanItems/{planId}"
     const val PLAN_LECTURERS_V2 = "$API/sveden/eduPlanPeople/{planId}"
 
+    const val DEPT_LIST_V2 = "$API/dept/getAllDepartments"
+    const val DEPT_DETAIL_V2 = "$API/dept/getAboutDeptById/{deptId}"
+
     fun downloadUrl(
         isPerson: Boolean,
         apiId: Int,

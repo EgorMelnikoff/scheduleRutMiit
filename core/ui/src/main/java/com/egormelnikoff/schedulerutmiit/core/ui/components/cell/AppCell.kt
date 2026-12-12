@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
@@ -80,6 +81,7 @@ fun AppCell(
     onClick: (() -> Unit)? = null,
     showChevron: Boolean = true,
     showSeparator: Boolean = false,
+    verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
     start: @Composable AppCellStartScope.() -> Unit = {},
     end: @Composable AppCellEndScope.() -> Unit = {},
     center: @Composable AppCellCenterScope.() -> Unit = {},
@@ -101,7 +103,7 @@ fun AppCell(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = verticalAlignment,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
         ) {
             val startScope = AppCellStartScopeImpl(this)
@@ -204,11 +206,12 @@ fun AppCellScope.IconButton(
 
 
 @Composable
-fun AppCellStartScope.AsyncImage(
+fun AsyncImage(
     imageUrl: String,
     imageTitle: String,
     imageSize: Dp = 24.dp,
     titleSize: TextUnit = 12.sp,
+    shape: Shape = CircleShape
 ) {
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
         val painter = rememberAsyncImagePainter(imageUrl)
@@ -222,7 +225,7 @@ fun AppCellStartScope.AsyncImage(
             Image(
                 modifier = Modifier
                     .size(imageSize)
-                    .clip(CircleShape)
+                    .clip(shape)
                     .alpha(transition),
                 contentScale = ContentScale.Crop,
                 painter = painter,
@@ -230,10 +233,11 @@ fun AppCellStartScope.AsyncImage(
             )
 
             if (painter.state !is AsyncImagePainter.State.Success) {
-                this@AsyncImage.Title(
+                Title(
                     title = imageTitle.firstOrNull() ?: ' ',
                     titleSize = titleSize,
                     imageSize = imageSize,
+                    shape = shape
                 )
             }
         }
@@ -241,10 +245,11 @@ fun AppCellStartScope.AsyncImage(
 }
 
 @Composable
-private fun AppCellStartScope.Title(
+private fun Title(
     title: Char,
     titleSize: TextUnit = 12.sp,
-    imageSize: Dp = 32.dp
+    imageSize: Dp = 32.dp,
+    shape: Shape,
 ) {
     Box(
         modifier = Modifier
@@ -252,9 +257,9 @@ private fun AppCellStartScope.Title(
             .border(
                 0.5.dp,
                 AppTheme.colors.onPrimaryContainer,
-                CircleShape
+                shape
             )
-            .clip(CircleShape)
+            .clip(shape)
             .background(AppTheme.colors.primaryContainer),
         contentAlignment = Alignment.Center
     ) {

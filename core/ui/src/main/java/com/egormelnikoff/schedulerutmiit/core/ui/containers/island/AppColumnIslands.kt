@@ -30,7 +30,7 @@ fun AppColumnIslands(
     if (items.isNotEmpty()) {
         Column(
             modifier = modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
+            verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding4)
         ) {
             title?.let {
                 Text(

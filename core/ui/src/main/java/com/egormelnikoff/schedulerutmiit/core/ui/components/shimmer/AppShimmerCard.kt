@@ -64,13 +64,13 @@ fun AppShimmerCard(
     modifier: Modifier = Modifier,
     height: Dp? = null,
     width: Dp? = null,
-    shape: CornerBasedShape? = null
+    shape: CornerBasedShape = AppTheme.shapes.medium
 ) {
     Box(
         modifier = modifier
             .let { if (width != null) it.width(width) else it.fillMaxWidth() }
             .let { if (height != null) it.height(height) else it }
-            .clip(shape ?: AppTheme.shapes.medium)
+            .clip(shape)
             .background(brush)
     )
 }
