@@ -29,14 +29,14 @@ internal class AddEventViewModel @AssistedInject constructor(
     @Assisted
     private val eventId: Long?,
     @Assisted
-    private val scheduleId: Long
+    private val timetableId: Long
 ) : BaseViewModel<AddEventState, AddEventAction>(AddEventState.Loading) {
 
     override fun onScreenInitialized() {
         super.onScreenInitialized()
 
         viewModelScope.launch {
-            val initState = loadEditEventUseCase(eventId, scheduleId)
+            val initState = loadEditEventUseCase(eventId, timetableId)
             updateState {
                 initState
             }
@@ -154,7 +154,7 @@ internal class AddEventViewModel @AssistedInject constructor(
 
                         val event = Event(
                             id = eventId ?: 0,
-                            scheduleId = scheduleId,
+                            timetableId = timetableId,
                             name = it.editForm.name.trim(),
                             typeName = it.editForm.type,
 
@@ -283,6 +283,6 @@ internal class AddEventViewModel @AssistedInject constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(eventId: Long?, scheduleId: Long): AddEventViewModel
+        fun create(eventId: Long?, timetableId: Long): AddEventViewModel
     }
 }

@@ -5,8 +5,8 @@ import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventExtraPolic
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventView
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventsCountView
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedScheduleWithSchedules
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 
@@ -15,8 +15,8 @@ internal data class ScheduleState(
     val isSaved: Boolean = true,
     val isRefreshing: Boolean = false,
     val time: LocalDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.HOURS),
-    val namedSchedules: List<NamedSchedule> = emptyList(),
-    val namedScheduleWithSchedules: NamedScheduleWithSchedules? = null,
+    val schedules: List<Schedule> = emptyList(),
+    val scheduleWithTimetables: ScheduleWithTimetables? = null,
 
     val eventExtraPolicy: EventExtraPolicy = EventExtraPolicy.DEFAULT,
     val eventView: EventView = EventView(
@@ -36,7 +36,7 @@ internal data class ScheduleState(
 ) {
 
     fun dataMode(): Mode {
-        return if (namedScheduleWithSchedules != null) Mode.Content else Mode.Empty
+        return if (scheduleWithTimetables != null) Mode.Content else Mode.Empty
     }
 
     sealed interface Mode {

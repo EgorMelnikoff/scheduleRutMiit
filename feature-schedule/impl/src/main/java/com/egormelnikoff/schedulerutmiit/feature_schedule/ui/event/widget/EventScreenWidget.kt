@@ -21,7 +21,7 @@ internal fun EventScreenWidget(
     when {
         state.mode is EventUiState.Mode.Loading
                 || state.event == null
-                || state.schedule == null -> {
+                || state.timetable == null -> {
             LoadingScreen()
         }
 
@@ -57,7 +57,7 @@ internal fun EventScreenWidget(
                             onAction(
                                 EventAction.OnEditEventClicked(
                                     eventId = state.event.id,
-                                    scheduleId = state.schedule.id
+                                    timetableId = state.timetable.id
                                 )
                             )
                         }

@@ -21,17 +21,17 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.alert_dialog.AppAler
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 
 @Composable
-internal fun ModalDialogNamedScheduleHeader(
-    namedSchedule: NamedSchedule,
-    schedule: Schedule?,
-    isSavedNamedSchedule: Boolean,
+internal fun ModalDialogScheduleHeader(
+    schedule: Schedule,
+    timetable: Timetable?,
+    isSavedSchedule: Boolean,
 
     onOpenRenameDialog: () -> Unit,
-    onDeleteNamedSchedule: () -> Unit,
+    onDeleteSchedule: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val locale = LocalLocale.current.platformLocale
@@ -47,7 +47,7 @@ internal fun ModalDialogNamedScheduleHeader(
             verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding4)
         ) {
             Text(
-                text = namedSchedule.shortName,
+                text = schedule.shortName,
                 style = AppTheme.typography.titleLarge,
                 color = AppTheme.colors.onBackground,
                 overflow = TextOverflow.Ellipsis,
@@ -55,11 +55,11 @@ internal fun ModalDialogNamedScheduleHeader(
             )
 
             when {
-                isSavedNamedSchedule && namedSchedule.type != ScheduleType.MY -> {
+                isSavedSchedule && schedule.type != ScheduleType.MY -> {
                     Text(
                         text = "${stringResource(R.string.schedule_current_on)} " +
                                 "${
-                                    namedSchedule.lastTimeUpdate.format(
+                                    schedule.lastTimeUpdate.format(
                                         dayMonthNameFormatter.withLocale(locale)
                                     )
                                 }",
@@ -70,9 +70,9 @@ internal fun ModalDialogNamedScheduleHeader(
                     )
                 }
 
-                isSavedNamedSchedule && schedule != null -> {
+                isSavedSchedule && timetable != null -> {
                     Text(
-                        text = schedule.timetableType.typeName,
+                        text = timetable.timetableType.typeName,
                         style = AppTheme.typography.bodyMedium,
                         color = AppTheme.colors.onPrimaryContainer,
                         overflow = TextOverflow.Ellipsis,
@@ -81,7 +81,7 @@ internal fun ModalDialogNamedScheduleHeader(
                 }
             }
         }
-        if (isSavedNamedSchedule) {
+        if (isSavedSchedule) {
             LargeIconButton(
                 onClick = {
                     onDismiss()
@@ -91,7 +91,7 @@ internal fun ModalDialogNamedScheduleHeader(
                 contentDescription = stringResource(R.string.schedule_rename)
             )
         }
-        if (isSavedNamedSchedule) {
+        if (isSavedSchedule) {
             LargeIconButton(
                 onClick = {
                     showDeleteDialog = true
@@ -115,7 +115,7 @@ internal fun ModalDialogNamedScheduleHeader(
             },
             onConfirmation = {
                 onDismiss()
-                onDeleteNamedSchedule()
+                onDeleteSchedule()
             }
         )
     }

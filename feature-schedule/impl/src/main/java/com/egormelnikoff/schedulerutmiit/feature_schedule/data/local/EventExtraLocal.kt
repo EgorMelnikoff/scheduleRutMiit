@@ -27,7 +27,7 @@ internal class EventExtraLocal @Inject constructor(
     }
 
     suspend fun getByScheduleId(scheduleId: Long): List<EventExtraData> {
-        return eventExtraDao.getByScheduleId(scheduleId).map { it.toDomain() }
+        return eventExtraDao.getByTimetableId(scheduleId).map { it.toDomain() }
     }
 
     suspend fun get(

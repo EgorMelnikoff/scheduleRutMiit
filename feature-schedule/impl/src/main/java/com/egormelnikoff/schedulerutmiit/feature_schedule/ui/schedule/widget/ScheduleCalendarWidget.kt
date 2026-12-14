@@ -35,12 +35,12 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.ScheduleVo
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.TimetableVo
 import java.time.LocalDate
 
 @Composable
 internal fun ScheduleCalendarWidget(
-    scheduleVo: ScheduleVo,
+    timetableVo: TimetableVo,
     isSavedSchedule: Boolean,
     scheduleCalendarState: CalendarState,
     today: LocalDate,
@@ -62,9 +62,9 @@ internal fun ScheduleCalendarWidget(
             showCalendarDialog = it
         },
         monthBadge = { firstDayOfCurrentWeek ->
-            val recurrence = scheduleVo.schedule.recurrence
+            val recurrence = timetableVo.timetable.recurrence
             if (recurrence != null && recurrence.interval > 1) {
-                val selectedWeek = scheduleVo.weekByFirstDayOfWeek[firstDayOfCurrentWeek] ?: 0
+                val selectedWeek = timetableVo.weekByFirstDayOfWeek[firstDayOfCurrentWeek] ?: 0
 
                 Icon(
                     modifier = Modifier.size(3.dp),
@@ -98,13 +98,13 @@ internal fun ScheduleCalendarWidget(
             }
         },
         calendarBarItem = { _, currentDate ->
-            val timeGroups = scheduleVo.eventsByDate[currentDate].orEmpty()
+            val timeGroups = timetableVo.eventsByDate[currentDate].orEmpty()
 
             CalendarBarItem(
                 currentDate = currentDate,
 
                 isSelected = scheduleCalendarState.selectedDate == currentDate,
-                isDisabled = currentDate !in scheduleVo.schedule.startDate..scheduleVo.schedule.endDate,
+                isDisabled = currentDate !in timetableVo.timetable.startDate..timetableVo.timetable.endDate,
                 isToday = today == currentDate,
 
                 selectDate = { date ->
@@ -120,14 +120,14 @@ internal fun ScheduleCalendarWidget(
 
                     eventsCountView == EventsCountView.BRIEFLY && timeGroups.isNotEmpty() -> {
                         AppCountBadge(
-                            count = scheduleVo.eventsCountByDate[currentDate] ?: 0
+                            count = timetableVo.eventsCountByDate[currentDate] ?: 0
                         )
                     }
                 }
             }
         }
     ) { _, currentDate ->
-        val timeGroups = scheduleVo.eventsByDate[currentDate].orEmpty()
+        val timeGroups = timetableVo.eventsByDate[currentDate].orEmpty()
 
         LazyColumn(
             contentPadding = PaddingValues(
@@ -169,8 +169,8 @@ internal fun ScheduleCalendarWidget(
             onDateSelect = { date ->
                 scheduleCalendarState.selectDate(date)
             },
-            startDate = scheduleVo.schedule.startDate,
-            endDate = scheduleVo.schedule.endDate,
+            startDate = timetableVo.timetable.startDate,
+            endDate = timetableVo.timetable.endDate,
             onShowDialog = {
                 showCalendarDialog = it
             }

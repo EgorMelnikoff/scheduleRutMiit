@@ -4,8 +4,8 @@ import com.egormelnikoff.schedulerutmiit.core.common.extension.getFirstDayOfWeek
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithEvents
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
@@ -13,15 +13,15 @@ import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 
-internal fun List<ScheduleWithEvents>.findDefault(): ScheduleWithEvents? {
-    return this.find { it.schedule.isDefault } ?: this.firstOrNull()
+internal fun List<TimetableWithEvents>.findDefault(): TimetableWithEvents? {
+    return this.find { it.timetable.isDefault } ?: this.firstOrNull()
 }
 
-internal fun List<Schedule>.findDefault(): Schedule? {
+internal fun List<Timetable>.findDefault(): Timetable? {
     return this.find { it.isDefault } ?: this.firstOrNull()
 }
 
-internal fun Schedule.getEventsForDate(
+internal fun Timetable.getEventsForDate(
     date: LocalDate,
     periodicEvents: Map<Int, Map<DayOfWeek, List<Event>>>?,
     nonPeriodicEvents: Map<LocalDate, List<Event>>?

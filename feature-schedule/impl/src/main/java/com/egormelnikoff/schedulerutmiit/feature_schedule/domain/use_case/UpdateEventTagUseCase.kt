@@ -16,7 +16,7 @@ internal class UpdateEventTagUseCase @Inject constructor(
     ): Map<Long, List<EventExtraData>> {
         return core(
             date = date,
-            scheduleId = scheduleId,
+            timetableId = scheduleId,
             event = event,
 
             shouldDelete = { data ->
@@ -30,7 +30,7 @@ internal class UpdateEventTagUseCase @Inject constructor(
             onCreate = { e, d ->
                 core.eventRepos.saveExtra(
                     EventExtraData(
-                        scheduleId = e.scheduleId,
+                        scheduleId = e.timetableId,
                         eventId = e.id,
                         eventName = e.name,
                         date = d ?: e.startDatetime.toLocalDate(),

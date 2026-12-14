@@ -2,14 +2,14 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event
 
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.EventExtraData
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 import java.time.LocalDate
 
 internal data class EventState(
     val mode: Mode = Mode.Loading,
     val event: Event? = null,
     val date: LocalDate? = null,
-    val schedule: Schedule? = null,
+    val timetable: Timetable? = null,
     val eventExtraData: EventExtraData? = null,
 
     val showDeleteDialog: Boolean = false,
@@ -18,11 +18,11 @@ internal data class EventState(
 ) {
     fun initState(
         event: Event,
-        schedule: Schedule,
+        timetable: Timetable,
         date: LocalDate?
     )= copy(
         event = event,
-        schedule = schedule,
+        timetable = timetable,
         mode = Mode.Content,
         date = date
     )

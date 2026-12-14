@@ -1,18 +1,14 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model
 
-import java.time.LocalDate
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
+import java.time.LocalDateTime
 
 internal data class Schedule(
-    val id: Long = 0,
-    val namedScheduleId: Long,
-    val timetableId: String,
-    val timetableType: TimetableType,
-    val downloadUrl: String?,
-    val startDate: LocalDate,
-    val endDate: LocalDate,
-    val recurrence: Recurrence?,
+    val id: Long,
+    val fullName: String,
+    val shortName: String,
+    val apiId: String?,
+    val type: ScheduleType,
     val isDefault: Boolean,
-) {
-    fun getKey(): Int = "$startDate${timetableType.name}".hashCode()
-
-}
+    val lastTimeUpdate: LocalDateTime
+)

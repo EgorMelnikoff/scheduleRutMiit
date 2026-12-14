@@ -17,5 +17,5 @@ internal data class SearchQueryEntity(
     @ColumnInfo(name = "apiId")
     val apiId: Int,
     @ColumnInfo(name = "namedScheduleType")
-    val namedScheduleType: ScheduleType
+    val scheduleType: ScheduleType
 )

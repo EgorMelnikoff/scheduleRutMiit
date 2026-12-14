@@ -4,33 +4,32 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.Even
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.EventExtraDataEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.GroupEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.LecturerEntity
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.NamedScheduleEntity
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.RecurrenceEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.RoomEntity
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleEntity
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.TimetableEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.EventExtraDataImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.EventImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.GroupImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.LecturerImport
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.NamedScheduleImport
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.ScheduleImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.RecurrenceImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.RoomImport
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.ScheduleImport
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.TimetableImport
 
-//NamedSchedule
-internal fun NamedScheduleEntity.toImport() = NamedScheduleImport(
+internal fun ScheduleEntity.toImport() = ScheduleImport(
     id, fullName, shortName, apiId, type, isDefault, lastTimeUpdate
 )
 
-internal fun NamedScheduleImport.toEntity() = NamedScheduleEntity(
+internal fun ScheduleImport.toEntity() = ScheduleEntity(
     id, fullName, shortName, apiId, type, isDefault, lastTimeUpdate
 )
 
 //Schedule
-internal fun ScheduleEntity.toImport() = ScheduleImport(
+internal fun TimetableEntity.toImport() = TimetableImport(
     id,
-    namedScheduleId,
-    timetableId,
+    scheduleId,
+    timetableApiId,
     timetableType,
     downloadUrl,
     startDate,
@@ -39,12 +38,12 @@ internal fun ScheduleEntity.toImport() = ScheduleImport(
     isDefault
 )
 
-internal fun ScheduleImport.toEntity(
-    newNamedScheduleId: Long? = null
-) = ScheduleEntity(
+internal fun TimetableImport.toEntity(
+    newscheduleId: Long? = null
+) = TimetableEntity(
     id,
-    newNamedScheduleId ?: namedScheduleId,
-    timetableId,
+    newscheduleId ?: scheduleId,
+    timetableApiId,
     timetableType,
     downloadUrl,
     startDate,
@@ -56,7 +55,7 @@ internal fun ScheduleImport.toEntity(
 //Event
 internal fun EventEntity.toImport() = EventImport(
     id,
-    scheduleId,
+    timetableId,
     isHidden,
     isCustomEvent,
     startDatetime,
@@ -72,10 +71,10 @@ internal fun EventEntity.toImport() = EventImport(
 )
 
 internal fun EventImport.toEntity(
-    newScheduleId: Long? = null
+    newTimetableId: Long? = null
 ) = EventEntity(
     id,
-    newScheduleId ?: scheduleId,
+    newTimetableId ?: timetableId,
     isHidden,
     isCustomEvent,
     startDatetime,
@@ -92,13 +91,13 @@ internal fun EventImport.toEntity(
 
 //EventExtra
 internal fun EventExtraDataEntity.toImport() = EventExtraDataImport(
-    id, eventId, scheduleId, eventName, date, comment, tag
+    id, eventId, timetableId, eventName, date, comment, tag
 )
 
 internal fun EventExtraDataImport.toEntity(
     newScheduleId: Long? = null
 ) = EventExtraDataEntity(
-    id, eventId, newScheduleId ?: scheduleId, eventName, date, comment, tag
+    id, eventId, newScheduleId ?: timetableId, eventName, date, comment, tag
 )
 
 

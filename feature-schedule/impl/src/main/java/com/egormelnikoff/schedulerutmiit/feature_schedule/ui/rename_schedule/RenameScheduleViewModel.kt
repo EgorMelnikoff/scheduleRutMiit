@@ -3,7 +3,7 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.rename_schedule
 import androidx.lifecycle.viewModelScope
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -14,21 +14,21 @@ import kotlinx.coroutines.launch
     assistedFactory = RenameScheduleViewModel.Factory::class
 )
 internal class RenameScheduleViewModel @AssistedInject constructor(
-    private val namedScheduleRepos: NamedScheduleRepos,
+    private val scheduleRepos: ScheduleRepos,
     private val appRouter: AppRouter,
     @Assisted
-    private val namedScheduleId: Long
+    private val scheduleId: Long
 ) : BaseViewModel<RenameScheduleState, RenameScheduleAction>(RenameScheduleState.Loading) {
 
     override fun onScreenInitialized() {
         super.onScreenInitialized()
         viewModelScope.launch {
-            val namedSchedule = namedScheduleRepos.getById(namedScheduleId).namedSchedule
+            val schedule = scheduleRepos.getById(scheduleId).schedule
 
             updateState {
                 RenameScheduleState.Loaded(
-                    currentName = namedSchedule.fullName,
-                    newName = namedSchedule.fullName
+                    currentName = schedule.fullName,
+                    newName = schedule.fullName
                 )
             }
         }
@@ -57,8 +57,8 @@ internal class RenameScheduleViewModel @AssistedInject constructor(
         if (!state.renameEnabled) return
 
         viewModelScope.launch {
-            namedScheduleRepos.updateName(
-                namedScheduleId = namedScheduleId,
+            scheduleRepos.updateName(
+                scheduleId = scheduleId,
                 newName = state.newName.trim()
             )
             appRouter.onBack()
@@ -74,6 +74,6 @@ internal class RenameScheduleViewModel @AssistedInject constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(namedScheduleId: Long): RenameScheduleViewModel
+        fun create(scheduleId: Long): RenameScheduleViewModel
     }
 }

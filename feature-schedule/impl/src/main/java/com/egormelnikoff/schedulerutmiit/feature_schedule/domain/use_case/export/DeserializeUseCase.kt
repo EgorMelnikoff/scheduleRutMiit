@@ -36,6 +36,6 @@ internal class DeserializeUseCase @Inject constructor(
     }
 
     private fun validate(payload: ImportSchedulePayload) {
-        require(payload.namedSchedules.isNotEmpty()) { "namedSchedules must not be empty" }
+        require(payload.schedules.isNotEmpty()) { "schedules must not be empty" }
     }
 }

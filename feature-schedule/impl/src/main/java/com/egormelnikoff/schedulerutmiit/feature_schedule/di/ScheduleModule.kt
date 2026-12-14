@@ -6,7 +6,7 @@ import com.egormelnikoff.schedulerutmiit.core.settings.api.repos.SettingsRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.remote.ScheduleApi
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.file.FileExporter
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.file.FileImporter
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.glance.model.WidgetDataUpdaterImpl
 import dagger.Module
 import dagger.Provides
@@ -40,13 +40,13 @@ internal object ScheduleModule {
     @Singleton
     fun provideWidgetUpdater(
         @ApplicationContext context: Context,
-        namedScheduleRepos: NamedScheduleRepos,
+        scheduleRepos: ScheduleRepos,
         settingsRepos: SettingsRepos,
         json: Json
     ): WidgetDataUpdaterImpl = WidgetDataUpdaterImpl(
         context = context,
         settingsRepos = settingsRepos,
-        namedScheduleRepos = namedScheduleRepos,
+        scheduleRepos = scheduleRepos,
         json = json
     )
 }

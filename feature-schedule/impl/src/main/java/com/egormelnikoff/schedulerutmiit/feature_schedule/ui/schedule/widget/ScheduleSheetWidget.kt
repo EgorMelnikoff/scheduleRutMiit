@@ -32,9 +32,9 @@ import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIsla
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.ModalDialogNamedScheduleHeader
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.ModalDialogScheduleHeader
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import java.time.LocalDate
 import java.time.ZoneId
@@ -42,14 +42,14 @@ import java.time.ZoneId
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ScheduleSheetWidget(
-    namedSchedule: NamedSchedule,
-    currentSchedule: Schedule? = null,
-    schedules: List<Schedule>,
+    schedule: Schedule,
+    currentTimetable: Timetable? = null,
+    timetables: List<Timetable>,
     today: LocalDate,
 
-    isSavedNamedSchedule: Boolean,
+    isSavedSchedule: Boolean,
     haveHiddenEvents: Boolean = false,
-    haveNotEmptySchedules: Boolean = false,
+    haveNotEmptyTimetables: Boolean = false,
 
     onAction: (ScheduleAction) -> Unit
 ) {
@@ -66,20 +66,20 @@ internal fun ScheduleSheetWidget(
             onAction(ScheduleAction.OnDismissScheduleSheet)
         }
     ) {
-        ModalDialogNamedScheduleHeader(
-            namedSchedule = namedSchedule,
-            isSavedNamedSchedule = isSavedNamedSchedule,
-            schedule = currentSchedule,
-            onDeleteNamedSchedule = {
+        ModalDialogScheduleHeader(
+            schedule = schedule,
+            isSavedSchedule = isSavedSchedule,
+            timetable = currentTimetable,
+            onDeleteSchedule = {
                 onAction(
-                    ScheduleAction.OnDeleteNamedSchedule
+                    ScheduleAction.OnDeleteSchedule
                 )
             },
             onOpenRenameDialog = {
                 onAction(
                     ScheduleAction.OnOpenDialog(
-                        Route.Dialog.RenameNamedSchedule(
-                            namedSchedule.id
+                        Route.Dialog.RenameSchedule(
+                            schedule.id
                         )
                     )
                 )
@@ -89,7 +89,7 @@ internal fun ScheduleSheetWidget(
             }
         )
 
-        currentSchedule?.let { schedule ->
+        currentTimetable?.let { schedule ->
             Row(
                 modifier = Modifier
                     .horizontalScroll(rememberScrollState())
@@ -115,7 +115,7 @@ internal fun ScheduleSheetWidget(
                     )
                 }
                 AnimatedVisibility(
-                    visible = isSavedNamedSchedule && haveNotEmptySchedules
+                    visible = isSavedSchedule && haveNotEmptyTimetables
                 ) {
                     AppAssistChip(
                         imageVector = AppTheme.icons.add,
@@ -128,7 +128,7 @@ internal fun ScheduleSheetWidget(
                                 ScheduleAction.OnOpenDialog(
                                     Route.Dialog.EditEvent(
                                         eventId = null,
-                                        scheduleId = schedule.id
+                                        timetableId = schedule.id
                                     )
                                 )
                             )
@@ -156,10 +156,10 @@ internal fun ScheduleSheetWidget(
             }
         }
 
-        if (namedSchedule.type != ScheduleType.MY) {
+        if (schedule.type != ScheduleType.MY) {
             AppColumnIslands(
                 modifier = Modifier.padding(horizontal = AppTheme.paddings.padding16),
-                items = schedules.map { schedule ->
+                items = timetables.map { schedule ->
                     {
                         AppCell(
                             contentPadding = PaddingValues(
@@ -168,15 +168,15 @@ internal fun ScheduleSheetWidget(
                             ),
                             start = {
                                 Custom {
-                                    if (schedules.size > 1) {
+                                    if (timetables.size > 1) {
                                         RadioButton(
-                                            selected = (schedule.id == currentSchedule?.id && isSavedNamedSchedule)
+                                            selected = (schedule.id == currentTimetable?.id && isSavedSchedule)
                                                     || schedule.isDefault,
                                             onClick = {
                                                 onAction(
-                                                    ScheduleAction.OnSetDefaultSchedule(
-                                                        scheduleId = schedule.id,
-                                                        timetableId = schedule.timetableId
+                                                    ScheduleAction.OnSetDefaultTimetable(
+                                                        timetableId = schedule.id,
+                                                        timetableApiId = schedule.timetableApiId
                                                     )
                                                 )
                                             }
@@ -206,11 +206,11 @@ internal fun ScheduleSheetWidget(
                                 )
                             },
                             onClick = {
-                                if (schedules.size > 1) {
+                                if (timetables.size > 1) {
                                     onAction(
-                                        ScheduleAction.OnSetDefaultSchedule(
-                                            scheduleId = schedule.id,
-                                            timetableId = schedule.timetableId
+                                        ScheduleAction.OnSetDefaultTimetable(
+                                            timetableId = schedule.id,
+                                            timetableApiId = schedule.timetableApiId
                                         )
                                     )
                                 }

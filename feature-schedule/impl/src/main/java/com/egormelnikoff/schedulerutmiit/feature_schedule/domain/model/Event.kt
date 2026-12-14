@@ -4,7 +4,7 @@ import java.time.LocalDateTime
 
 internal data class Event(
     val id: Long = 0,
-    val scheduleId: Long = 0,
+    val timetableId: Long = 0,
     val isHidden: Boolean,
     val isCustomEvent: Boolean,
     val startDatetime: LocalDateTime,

@@ -229,7 +229,7 @@ fun RootHost(
             entry<Route.Dialog.AddSchedule> {
                 AddScheduleScreen()
             }
-            entry<Route.Dialog.RenameNamedSchedule> { renameDialog ->
+            entry<Route.Dialog.RenameSchedule> { renameDialog ->
                 RenameScheduleScreen(
                     renameDialog
                 )

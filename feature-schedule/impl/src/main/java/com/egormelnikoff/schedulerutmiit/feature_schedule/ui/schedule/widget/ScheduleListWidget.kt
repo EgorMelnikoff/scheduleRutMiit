@@ -17,7 +17,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.EventTimeGroupVo
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.ScheduleVo
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.TimetableVo
 import java.time.LocalDate
 
 private sealed interface ListEntry {
@@ -32,14 +32,14 @@ private sealed interface ListEntry {
 internal fun ScheduleListWidget(
     scheduleListState: LazyListState,
     isSavedSchedule: Boolean,
-    scheduleVo: ScheduleVo,
+    timetableVo: TimetableVo,
     eventView: EventView,
     paddingBottom: Dp,
     onAction: (ScheduleAction) -> Unit
 ) {
-    val listItems = remember(scheduleVo.fullEventList) {
+    val listItems = remember(timetableVo.fullEventList) {
         buildList {
-            scheduleVo.fullEventList.forEach { (date, timeGroups) ->
+            timetableVo.fullEventList.forEach { (date, timeGroups) ->
                 add(ListEntry.Header(date))
 
                 timeGroups.forEach { timeGroup ->

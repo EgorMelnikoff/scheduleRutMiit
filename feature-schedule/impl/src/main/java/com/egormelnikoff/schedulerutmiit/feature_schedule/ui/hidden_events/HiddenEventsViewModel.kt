@@ -21,7 +21,7 @@ internal class HiddenEventsViewModel @AssistedInject constructor(
     private val appRouter: AppRouter,
     private val converter: HiddenEventsConverter,
     @Assisted
-    private val scheduleId: Long
+    private val timetableId: Long
 ) : BaseViewModel<HiddenEventsState, HiddenEventsAction>(HiddenEventsState()) {
 
     val uiState by uiStateDelegate(converter::toUiState)
@@ -29,7 +29,7 @@ internal class HiddenEventsViewModel @AssistedInject constructor(
     override fun onScreenInitialized() {
         super.onScreenInitialized()
 
-        eventRepos.observeHiddenEvents(scheduleId).onEach { events ->
+        eventRepos.observeHiddenEvents(timetableId).onEach { events ->
             updateState {
                 copy(items = events)
             }
@@ -58,6 +58,6 @@ internal class HiddenEventsViewModel @AssistedInject constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(scheduleId: Long): HiddenEventsViewModel
+        fun create(timetableId: Long): HiddenEventsViewModel
     }
 }

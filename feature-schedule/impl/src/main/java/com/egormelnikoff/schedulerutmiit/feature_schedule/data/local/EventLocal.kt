@@ -20,17 +20,17 @@ internal class EventLocal @Inject constructor(
     suspend fun saveWithExtra(
         events: List<Event>,
         eventsExtraData: List<EventExtraData>,
-        scheduleId: Long
+        timetableId: Long
     ) {
         val eventsExtraData = eventsExtraData.map {
             it.toEntity(
-                newScheduleId = scheduleId
+                newTimetableId = timetableId
             )
         }
 
         val events = events.map {
             it.toEntity(
-                newScheduleId = scheduleId
+                newTimetableId = timetableId
             )
         }
 

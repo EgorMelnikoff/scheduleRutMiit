@@ -16,7 +16,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Room
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.TimetableRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.UpdateEventCommentUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.UpdateEventTagUseCase
 import dagger.assisted.Assisted
@@ -37,7 +37,7 @@ import kotlin.time.Duration.Companion.milliseconds
 )
 internal class EventViewModel @AssistedInject constructor(
     private val eventRepos: EventRepos,
-    private val scheduleRepos: ScheduleRepos,
+    private val timetableRepos: TimetableRepos,
     private val updateEventCommentUseCase: UpdateEventCommentUseCase,
     private val updateEventTagUseCase: UpdateEventTagUseCase,
     private val converter: EventConverter,
@@ -69,12 +69,12 @@ internal class EventViewModel @AssistedInject constructor(
             )
         ) {
             val event = eventRepos.getById(eventId)
-            val schedule = scheduleRepos.getById(event.scheduleId)
+            val schedule = timetableRepos.getById(event.timetableId)
 
             updateState {
                 initState(
                     event = event,
-                    schedule = schedule,
+                    timetable = schedule,
                     date = date,
                 )
             }
@@ -89,7 +89,7 @@ internal class EventViewModel @AssistedInject constructor(
 
             is EventAction.OnEditEventClicked -> onEditEventClicked(
                 action.eventId,
-                action.scheduleId
+                action.timetableId
             )
 
             is EventAction.OnShowDeleteDialog -> updateState {
@@ -204,11 +204,11 @@ internal class EventViewModel @AssistedInject constructor(
     }
 
     private fun onEditEventClicked(
-        eventId: Long, scheduleId: Long
+        eventId: Long, timetableId: Long
     ) {
         appRouter.navigateTo(
             Route.Dialog.EditEvent(
-                eventId, scheduleId
+                eventId, timetableId
             ),
             true
         )
@@ -233,7 +233,7 @@ internal class EventViewModel @AssistedInject constructor(
 
                 updateEventCommentUseCase(
                     date = date,
-                    scheduleId = state.event.scheduleId,
+                    timetableId = state.event.timetableId,
                     event = state.event,
                     comment = comment
                 )
@@ -252,7 +252,7 @@ internal class EventViewModel @AssistedInject constructor(
             viewModelScope.launch {
                 updateEventTagUseCase(
                     date,
-                    state.event.scheduleId,
+                    state.event.timetableId,
                     state.event,
                     tag
                 )

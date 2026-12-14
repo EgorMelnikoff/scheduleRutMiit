@@ -60,10 +60,10 @@ internal class ScheduleConverters @Inject constructor(
 
 
     @TypeConverter
-    fun fromNamedScheduleType(type: ScheduleType) = type.ordinal
+    fun fromScheduleType(type: ScheduleType) = type.ordinal
 
     @TypeConverter
-    fun toNamedScheduleType(value: Int) = ScheduleType.entries[value]
+    fun toScheduleType(value: Int) = ScheduleType.entries[value]
 
     @TypeConverter
     fun fromTimetableType(type: TimetableType): Int = type.ordinal

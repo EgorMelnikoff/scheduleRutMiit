@@ -9,7 +9,7 @@ internal sealed interface EventAction {
 
     data class OnEditEventClicked(
         val eventId: Long,
-        val scheduleId: Long
+        val timetableId: Long
     ) : EventAction
 
     data class OnDeleteEvent(

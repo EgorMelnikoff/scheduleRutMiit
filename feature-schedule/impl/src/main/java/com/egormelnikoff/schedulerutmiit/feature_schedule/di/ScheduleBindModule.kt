@@ -4,12 +4,12 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchSchedul
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.cache.FetchScheduleCacheImpl
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.repos.EventReposImpl
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.repos.ExportReposImpl
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.repos.NamedScheduleReposImpl
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.repos.ScheduleReposImpl
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.repos.TimetableReposImpl
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ExportRepos
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.TimetableRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.WidgetDataUpdater
 import com.egormelnikoff.schedulerutmiit.feature_schedule.glance.model.WidgetDataUpdaterImpl
 import dagger.Binds
@@ -31,7 +31,7 @@ internal abstract class BindScheduleModule {
 
     @Binds
     @Singleton
-    abstract fun bindNamedScheduleRepos(namedScheduleReposImpl: NamedScheduleReposImpl): NamedScheduleRepos
+    abstract fun bindScheduleRepos(scheduleReposImpl: ScheduleReposImpl): ScheduleRepos
 
     @Binds
     @Singleton
@@ -39,7 +39,7 @@ internal abstract class BindScheduleModule {
 
     @Binds
     @Singleton
-    abstract fun bindScheduleRepos(scheduleReposImpl: ScheduleReposImpl): ScheduleRepos
+    abstract fun bindTimetableRepos(timetableReposImpl: TimetableReposImpl): TimetableRepos
 
     @Binds
     @Singleton

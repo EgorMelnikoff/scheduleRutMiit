@@ -103,7 +103,7 @@ internal class SettingsReposImpl @Inject constructor(
        return settingsLocal.observeEventExtraPolicy().first()
     }
 
-    override suspend fun getSchedulesDeletable(): Boolean {
+    override suspend fun getTimetablesDeletable(): Boolean {
         return settingsLocal.observeSchedulesDeletable().first()
     }
 

@@ -36,7 +36,7 @@ internal class EventReposImpl @Inject constructor(
         eventLocal.saveWithExtra(
             events = events,
             eventsExtraData = eventsExtraData,
-            scheduleId = scheduleId
+            timetableId = scheduleId
         )
     }
 
@@ -45,8 +45,8 @@ internal class EventReposImpl @Inject constructor(
         eventLocal.deleteById(id)
     }
 
-    override fun observeHiddenEvents(scheduleId: Long): Flow<List<Event>> {
-        return eventLocal.observeHiddenEvents(scheduleId)
+    override fun observeHiddenEvents(timetableId: Long): Flow<List<Event>> {
+        return eventLocal.observeHiddenEvents(timetableId)
     }
 
     override suspend fun getById(id: Long): Event {
@@ -57,8 +57,8 @@ internal class EventReposImpl @Inject constructor(
         return eventExtraLocal.get(id, date)
     }
 
-    override suspend fun getExtraByScheduleId(scheduleId: Long): List<EventExtraData> {
-        return eventExtraLocal.getByScheduleId(scheduleId)
+    override suspend fun getExtraByScheduleId(timetableId: Long): List<EventExtraData> {
+        return eventExtraLocal.getByScheduleId(timetableId)
     }
 
     override suspend fun deleteExtra(eventId: Long, date: LocalDate?) {
@@ -92,12 +92,12 @@ internal class EventReposImpl @Inject constructor(
     override suspend fun getByNameAndType(
         name: String,
         typeName: String?,
-        scheduleId: Long
+        timetableId: Long
     ): List<Event> {
         return eventLocal.getByNameAndType(
             name = name,
             typeName = typeName,
-            scheduleId = scheduleId
+            scheduleId = timetableId
         )
     }
 

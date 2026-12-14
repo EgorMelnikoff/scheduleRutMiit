@@ -239,7 +239,7 @@ internal fun ScheduleItemSingleWidget(
                         onAction(
                             ScheduleAction.OnEditEventClicked(
                                 eventId = event.id,
-                                scheduleId = event.scheduleId
+                                timetableId = event.timetableId
                             )
                         )
                         showExpandedMenu = false

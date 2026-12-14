@@ -2,18 +2,18 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case
 
 import com.egormelnikoff.schedulerutmiit.core.common.extension.emptyDateTime
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedScheduleWithSchedules
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithEvents
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import java.time.LocalDate
 import javax.inject.Inject
 
-internal class AddCustomNamedScheduleUseCase @Inject constructor(
-    private val namedScheduleRepos: NamedScheduleRepos,
+internal class AddCustomScheduleUseCase @Inject constructor(
+    private val scheduleRepos: ScheduleRepos,
 ) {
     suspend operator fun invoke(
         name: String,
@@ -21,9 +21,9 @@ internal class AddCustomNamedScheduleUseCase @Inject constructor(
         endDate: LocalDate,
         timetableType: TimetableType
     ): Pair<Long, Boolean> {
-        return namedScheduleRepos.save(
-            namedScheduleWithSchedules = NamedScheduleWithSchedules(
-                namedSchedule = NamedSchedule(
+        return scheduleRepos.save(
+            scheduleWithTimetables = ScheduleWithTimetables(
+                schedule = Schedule(
                     id = 0,
                     fullName = name,
                     shortName = name,
@@ -32,13 +32,13 @@ internal class AddCustomNamedScheduleUseCase @Inject constructor(
                     isDefault = false,
                     lastTimeUpdate = emptyDateTime()
                 ),
-                schedulesWithEvents = listOf(
-                    ScheduleWithEvents(
-                        schedule = Schedule(
+                timetablesWithEvents = listOf(
+                    TimetableWithEvents(
+                        timetable = Timetable(
                             id = 0,
                             isDefault = true,
-                            namedScheduleId = 0,
-                            timetableId = "${startDate}${timetableType.id}",
+                            scheduleId = 0,
+                            timetableApiId = "${startDate}${timetableType.id}",
                             timetableType = timetableType,
                             downloadUrl = null,
                             startDate = startDate,

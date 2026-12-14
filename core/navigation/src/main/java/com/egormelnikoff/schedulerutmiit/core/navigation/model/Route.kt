@@ -30,15 +30,15 @@ sealed interface Route : NavKey {
 
         data class EditEvent(
             val eventId: Long?,
-            val scheduleId: Long
+            val timetableId: Long
         ) : Dialog
 
         data class HiddenEventsList(
-            val scheduleId: Long
+            val timetableId: Long
         ) : Dialog
 
-        data class RenameNamedSchedule(
-            val namedScheduleId: Long
+        data class RenameSchedule(
+            val scheduleId: Long
         ) : Dialog
 
         data class NewsDetail(

@@ -5,8 +5,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.ScheduleDat
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.converters.ScheduleConverters
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.EventDao
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.EventExtraDao
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.NamedScheduleDao
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.ScheduleDao
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.TimetableDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -29,12 +29,12 @@ internal object ScheduleDbModule {
 
     @Provides
     @Singleton
-    fun provideNamedScheduleDao(database: ScheduleDatabase): NamedScheduleDao =
-        database.namedScheduleDao()
+    fun provideScheduleDao(database: ScheduleDatabase): ScheduleDao =
+        database.scheduleDao()
 
     @Provides
     @Singleton
-    fun provideScheduleDao(database: ScheduleDatabase): ScheduleDao = database.scheduleDao()
+    fun provideTimetableDao(database: ScheduleDatabase): TimetableDao = database.timetableDao()
 
     @Provides
     @Singleton

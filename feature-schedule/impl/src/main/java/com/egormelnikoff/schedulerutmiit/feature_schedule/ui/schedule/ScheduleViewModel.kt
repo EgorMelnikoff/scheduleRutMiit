@@ -19,10 +19,10 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchScheduleEvent
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.DeleteNamedScheduleUseCase
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.RefreshNamedScheduleUseCase
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.SetDefaultScheduleUseCase
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.DeleteScheduleUseCase
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.RefreshScheduleUseCase
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.SetDefaultTimetableUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.export.ExportDataUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.export.ImportDataUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -38,12 +38,12 @@ import javax.inject.Inject
 
 @HiltViewModel
 internal class ScheduleViewModel @Inject constructor(
-    private val refreshNamedScheduleUseCase: RefreshNamedScheduleUseCase,
+    private val refreshScheduleUseCase: RefreshScheduleUseCase,
 
-    private val deleteNamedScheduleUseCase: DeleteNamedScheduleUseCase,
-    private val setDefaultScheduleUseCase: SetDefaultScheduleUseCase,
+    private val deleteScheduleUseCase: DeleteScheduleUseCase,
+    private val setDefaultTimetableUseCase: SetDefaultTimetableUseCase,
     private val eventRepos: EventRepos,
-    private val namedScheduleRepos: NamedScheduleRepos,
+    private val scheduleRepos: ScheduleRepos,
     private val settingsRepos: SettingsRepos,
     private val fetchScheduleCache: FetchScheduleCache,
     private val importDataUseCase: ImportDataUseCase,
@@ -70,20 +70,20 @@ internal class ScheduleViewModel @Inject constructor(
     }
 
     override fun onScreenInitialized() {
-        namedScheduleRepos.observeAll()
+        scheduleRepos.observeAll()
             .onEach { schedules ->
                 updateState {
-                    copy(namedSchedules = schedules)
+                    copy(schedules = schedules)
                 }
             }
             .launchIn(viewModelScope)
 
-        namedScheduleRepos.currentNamedSchedule
+        scheduleRepos.currentSchedule
             .onEach { current ->
                 updateState {
                     copy(
-                        namedScheduleWithSchedules = current,
-                        isSaved = !namedScheduleRepos.isSaved,
+                        scheduleWithTimetables = current,
+                        isSaved = !scheduleRepos.isSaved,
                         mode = when {
                             current != null -> ScheduleState.Mode.Content
                             mode is ScheduleState.Mode.Error -> mode
@@ -134,7 +134,7 @@ internal class ScheduleViewModel @Inject constructor(
                 copy(schedulesSheet = false)
             }
 
-            is ScheduleAction.OnChangeSchedule -> onSetNamedSchedule(action.id)
+            is ScheduleAction.OnChangeSchedule -> onSetSchedule(action.id)
 
             ScheduleAction.OnMenuVertClicked -> updateState {
                 copy(
@@ -149,14 +149,14 @@ internal class ScheduleViewModel @Inject constructor(
                 copy(scheduleSheet = false)
             }
 
-            is ScheduleAction.OnSetDefaultSchedule -> onSetDefaultSchedule(
-                action.scheduleId,
-                action.timetableId
+            is ScheduleAction.OnSetDefaultTimetable -> onSetDefaultSchedule(
+                action.timetableId,
+                action.timetableApiId
             )
 
-            ScheduleAction.OnSaveScheduleClicked -> saveCurrentNamedSchedule()
+            ScheduleAction.OnSaveScheduleClicked -> saveCurrentSchedule()
 
-            ScheduleAction.OnDeleteNamedSchedule -> deleteNamedSchedule()
+            ScheduleAction.OnDeleteSchedule -> deleteSchedule()
 
             ScheduleAction.OnImportClicked -> updateState {
                 copy(
@@ -198,7 +198,7 @@ internal class ScheduleViewModel @Inject constructor(
             is ScheduleAction.OnEditEventClicked -> appRouter.navigateTo(
                 Route.Dialog.EditEvent(
                     eventId = action.eventId,
-                    scheduleId = action.scheduleId
+                    timetableId = action.timetableId
                 )
             )
 
@@ -213,10 +213,10 @@ internal class ScheduleViewModel @Inject constructor(
     }
 
     private fun onP2R() {
-        val current = screenState.namedScheduleWithSchedules ?: return
+        val current = screenState.scheduleWithTimetables ?: return
 
         refreshScheduleState(
-            namedScheduleId = current.namedSchedule.id,
+            scheduleId = current.schedule.id,
             updating = true,
             showLoading = false
         )
@@ -298,7 +298,7 @@ internal class ScheduleViewModel @Inject constructor(
     }
 
     private fun refreshScheduleState(
-        namedScheduleId: Long? = null,
+        scheduleId: Long? = null,
         updating: Boolean = false,
         showLoading: Boolean = true
     ) {
@@ -325,12 +325,12 @@ internal class ScheduleViewModel @Inject constructor(
             }
 
             try {
-                refreshNamedScheduleUseCase(
-                    namedScheduleId, updating
+                refreshScheduleUseCase(
+                    scheduleId, updating
                 )
 
-                if (namedScheduleId != null) namedScheduleRepos.getAndOpen(namedScheduleId)
-                else namedScheduleRepos.openDefault()
+                if (scheduleId != null) scheduleRepos.getAndOpen(scheduleId)
+                else scheduleRepos.openDefault()
             } finally {
                 updateState {
                     copy(
@@ -365,7 +365,7 @@ internal class ScheduleViewModel @Inject constructor(
                 copy(mode = ScheduleState.Mode.Loading)
             }
 
-            namedScheduleRepos.getAndOpen(
+            scheduleRepos.getAndOpen(
                 name = fetchScheduleEvent.name,
                 apiId = fetchScheduleEvent.apiId,
                 type = fetchScheduleEvent.type
@@ -379,22 +379,22 @@ internal class ScheduleViewModel @Inject constructor(
         fetchScheduleJob = fetchJob
     }
 
-    private fun onSetNamedSchedule(
-        namedScheduleId: Long,
+    private fun onSetSchedule(
+        scheduleId: Long,
     ) {
         viewModelScope.launch {
-            namedScheduleRepos.getAndOpen(namedScheduleId)
+            scheduleRepos.getAndOpen(scheduleId)
         }
     }
 
-    private fun saveCurrentNamedSchedule() {
+    private fun saveCurrentSchedule() {
         viewModelScope.launch {
-            namedScheduleRepos.saveOpened()
+            scheduleRepos.saveOpened()
         }
     }
 
-    private fun deleteNamedSchedule() {
-        val current = screenState.namedScheduleWithSchedules ?: return
+    private fun deleteSchedule() {
+        val current = screenState.scheduleWithTimetables ?: return
 
         updateState {
             copy(
@@ -403,29 +403,29 @@ internal class ScheduleViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            namedScheduleRepos.openDefault()
+            scheduleRepos.openDefault()
 
-            deleteNamedScheduleUseCase(
-                current.namedSchedule.id,
-                current.namedSchedule.isDefault
+            deleteScheduleUseCase(
+                current.schedule.id,
+                current.schedule.isDefault
             )
         }
     }
 
     private fun onSetDefaultSchedule(
-        scheduleId: Long,
-        timetableId: String
+        timetableId: Long,
+        timetableApiId: String
     ) {
-        val current = screenState.namedScheduleWithSchedules ?: return
+        val current = screenState.scheduleWithTimetables ?: return
 
         viewModelScope.launch {
-            setDefaultScheduleUseCase(
-                currentNamedScheduleWithSchedules = current,
-                scheduleId = scheduleId,
+            setDefaultTimetableUseCase(
+                currentScheduleWithTimetables = current,
+                timetableId = timetableId,
                 isSaved = screenState.isSaved,
-                timetableId = timetableId
+                timetableApiId = timetableApiId
             )?.let { result ->
-                namedScheduleRepos.openTemp(result)
+                scheduleRepos.openTemp(result)
             }
         }
     }

@@ -36,23 +36,23 @@ import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleUiState
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.ScheduleVo
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.TimetableVo
 
 @Composable
 internal fun ScheduleContentWidget(
     state: ScheduleUiState,
-    namedSchedule: NamedSchedule,
-    scheduleVo: ScheduleVo,
+    schedule: Schedule,
+    timetableVo: TimetableVo,
     scheduleCalendarState: CalendarState?,
     scheduleListState: LazyListState,
     contentPadding: PaddingValues,
     onAction: (ScheduleAction) -> Unit
 ) {
     BackHandler(
-        !namedSchedule.isDefault
+        !schedule.isDefault
     ) {
         onAction(ScheduleAction.OnReturnToDefaultClicked)
     }
@@ -66,8 +66,8 @@ internal fun ScheduleContentWidget(
     AppScaffold(
         header = {
             ScheduleHeaderWidget(
-                namedSchedule = namedSchedule,
-                scheduleTypeName = scheduleVo.schedule.timetableType.typeName,
+                schedule = schedule,
+                scheduleTypeName = timetableVo.timetable.timetableType.typeName,
                 scheduleView = state.scheduleView,
                 onAction = onAction
             )
@@ -160,7 +160,7 @@ internal fun ScheduleContentWidget(
                                 ScheduleListWidget(
                                     scheduleListState = scheduleListState,
                                     isSavedSchedule = state.isSaved,
-                                    scheduleVo = scheduleVo,
+                                    timetableVo = timetableVo,
                                     eventView = state.eventView,
                                     paddingBottom = contentPadding.calculateBottomPadding(),
                                     onAction = onAction
@@ -169,7 +169,7 @@ internal fun ScheduleContentWidget(
 
                             else -> {
                                 ScheduleCalendarWidget(
-                                    scheduleVo = scheduleVo,
+                                    timetableVo = timetableVo,
                                     isSavedSchedule = state.isSaved,
                                     scheduleCalendarState = scheduleCalendarState,
                                     today = state.time.toLocalDate(),
@@ -195,13 +195,13 @@ internal fun ScheduleContentWidget(
 
     if (state.scheduleSheet) {
         ScheduleSheetWidget(
-            namedSchedule = namedSchedule,
-            currentSchedule = scheduleVo.schedule,
-            schedules = state.schedules,
+            schedule = schedule,
+            currentTimetable = timetableVo.timetable,
+            timetables = state.timetables,
             today = state.time.toLocalDate(),
-            isSavedNamedSchedule = state.isSaved,
-            haveHiddenEvents = scheduleVo.haveHiddenEvents,
-            haveNotEmptySchedules = state.schedules.isNotEmpty(),
+            isSavedSchedule = state.isSaved,
+            haveHiddenEvents = timetableVo.haveHiddenEvents,
+            haveNotEmptyTimetables = state.timetables.isNotEmpty(),
             onAction = onAction
         )
     }

@@ -43,11 +43,11 @@ internal fun ScheduleScreenWidget(
     }
 
     val scheduleListState = rememberLazyListState()
-    val scheduleCalendarState = rememberScheduleCalendarState(state.scheduleVo?.calendarData)
+    val scheduleCalendarState = rememberScheduleCalendarState(state.timetableVo?.calendarData)
 
     when (state.mode) {
         is ScheduleUiState.Mode.Loading -> {
-            if (state.scheduleVo != null) {
+            if (state.timetableVo != null) {
                 BackHandler {
                     onAction(ScheduleAction.OnCancelLoading)
                 }
@@ -133,10 +133,10 @@ internal fun ScheduleScreenWidget(
         }
 
         is ScheduleUiState.Mode.Content -> {
-            val scheduleVo = state.scheduleVo
-            val namedSchedule = state.namedSchedule
+            val timetableVo = state.timetableVo
+            val schedule = state.schedule
 
-            if (scheduleVo == null || namedSchedule == null) {
+            if (timetableVo == null || schedule == null) {
                 EmptyScreen(
                     title = "¯\\_(ツ)_/¯",
                     subtitle = stringResource(R.string.schedule_empty_here),
@@ -146,8 +146,8 @@ internal fun ScheduleScreenWidget(
             } else {
                 ScheduleContentWidget(
                     state = state,
-                    namedSchedule = namedSchedule,
-                    scheduleVo = scheduleVo,
+                    schedule = schedule,
+                    timetableVo = timetableVo,
                     scheduleCalendarState = scheduleCalendarState,
                     scheduleListState = scheduleListState,
                     contentPadding = contentPadding,
@@ -159,8 +159,8 @@ internal fun ScheduleScreenWidget(
 
     if (state.schedulesSheet) {
         SchedulesSheetWidget(
-            namedSchedules = state.namedSchedules,
-            currentNamedScheduleId = state.namedSchedule?.id,
+            schedules = state.schedules,
+            currentScheduleId = state.schedule?.id,
             onAction = onAction,
             onExportClick = {
                 exportLauncher.launch("backup")
