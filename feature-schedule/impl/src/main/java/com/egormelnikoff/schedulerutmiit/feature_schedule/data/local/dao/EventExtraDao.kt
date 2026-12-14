@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy.Companion.REPLACE
 import androidx.room.Query
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.EventExtraDataEntity
+import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
 @Dao
@@ -29,6 +30,13 @@ internal interface EventExtraDao {
 
     @Query("SELECT * FROM EventsExtraData WHERE eventExtraScheduleId = :scheduleId")
     suspend fun getByScheduleId(scheduleId: Long): List<EventExtraDataEntity>
+
+
+    @Query("SELECT * FROM EventsExtraData WHERE eventId = :eventId")
+    fun observeById(eventId: Long): Flow<EventExtraDataEntity?>
+
+    @Query("SELECT * FROM EventsExtraData WHERE eventId = :eventId AND date = :eventDate")
+    fun observeByIdAndDate(eventId: Long, eventDate: LocalDate): Flow<EventExtraDataEntity?>
 
     @Query("SELECT * FROM EventsExtraData WHERE eventId = :eventId")
     suspend fun getByEventId(eventId: Long): EventExtraDataEntity?

@@ -17,6 +17,13 @@ internal class EventReposImpl @Inject constructor(
         eventLocal.save(event)
     }
 
+    override fun observeExtraByEventId(
+        id: Long,
+        date: LocalDate?
+    ): Flow<EventExtraData?> {
+        return eventExtraLocal.observe(id, date)
+    }
+
     override suspend fun saveExtra(eventExtraData: EventExtraData) {
         eventExtraLocal.save(eventExtraData)
     }

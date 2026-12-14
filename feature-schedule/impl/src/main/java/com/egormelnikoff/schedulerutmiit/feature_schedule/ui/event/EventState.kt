@@ -16,17 +16,21 @@ internal data class EventState(
     val showHideDialog: Boolean = false,
     val showActionsDialog: Boolean = false
 ) {
-    fun toContent(
+    fun initState(
         event: Event,
-        eventExtraData: EventExtraData?,
         schedule: Schedule,
         date: LocalDate?
-    ) = copy(
+    )= copy(
         event = event,
-        eventExtraData = eventExtraData,
         schedule = schedule,
         mode = Mode.Content,
         date = date
+    )
+
+    fun setExtra(
+        eventExtraData: EventExtraData?
+    ) = copy(
+        eventExtraData = eventExtraData
     )
 
     fun showDeleteDialog(showDeleteDialog: Boolean) = if (showDeleteDialog) {

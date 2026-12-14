@@ -45,14 +45,10 @@ internal class EventLocal @Inject constructor(
         eventExtraDao.deleteByEventId(eventId)
     }
 
-    fun observeHiddenEvents(scheduleId: Long) = eventDao.observeHiddenEvents(scheduleId).map { it.map { e -> e.toDomain() } }
+    fun observeHiddenEvents(scheduleId: Long) =
+        eventDao.observeHiddenEvents(scheduleId).map { it.map { e -> e.toDomain() } }
 
     suspend fun getById(id: Long) = eventDao.getById(id).toDomain()
-
-    suspend fun getCountPerDate(
-        date: String,
-        scheduleId: Long
-    ) = eventDao.getCountPerDate(date, scheduleId)
 
     suspend fun getByNameAndType(
         name: String,

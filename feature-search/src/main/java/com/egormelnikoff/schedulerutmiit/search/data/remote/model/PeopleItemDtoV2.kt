@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-internal data class PersonDtoV2(
+internal data class PeopleItemDtoV2(
     @SerialName("fio")
     val fio: String,
     @SerialName("idE")

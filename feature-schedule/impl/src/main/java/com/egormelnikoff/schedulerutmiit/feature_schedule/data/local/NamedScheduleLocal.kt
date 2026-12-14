@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-internal class NamedScheduleDataSource @Inject constructor(
+internal class NamedScheduleLocal @Inject constructor(
     private val db: ScheduleDatabase,
     private val namedScheduleDao: NamedScheduleDao,
     private val scheduleDao: ScheduleDao,

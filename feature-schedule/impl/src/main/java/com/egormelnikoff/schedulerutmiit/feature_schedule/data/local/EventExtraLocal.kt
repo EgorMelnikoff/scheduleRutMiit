@@ -5,6 +5,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.mapper.toDo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.mapper.toEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.EventExtraData
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -36,6 +38,16 @@ internal class EventExtraLocal @Inject constructor(
             return eventExtraDao.getByEventIdAndDate(eventId, date)?.toDomain()
         }
         return eventExtraDao.getByEventId(eventId)?.toDomain()
+    }
+
+    fun observe(
+        eventId: Long,
+        date: LocalDate?
+    ): Flow<EventExtraData?> {
+        if (date != null) {
+            return eventExtraDao.observeByIdAndDate(eventId, date).map { it?.toDomain() }
+        }
+        return eventExtraDao.observeById(eventId).map { it?.toDomain() }
     }
 
     suspend fun updateComment(

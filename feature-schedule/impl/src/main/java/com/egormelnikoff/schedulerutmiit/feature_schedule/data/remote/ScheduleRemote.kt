@@ -9,7 +9,7 @@ import kotlinx.coroutines.coroutineScope
 import java.time.LocalDateTime
 import javax.inject.Inject
 
-internal class ScheduleRemoteDataSource @Inject constructor(
+internal class ScheduleRemote @Inject constructor(
     private val scheduleApi: ScheduleApi,
     private val scheduleMapperV2: ScheduleMapperV2
 ) {

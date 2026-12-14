@@ -8,7 +8,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.IconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.RoundedBox
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.search.domain.model.RefreshArgs
 import com.egormelnikoff.schedulerutmiit.search.domain.model.SearchQuery
@@ -19,7 +19,7 @@ internal fun SearchHistoryItemWidget(
     searchQuery: SearchQuery,
     onAction: (SearchAction) -> Unit
 ) {
-    RoundedBox {
+    AppIsland {
         AppCell(
             contentPadding = PaddingValues(
                 horizontal = AppTheme.paddings.padding8,

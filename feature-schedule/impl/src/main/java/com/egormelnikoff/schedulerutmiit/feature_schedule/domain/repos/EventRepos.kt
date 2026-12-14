@@ -8,6 +8,7 @@ import java.time.LocalDate
 internal interface EventRepos {
     suspend fun save(event: Event)
 
+    fun observeExtraByEventId(id: Long, date: LocalDate?): Flow<EventExtraData?>
 
     suspend fun getById(id: Long): Event
 

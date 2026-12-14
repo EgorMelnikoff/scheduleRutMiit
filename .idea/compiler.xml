@@ -9,6 +9,7 @@
       <module name="scheduleRutMiit.core-network" target="25" />
       <module name="scheduleRutMiit.core-ui" target="25" />
       <module name="scheduleRutMiit.core.settingstest" target="25" />
+      <module name="scheduleRutMiit.feature-depts" target="25" />
       <module name="scheduleRutMiit.feature-export" target="25" />
       <module name="scheduleRutMiit.feature-latest-release" target="25" />
       <module name="scheduleRutMiit.schedule-feature.impl" target="25" />

@@ -2,20 +2,20 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case
 
 import com.egormelnikoff.schedulerutmiit.core.settings.api.repos.SettingsRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.ScheduleDataSource
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.mapper.toLong
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedScheduleWithSchedules
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import java.time.LocalDate
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 internal class RefreshNamedScheduleUseCase @Inject constructor(
     private val namedScheduleRepos: NamedScheduleRepos,
-    private val scheduleDataSource: ScheduleDataSource,
+    private val scheduleRepos: ScheduleRepos,
     private val settingsRepos: SettingsRepos,
 ) {
     companion object {
@@ -97,7 +97,7 @@ internal class RefreshNamedScheduleUseCase @Inject constructor(
         val oldSchedulesMap = oldNamedScheduleWithSchedules.schedulesWithEvents
             .filter { schedule ->
                 val isEmpty = schedule.events.isEmpty()
-                if (isEmpty) scheduleDataSource.deleteById(schedule.schedule.id)
+                if (isEmpty) scheduleRepos.deleteById(schedule.schedule.id)
                 !isEmpty
             }
             .associateBy { it.schedule.getKey() }
@@ -119,7 +119,7 @@ internal class RefreshNamedScheduleUseCase @Inject constructor(
                 updatedEvents.addAll(defaultEvents)
                 updatedEvents.addAll(customEvents)
 
-                scheduleDataSource.updateEvents(
+                scheduleRepos.updateEvents(
                     scheduleId = oldSchedule.schedule.id,
                     scheduleWithEvents = ScheduleWithEvents(
                         schedule = updatedSchedule.schedule,
@@ -128,7 +128,7 @@ internal class RefreshNamedScheduleUseCase @Inject constructor(
                     )
                 )
             } else {
-                scheduleDataSource.save(
+                scheduleRepos.save(
                     oldNamedScheduleWithSchedules.namedSchedule.id,
                     updatedSchedule
                 )
@@ -146,7 +146,7 @@ internal class RefreshNamedScheduleUseCase @Inject constructor(
             }
             val isOutdated = LocalDate.now() > oldSchedule.schedule.endDate
             if (!stillExists && isOutdated) {
-                scheduleDataSource.deleteById(
+                scheduleRepos.deleteById(
                     scheduleId = oldSchedule.schedule.id
                 )
             }

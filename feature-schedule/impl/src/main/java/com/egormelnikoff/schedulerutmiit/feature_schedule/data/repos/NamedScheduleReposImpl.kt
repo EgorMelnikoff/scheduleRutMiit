@@ -1,9 +1,9 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.data.repos
 
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.NamedScheduleDataSource
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.ScheduleDataSource
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.remote.ScheduleRemoteDataSource
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.NamedScheduleLocal
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.ScheduleLocal
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.remote.ScheduleRemote
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedScheduleWithSchedules
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
@@ -19,9 +19,9 @@ import javax.inject.Singleton
 
 @Singleton
 internal class NamedScheduleReposImpl @Inject constructor(
-    private val namedScheduleDataSource: NamedScheduleDataSource,
-    private val scheduleDataSource: ScheduleDataSource,
-    private val scheduleRemoteDataSource: ScheduleRemoteDataSource
+    private val namedScheduleLocal: NamedScheduleLocal,
+    private val scheduleLocal: ScheduleLocal,
+    private val scheduleRemote: ScheduleRemote
 ) : NamedScheduleRepos {
     private val source = MutableStateFlow<ScheduleSource>(ScheduleSource.Default)
 
@@ -29,9 +29,9 @@ internal class NamedScheduleReposImpl @Inject constructor(
     override val currentNamedSchedule: Flow<NamedScheduleWithSchedules?> =
         source.flatMapLatest { source ->
             when (source) {
-                is ScheduleSource.ById -> namedScheduleDataSource.observeById(source.id)
+                is ScheduleSource.ById -> namedScheduleLocal.observeById(source.id)
 
-                is ScheduleSource.Default -> namedScheduleDataSource.observeDefault()
+                is ScheduleSource.Default -> namedScheduleLocal.observeDefault()
 
                 is ScheduleSource.Temporary -> flowOf(source.schedule)
             }
@@ -48,14 +48,14 @@ internal class NamedScheduleReposImpl @Inject constructor(
         type: ScheduleType,
     ): Pair<Boolean, NamedScheduleWithSchedules> {
         if (namedScheduleId != 0L) {
-            return true to namedScheduleDataSource.getById(namedScheduleId)
+            return true to namedScheduleLocal.getById(namedScheduleId)
         } else if (apiId != 0) {
-            namedScheduleDataSource.getByApiId(apiId)?.let {
+            namedScheduleLocal.getByApiId(apiId)?.let {
                 return true to it
             }
         }
 
-        return false to scheduleRemoteDataSource.getSchedule(namedScheduleId, name, apiId, type)
+        return false to scheduleRemote.getSchedule(namedScheduleId, name, apiId, type)
     }
 
     override suspend fun getAndOpen(
@@ -79,11 +79,11 @@ internal class NamedScheduleReposImpl @Inject constructor(
 
     override suspend fun getById(
         namedScheduleId: Long
-    ) = namedScheduleDataSource.getById(namedScheduleId)
+    ) = namedScheduleLocal.getById(namedScheduleId)
 
-    override suspend fun getDefault() = namedScheduleDataSource.getDefault()
+    override suspend fun getDefault() = namedScheduleLocal.getDefault()
 
-    override fun observeDefault() = namedScheduleDataSource.observeDefault()
+    override fun observeDefault() = namedScheduleLocal.observeDefault()
 
     override suspend fun openTemp(namedScheduleWithSchedules: NamedScheduleWithSchedules) {
         source.value = ScheduleSource.Temporary(namedScheduleWithSchedules)
@@ -102,15 +102,15 @@ internal class NamedScheduleReposImpl @Inject constructor(
     }
 
     override suspend fun save(namedScheduleWithSchedules: NamedScheduleWithSchedules): Pair<Long, Boolean> {
-        val namedScheduleId = namedScheduleDataSource.save(
+        val namedScheduleId = namedScheduleLocal.save(
             namedScheduleWithSchedules.namedSchedule
         )
-        scheduleDataSource.saveAll(
+        scheduleLocal.saveAll(
             namedScheduleId, namedScheduleWithSchedules.schedulesWithEvents
         )
 
-        if (namedScheduleDataSource.getCount() == 1) {
-            namedScheduleDataSource.setDefault(namedScheduleId)
+        if (namedScheduleLocal.getCount() == 1) {
+            namedScheduleLocal.setDefault(namedScheduleId)
             return namedScheduleId to true
         }
 
@@ -120,30 +120,30 @@ internal class NamedScheduleReposImpl @Inject constructor(
     override suspend fun delete(
         namedScheduleId: Long,
     ) {
-        namedScheduleDataSource.deleteById(namedScheduleId)
+        namedScheduleLocal.deleteById(namedScheduleId)
     }
 
-    override fun observeAll() = namedScheduleDataSource.observeAll()
+    override fun observeAll() = namedScheduleLocal.observeAll()
 
     override suspend fun getAll(): List<NamedSchedule> {
-        return namedScheduleDataSource.getAll()
+        return namedScheduleLocal.getAll()
     }
 
     override suspend fun setDefault(namedScheduleId: Long) {
-        namedScheduleDataSource.setDefault(namedScheduleId)
+        namedScheduleLocal.setDefault(namedScheduleId)
     }
 
     override suspend fun updateName(
         namedScheduleId: Long,
         newName: String
     ) {
-        namedScheduleDataSource.updateName(
+        namedScheduleLocal.updateName(
             namedScheduleId = namedScheduleId,
             newName = newName
         )
     }
 
     override suspend fun updateLastTimeUpdate(namedScheduleId: Long) {
-        namedScheduleDataSource.updateLastTimeUpdate(namedScheduleId)
+        namedScheduleLocal.updateLastTimeUpdate(namedScheduleId)
     }
 }
