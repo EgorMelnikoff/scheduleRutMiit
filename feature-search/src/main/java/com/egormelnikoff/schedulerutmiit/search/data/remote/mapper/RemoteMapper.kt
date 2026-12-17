@@ -2,13 +2,13 @@ package com.egormelnikoff.schedulerutmiit.search.data.remote.mapper
 
 import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints
 import com.egormelnikoff.schedulerutmiit.search.data.remote.model.GroupDtoV2
-import com.egormelnikoff.schedulerutmiit.search.data.remote.model.PeopleItemTestDtoV2
+import com.egormelnikoff.schedulerutmiit.search.data.remote.model.PeopleItemDtoV2
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Group
-import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItemTest
+import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem
 
 internal fun GroupDtoV2.toDomain() = Group(idGroup, egName)
 
-internal fun PeopleItemTestDtoV2.toDomain() = PeopleItemTest(
+internal fun PeopleItemDtoV2.toDomain() = PeopleItem(
     name = fio,
     id = idE,
     picUrl = photoUrl?.let { url ->

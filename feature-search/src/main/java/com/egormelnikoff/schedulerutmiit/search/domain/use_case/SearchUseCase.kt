@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.search.domain.use_case
 
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Group
-import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItemTest
+import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem
 import com.egormelnikoff.schedulerutmiit.search.domain.repos.SearchRepos
 import com.egormelnikoff.schedulerutmiit.search.utils.SearchType
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +23,7 @@ internal class SearchUseCase @Inject constructor(
         }
 
         var groups: List<Group>? = null
-        var people: List<PeopleItemTest>? = null
+        var people: List<PeopleItem>? = null
 
         if ((searchParams.second == SearchType.ALL || searchParams.second == SearchType.GROUPS) && cachedGroups != null) {
             groups = cachedGroups!!.filterByQuery(searchParams.first)

@@ -2,7 +2,7 @@ package com.egormelnikoff.schedulerutmiit.search.data.remote
 
 import com.egormelnikoff.schedulerutmiit.search.data.remote.mapper.toDomain
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Group
-import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItemTest
+import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem
 import javax.inject.Inject
 
 internal class SearchRemoteDataSource @Inject constructor(
@@ -13,7 +13,7 @@ internal class SearchRemoteDataSource @Inject constructor(
         return groups.map { it.toDomain() }
     }
 
-    suspend fun getPeopleV2(query: String): List<PeopleItemTest> {
+    suspend fun getPeopleV2(query: String): List<PeopleItem> {
         val people = searchApi.getPeople(
             name = query
         )
