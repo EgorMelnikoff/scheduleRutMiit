@@ -27,7 +27,7 @@ internal class ScheduleRemote @Inject constructor(
 
         val schedules = scheduleMapperV2.map(
             scheduleId = savedId,
-            scheduleType = type,
+            type = type,
             apiId = apiId,
             dto = scheduleDto
         )

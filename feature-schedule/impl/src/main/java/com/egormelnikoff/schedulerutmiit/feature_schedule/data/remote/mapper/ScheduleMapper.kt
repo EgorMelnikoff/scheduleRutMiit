@@ -23,7 +23,7 @@ import kotlin.math.abs
 internal class ScheduleMapperV2 @Inject constructor() {
     fun map(
         scheduleId: Long,
-        scheduleType: ScheduleType,
+        type: ScheduleType,
         apiId: Int,
         dto: List<ScheduleEventDto>
     ): List<TimetableWithEvents> {
@@ -47,7 +47,7 @@ internal class ScheduleMapperV2 @Inject constructor() {
                     scheduleId = scheduleId,
                     timetableApiId = "${schedule.valueFrom}${schedule.timetableType.id}",
                     downloadUrl = Endpoints.downloadUrl(
-                        isPerson = scheduleType.isPerson(),
+                        isPerson = type.isPerson(),
                         apiId = apiId,
                         type = schedule.timetableType.id
                     ),
@@ -75,7 +75,7 @@ internal class ScheduleMapperV2 @Inject constructor() {
     }
 
     private fun ScheduleType.isPerson(): Boolean {
-        return if (this == ScheduleType.PERSON) true else false
+        return this == ScheduleType.PERSON
     }
 
     private fun Int.mapToTimetableType(): TimetableType {
