@@ -3,9 +3,9 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity
 import androidx.room.Embedded
 import androidx.room.Relation
 
-internal data class ScheduleWithEventsRelation(
+internal data class TimetableWithEventsRelation(
     @Embedded
-    val scheduleEntity: ScheduleEntity,
+    val timetableEntity: TimetableEntity,
     @Relation(
         entity = EventEntity::class,
         parentColumn = "ScheduleId",

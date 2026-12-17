@@ -5,13 +5,15 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.mode
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.GroupImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.LecturerImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.RoomImport
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.time.LocalDateTime
 
 @Serializable
 internal data class EventV1(
     val id: Long,
-    val scheduleId: Long,
+    @SerialName("scheduleId")
+    val timetableId: Long,
     val isHidden: Boolean = false,
     val isCustomEvent: Boolean = false,
     @Serializable(with = LocalDateTimeSerializer::class)
@@ -29,7 +31,7 @@ internal data class EventV1(
 ) {
     fun toEvent() = EventImport(
         id,
-        scheduleId,
+        timetableId,
         isHidden,
         isCustomEvent,
         startDatetime,

@@ -4,7 +4,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.extension.toLocalTimeWithTi
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getCurrentWeek
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getEventsForDate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -19,20 +19,20 @@ internal data class SummaryState(
 ) {
     companion object {
         operator fun invoke(
-            schedule: Schedule,
+            timetable: Timetable,
             periodicEvents: Map<Int, Map<DayOfWeek, List<Event>>>?,
             nonPeriodicEvents: Map<LocalDate, List<Event>>?
         ): SummaryState {
             val dateTime = LocalDateTime.now()
             var date = dateTime.toLocalDate()
-            var events = schedule.getEventsForDate(
+            var events = timetable.getEventsForDate(
                 date = date,
                 periodicEvents = periodicEvents,
                 nonPeriodicEvents = nonPeriodicEvents
             )
             var currentWeek = date.getCurrentWeek(
-                startDate = schedule.startDate,
-                recurrence = schedule.recurrence
+                startDate = timetable.startDate,
+                recurrence = timetable.recurrence
             )
 
             val isFinishedEvents = events.isNotEmpty() && dateTime.toLocalTime().isAfter(
@@ -43,14 +43,14 @@ internal data class SummaryState(
 
             if (isFinishedEvents || nextDay) {
                 date = date.plusDays(1)
-                events = schedule.getEventsForDate(
+                events = timetable.getEventsForDate(
                     date = date,
                     periodicEvents = periodicEvents,
                     nonPeriodicEvents = nonPeriodicEvents
                 )
                 currentWeek = date.getCurrentWeek(
-                    startDate = schedule.startDate,
-                    recurrence = schedule.recurrence
+                    startDate = timetable.startDate,
+                    recurrence = timetable.recurrence
                 )
             }
 

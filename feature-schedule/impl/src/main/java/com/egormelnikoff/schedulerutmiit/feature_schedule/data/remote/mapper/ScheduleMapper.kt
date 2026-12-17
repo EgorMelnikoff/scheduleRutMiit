@@ -10,8 +10,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Room
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithEvents
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableType
 import org.jsoup.Jsoup
 import org.jsoup.parser.Parser
@@ -22,11 +22,11 @@ import kotlin.math.abs
 
 internal class ScheduleMapperV2 @Inject constructor() {
     fun map(
-        namedScheduleId: Long,
-        scheduleType: ScheduleType,
+        scheduleId: Long,
+        type: ScheduleType,
         apiId: Int,
         dto: List<ScheduleEventDto>
-    ): List<ScheduleWithEvents> {
+    ): List<TimetableWithEvents> {
         val groupedItems = dto.groupBy {
             ScheduleGroupKey(
                 timetableType = it.timetableType.mapToTimetableType(),
@@ -42,12 +42,12 @@ internal class ScheduleMapperV2 @Inject constructor() {
             val isDefault = !isDefaultAssigned && today in schedule.valueFrom..schedule.valueTo
             if (isDefault) isDefaultAssigned = true
 
-            ScheduleWithEvents(
-                schedule = Schedule(
-                    namedScheduleId = namedScheduleId,
-                    timetableId = "${schedule.valueFrom}${schedule.timetableType.id}",
+            TimetableWithEvents(
+                timetable = Timetable(
+                    scheduleId = scheduleId,
+                    timetableApiId = "${schedule.valueFrom}${schedule.timetableType.id}",
                     downloadUrl = Endpoints.downloadUrl(
-                        isPerson = scheduleType.isPerson(),
+                        isPerson = type.isPerson(),
                         apiId = apiId,
                         type = schedule.timetableType.id
                     ),
@@ -75,7 +75,7 @@ internal class ScheduleMapperV2 @Inject constructor() {
     }
 
     private fun ScheduleType.isPerson(): Boolean {
-        return if (this == ScheduleType.PERSON) true else false
+        return this == ScheduleType.PERSON
     }
 
     private fun Int.mapToTimetableType(): TimetableType {

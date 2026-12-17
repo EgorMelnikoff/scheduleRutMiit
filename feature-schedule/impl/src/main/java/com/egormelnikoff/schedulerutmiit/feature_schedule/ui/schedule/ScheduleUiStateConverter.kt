@@ -9,13 +9,13 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.f
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.EventExtraData
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedScheduleWithSchedules
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithEvents
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.EventTimeGroupVo
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.ScheduleVo
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.TimetableVo
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
@@ -23,12 +23,12 @@ import javax.inject.Inject
 internal class ScheduleUiStateConverter @Inject constructor() {
 
     private data class ScheduleCacheKey(
-        val namedScheduleWithSchedules: NamedScheduleWithSchedules?,
+        val scheduleWithTimetables: ScheduleWithTimetables?,
         val eventExtraPolicy: EventExtraPolicy,
         val today: LocalDate
     )
 
-    private var scheduleCache: Pair<ScheduleCacheKey, ScheduleVo>? = null
+    private var scheduleCache: Pair<ScheduleCacheKey, TimetableVo>? = null
 
     fun toUiState(
         state: ScheduleState
@@ -40,11 +40,11 @@ internal class ScheduleUiStateConverter @Inject constructor() {
             isSaved = state.isSaved,
             isRefreshing = state.isRefreshing,
             time = state.time,
-            namedSchedules = state.namedSchedules,
-            namedSchedule = state.namedScheduleWithSchedules?.namedSchedule,
-            schedules = state.namedScheduleWithSchedules?.schedulesWithEvents?.map { it.schedule }
+            schedules = state.schedules,
+            schedule = state.scheduleWithTimetables?.schedule,
+            timetables = state.scheduleWithTimetables?.timetablesWithEvents?.map { it.timetable }
                 .orEmpty(),
-            scheduleVo = state.namedScheduleWithSchedules.toScheduleVo(
+            timetableVo = state.scheduleWithTimetables.toScheduleVo(
                 eventExtraPolicy = state.eventExtraPolicy,
                 today = today
             ),
@@ -67,11 +67,11 @@ internal class ScheduleUiStateConverter @Inject constructor() {
         }
     }
 
-    private fun NamedScheduleWithSchedules?.toScheduleVo(
+    private fun ScheduleWithTimetables?.toScheduleVo(
         eventExtraPolicy: EventExtraPolicy,
         today: LocalDate
-    ): ScheduleVo? {
-        val scheduleWithEvents = this?.schedulesWithEvents?.findDefault() ?: return null
+    ): TimetableVo? {
+        val scheduleWithEvents = this?.timetablesWithEvents?.findDefault() ?: return null
 
         val cacheKey = ScheduleCacheKey(this, eventExtraPolicy, today)
         scheduleCache?.takeIf { it.first == cacheKey }?.let { return it.second }
@@ -81,14 +81,14 @@ internal class ScheduleUiStateConverter @Inject constructor() {
         }
     }
 
-    private fun ScheduleWithEvents.toVo(
+    private fun TimetableWithEvents.toVo(
         eventExtraPolicy: EventExtraPolicy,
         today: LocalDate
-    ): ScheduleVo {
+    ): TimetableVo {
         val visibleEvents = events.filter { !it.isHidden }
 
         val eventsByDate = visibleEvents
-            .expandOccurrences(schedule)
+            .expandOccurrences(timetable)
             .sortedBy { it.startDatetime }
             .groupBy { it.startDatetime.toLocalDate() }
             .mapValues { (_, events) ->
@@ -96,19 +96,19 @@ internal class ScheduleUiStateConverter @Inject constructor() {
             }
             .toMap()
 
-        return ScheduleVo(
-            schedule = schedule,
+        return TimetableVo(
+            timetable = timetable,
             calendarData = CalendarData(
-                startDate = schedule.startDate,
-                endDate = schedule.endDate
+                startDate = timetable.startDate,
+                endDate = timetable.endDate
             ),
             eventsByDate = eventsByDate,
             fullEventList = eventsByDate.filter { (date, _) -> !date.isBefore(today) },
             eventsCountByDate = eventsByDate.mapValues { (_, groups) -> groups.size }.toMap(),
-            weekByFirstDayOfWeek = schedule.recurrence?.let { recurrence ->
+            weekByFirstDayOfWeek = timetable.recurrence?.let { recurrence ->
                 getWeekByFirstDayOfWeek(
-                    startDate = schedule.startDate,
-                    endDate = schedule.endDate,
+                    startDate = timetable.startDate,
+                    endDate = timetable.endDate,
                     recurrence = recurrence
                 )
             }.orEmpty(),
@@ -116,18 +116,18 @@ internal class ScheduleUiStateConverter @Inject constructor() {
         )
     }
 
-    private fun List<Event>.expandOccurrences(schedule: Schedule): List<Event> {
-        val recurrence = schedule.recurrence ?: return this
+    private fun List<Event>.expandOccurrences(timetable: Timetable): List<Event> {
+        val recurrence = timetable.recurrence ?: return this
 
         val periodicEvents = getPeriodicEvents(recurrence.interval)
 
         val weeksCount = ChronoUnit.WEEKS.between(
-            schedule.startDate.getFirstDayOfWeek(),
-            schedule.endDate.getFirstDayOfWeek()
+            timetable.startDate.getFirstDayOfWeek(),
+            timetable.endDate.getFirstDayOfWeek()
         ).toInt() + 1
 
         return buildList {
-            var currentWeekStartDate = schedule.startDate
+            var currentWeekStartDate = timetable.startDate
 
             for (week in 1..weeksCount) {
                 val weekNumber = ((week + recurrence.firstWeekNumber) % recurrence.interval) + 1
@@ -136,12 +136,12 @@ internal class ScheduleUiStateConverter @Inject constructor() {
                 weekMap.values.forEach { eventsInDay ->
                     eventsInDay.forEach { event ->
                         val dayShift = event.startDatetime.dayOfWeek.value
-                            .minus(schedule.startDate.dayOfWeek.value)
+                            .minus(timetable.startDate.dayOfWeek.value)
 
                         val newDate = currentWeekStartDate
                             .plusDays(dayShift.toLong())
 
-                        if (newDate >= schedule.startDate && newDate <= schedule.endDate) {
+                        if (newDate >= timetable.startDate && newDate <= timetable.endDate) {
                             add(
                                 event.copy(
                                     startDatetime = newDate.atTime(event.startDatetime.toLocalTime()),
@@ -186,7 +186,7 @@ internal class ScheduleUiStateConverter @Inject constructor() {
 
         return EventVo(
             id = id,
-            scheduleId = scheduleId,
+            timetableId = timetableId,
             isHiddenEvent = isHidden,
             isCustomEvent = isCustomEvent,
             startDatetime = startDatetime,

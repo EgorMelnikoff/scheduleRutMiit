@@ -230,7 +230,7 @@ fun RootHost(
                 CurriculumDetailScreen(screen)
             }
 
-            entry<Route.Dialog.RenameNamedSchedule> { screen ->
+            entry<Route.Dialog.RenameSchedule> { screen ->
                 RenameScheduleScreen(screen)
             }
 

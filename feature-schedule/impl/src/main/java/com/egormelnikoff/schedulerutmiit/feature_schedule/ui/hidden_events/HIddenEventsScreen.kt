@@ -15,7 +15,7 @@ fun HiddenEventsScreen(
     screen: Route.Dialog.HiddenEventsList
 ) {
     val viewModel = hiltViewModel<HiddenEventsViewModel, HiddenEventsViewModel.Factory> { factory ->
-        factory.create(screen.scheduleId)
+        factory.create(screen.timetableId)
     }
     viewModel.Initialize()
 

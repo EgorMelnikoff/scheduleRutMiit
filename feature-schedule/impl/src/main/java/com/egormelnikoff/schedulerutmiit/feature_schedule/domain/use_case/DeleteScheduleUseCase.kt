@@ -1,26 +1,26 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case
 
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.WidgetDataUpdater
 import javax.inject.Inject
 
-internal class DeleteNamedScheduleUseCase @Inject constructor(
-    private val namedScheduleRepos: NamedScheduleRepos,
+internal class DeleteScheduleUseCase @Inject constructor(
+    private val scheduleRepos: ScheduleRepos,
     private val widgetDataUpdater: WidgetDataUpdater
 ) {
     suspend operator fun invoke(
-        namedScheduleId: Long,
+        scheduleId: Long,
         isDefault: Boolean
     ) {
-        namedScheduleRepos.delete(namedScheduleId)
-        val savedNamedSchedules = namedScheduleRepos.getAll()
-        if (savedNamedSchedules.isEmpty()) {
+        scheduleRepos.delete(scheduleId)
+        val savedSchedules = scheduleRepos.getAll()
+        if (savedSchedules.isEmpty()) {
             widgetDataUpdater.updateAll()
             return
         }
 
         if (isDefault) {
-            namedScheduleRepos.setDefault(savedNamedSchedules[0].id)
+            scheduleRepos.setDefault(savedSchedules[0].id)
             widgetDataUpdater.updateAll()
         }
     }

@@ -1,6 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review
 
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 
 internal sealed interface ReviewAction {
     data object OnFindScheduleClicked : ReviewAction
@@ -10,19 +10,19 @@ internal sealed interface ReviewAction {
     data object OnTasksClicked : ReviewAction
     data object OnSettingsClicked : ReviewAction
     data class OnRenameScheduleClicked(
-        val namedScheduleId: Long
+        val scheduleId: Long
     ) : ReviewAction
 
     data class OnShowSchedules(val show: Boolean) : ReviewAction
     data class OnShowServices(val show: Boolean) : ReviewAction
 
-    data class OnSetNamedSchedule(
-        val namedScheduleId: Long,
+    data class OnSetSchedule(
+        val scheduleId: Long,
         val setDefault: Boolean
     ) : ReviewAction
 
-    data class OnDeleteNamedSchedule(val id: Long, val isDefault: Boolean) : ReviewAction
+    data class OnDeleteSchedule(val id: Long, val isDefault: Boolean) : ReviewAction
 
-    data class OnShowScheduleSheet(val namedSchedule: NamedSchedule?) : ReviewAction
-    data class OnShowDeleteScheduleSheet(val namedSchedule: NamedSchedule?) : ReviewAction
+    data class OnShowScheduleSheet(val schedule: Schedule?) : ReviewAction
+    data class OnShowDeleteScheduleSheet(val schedule: Schedule?) : ReviewAction
 }

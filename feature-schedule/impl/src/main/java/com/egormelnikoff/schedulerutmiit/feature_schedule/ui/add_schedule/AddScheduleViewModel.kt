@@ -3,17 +3,17 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_schedule
 import androidx.lifecycle.viewModelScope
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.AddCustomNamedScheduleUseCase
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.AddCustomScheduleUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 internal class AddScheduleViewModel @Inject constructor(
-    private val addCustomNamedScheduleUseCase: AddCustomNamedScheduleUseCase,
+    private val addCustomScheduleUseCase: AddCustomScheduleUseCase,
     private val appRouter: AppRouter,
-    private val namedScheduleRepos: NamedScheduleRepos
+    private val scheduleRepos: ScheduleRepos
 ) : BaseViewModel<AddScheduleState, AddScheduleAction>(AddScheduleState()) {
 
     override fun onAction(action: AddScheduleAction) {
@@ -71,7 +71,7 @@ internal class AddScheduleViewModel @Inject constructor(
         if (!state.isButtonEnabled) return
 
         viewModelScope.launch {
-            val result = addCustomNamedScheduleUseCase(
+            val result = addCustomScheduleUseCase(
                 state.name.trim(),
                 state.startDate!!,
                 state.endDate!!,
@@ -79,9 +79,9 @@ internal class AddScheduleViewModel @Inject constructor(
             )
 
             if (result.second) {
-                namedScheduleRepos.openDefault()
+                scheduleRepos.openDefault()
             } else {
-                namedScheduleRepos.getAndOpen(result.first)
+                scheduleRepos.getAndOpen(result.first)
             }
 
             appRouter.onBack()

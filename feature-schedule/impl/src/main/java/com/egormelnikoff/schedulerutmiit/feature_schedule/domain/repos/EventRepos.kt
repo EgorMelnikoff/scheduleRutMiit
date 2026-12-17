@@ -8,13 +8,14 @@ import java.time.LocalDate
 internal interface EventRepos {
     suspend fun save(event: Event)
 
+    fun observeExtraByEventId(id: Long, date: LocalDate?): Flow<EventExtraData?>
 
     suspend fun getById(id: Long): Event
 
     suspend fun getByNameAndType(
         name: String,
         typeName: String?,
-        scheduleId: Long
+        timetableId: Long
     ): List<Event>
 
 
@@ -26,7 +27,7 @@ internal interface EventRepos {
         isHidden: Boolean
     )
 
-    fun observeHiddenEvents(scheduleId: Long): Flow<List<Event>>
+    fun observeHiddenEvents(timetableId: Long): Flow<List<Event>>
 
 
     suspend fun saveExtra(eventExtraData: EventExtraData)
@@ -37,7 +38,7 @@ internal interface EventRepos {
     )
 
     suspend fun getExtraByEventId(id: Long, date: LocalDate?): EventExtraData?
-    suspend fun getExtraByScheduleId(scheduleId: Long): List<EventExtraData>
+    suspend fun getExtraByScheduleId(timetableId: Long): List<EventExtraData>
     suspend fun deleteExtra(eventId: Long, date: LocalDate?)
 
     suspend fun updateComment(

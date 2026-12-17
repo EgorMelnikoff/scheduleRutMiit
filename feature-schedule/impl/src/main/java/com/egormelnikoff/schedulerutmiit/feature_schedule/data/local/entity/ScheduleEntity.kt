@@ -1,41 +1,29 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity
 
 import androidx.room.ColumnInfo
-import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableType
-import java.time.LocalDate
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 
 @Entity(
-    tableName = "Schedules",
-    foreignKeys = [
-//        ForeignKey(
-//            entity = NamedScheduleEntity::class,
-//            parentColumns = ["NamedScheduleId"],
-//            childColumns = ["namedScheduleId"],
-//            onDelete = ForeignKey.CASCADE
-//        )
-    ]
+    tableName = "NamedSchedules"
 )
 internal data class ScheduleEntity(
-    @ColumnInfo(name = "ScheduleId")
+    @ColumnInfo(name = "NamedScheduleId")
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-    @ColumnInfo(name = "namedScheduleId")
-    val namedScheduleId: Long,
-    @ColumnInfo(name = "timetableId")
-    val timetableId: String,
-    @ColumnInfo(name = "timetableType")
-    val timetableType: TimetableType,
-    @ColumnInfo(name = "downloadUrl")
-    val downloadUrl: String?,
-    @ColumnInfo(name = "startDate")
-    val startDate: LocalDate,
-    @ColumnInfo(name = "endDate")
-    val endDate: LocalDate,
-    @Embedded
-    val recurrence: RecurrenceEntity?,
-    @ColumnInfo(name = "isDefaultSchedule")
-    val isDefault: Boolean = false,
+    @ColumnInfo(name = "fullName")
+    val fullName: String,
+    @ColumnInfo(name = "shortName")
+    val shortName: String,
+    @ColumnInfo(name = "apiId")
+    val apiId: String?,
+    @ColumnInfo(name = "type")
+    val type: ScheduleType,
+    @ColumnInfo(name = "isDefaultNamedSchedule")
+    val isDefault: Boolean,
+    @ColumnInfo(name = "lastTimeUpdate")
+    val lastTimeUpdate: Long,
+    @ColumnInfo(name = "comment")
+    val comment: String = ""
 )

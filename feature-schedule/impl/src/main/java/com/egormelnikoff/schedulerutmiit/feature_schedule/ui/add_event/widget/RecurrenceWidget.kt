@@ -90,7 +90,7 @@ internal fun RecurrenceWidget(
 fun RecurrenceWidgetPreview() {
     PreviewLightTheme {
         RecurrenceWidget(
-            maxInterval = addEventStateMock.schedule.recurrence!!.interval,
+            maxInterval = addEventStateMock.timetable.recurrence!!.interval,
             currentInterval = addEventStateMock.editForm.interval,
             currentPeriod = addEventStateMock.editForm.period,
             onSelectInterval = {},

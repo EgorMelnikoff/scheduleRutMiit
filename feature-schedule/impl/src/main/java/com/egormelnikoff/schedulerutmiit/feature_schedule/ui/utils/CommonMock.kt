@@ -4,10 +4,10 @@ import com.egormelnikoff.schedulerutmiit.core.common.extension.emptyDateTime
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Room
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
 import java.time.LocalDate
@@ -31,7 +31,7 @@ internal val roomMock = Room(
 
 internal val eventMock = EventVo(
     id = 0L,
-    scheduleId = 0L,
+    timetableId = 0L,
     startDatetime = LocalDateTime.of(2026, 9, 1, 10, 5),
     endDatetime = LocalDateTime.of(2026, 9, 1, 11, 25),
     interval = 1,
@@ -56,7 +56,7 @@ internal val eventMock = EventVo(
     dialogDate = LocalDate.of(2026, 9, 1),
 )
 
-internal val namedScheduleMock = NamedSchedule(
+internal val scheduleMock = Schedule(
     id = 0,
     fullName = "УВП-411",
     shortName = "УВП-411",
@@ -66,9 +66,9 @@ internal val namedScheduleMock = NamedSchedule(
     lastTimeUpdate = emptyDateTime()
 )
 
-internal val periodicScheduleMock = Schedule(
-    namedScheduleId = 0,
-    timetableId = "",
+internal val periodicTimetableMock = Timetable(
+    scheduleId = 0,
+    timetableApiId = "",
     timetableType = TimetableType.PERIODIC,
     downloadUrl = null,
     startDate = LocalDate.of(2026, 9, 1),

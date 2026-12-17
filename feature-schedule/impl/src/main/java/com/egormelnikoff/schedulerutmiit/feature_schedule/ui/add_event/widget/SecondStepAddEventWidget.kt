@@ -32,7 +32,7 @@ internal fun SecondStepAddEventWidget(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12, Alignment.Top)
     ) {
-        if (state.schedule.recurrence != null) {
+        if (state.timetable.recurrence != null) {
             DaySelector(
                 dateEvent = state.editForm.date,
                 onSelectDateEvent = { date ->
@@ -52,7 +52,7 @@ internal fun SecondStepAddEventWidget(
                 }
             )
             RecurrenceWidget(
-                maxInterval = state.schedule.recurrence.interval,
+                maxInterval = state.timetable.recurrence.interval,
                 currentInterval = state.editForm.interval,
                 currentPeriod = state.editForm.period,
                 onSelectInterval = { interval ->

@@ -7,27 +7,27 @@ import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.work.ListenableWorker
 import com.egormelnikoff.schedulerutmiit.core.settings.api.repos.SettingsRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findDefault
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.WidgetDataUpdater
 import com.egormelnikoff.schedulerutmiit.feature_schedule.glance.ui.EventsWidget
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
 internal class WidgetDataUpdaterImpl @Inject constructor(
-    private val namedScheduleRepos: NamedScheduleRepos,
+    private val scheduleRepos: ScheduleRepos,
     private val settingsRepos: SettingsRepos,
     private val context: Context,
     private val json: Json
 ) : WidgetDataUpdater {
     override suspend fun updateAll(): ListenableWorker.Result {
-        namedScheduleRepos.getDefault()?.let { namedSchedule ->
+        scheduleRepos.getDefault()?.let { schedule ->
             val glanceIds = GlanceAppWidgetManager(context)
                 .getGlanceIds(EventsWidget::class.java)
 
             if (glanceIds.isNotEmpty()) {
                 val widgetData = WidgetData(
-                    namedSchedule = namedSchedule,
-                    scheduleWithEvents = namedScheduleRepos.getById(namedSchedule.id).schedulesWithEvents.findDefault(),
+                    schedule = schedule,
+                    timetableWithEvents = scheduleRepos.getById(schedule.id).timetablesWithEvents.findDefault(),
                     eventExtraPolicy = settingsRepos.getEventExtraPolicy()
                 )
                 widgetData?.let {

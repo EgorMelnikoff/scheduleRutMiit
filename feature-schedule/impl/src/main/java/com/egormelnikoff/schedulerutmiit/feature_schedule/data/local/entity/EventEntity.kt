@@ -21,7 +21,7 @@ internal data class EventEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     @ColumnInfo(name = "eventScheduleId")
-    val scheduleId: Long = 0,
+    val timetableId: Long = 0,
     @ColumnInfo(name = "isHidden")
     val isHidden: Boolean = false,
     @ColumnInfo(name = "isCustomEvent")

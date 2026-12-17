@@ -19,13 +19,13 @@ internal sealed interface ScheduleAction {
 
     data object OnMenuVertClicked : ScheduleAction
     data object OnDismissScheduleSheet : ScheduleAction
-    data class OnSetDefaultSchedule(
-        val scheduleId: Long,
-        val timetableId: String
+    data class OnSetDefaultTimetable(
+        val timetableId: Long,
+        val timetableApiId: String
     ) : ScheduleAction
 
     data object OnSaveScheduleClicked : ScheduleAction
-    data object OnDeleteNamedSchedule : ScheduleAction
+    data object OnDeleteSchedule : ScheduleAction
 
     data object OnImportClicked : ScheduleAction
     data object OnDismissImportSheet : ScheduleAction
@@ -48,7 +48,7 @@ internal sealed interface ScheduleAction {
 
     data class OnEditEventClicked(
         val eventId: Long?,
-        val scheduleId: Long
+        val timetableId: Long
     ) : ScheduleAction
 
     data class OnHideEvent(

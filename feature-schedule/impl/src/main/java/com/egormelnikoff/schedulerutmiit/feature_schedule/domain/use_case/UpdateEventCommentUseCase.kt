@@ -10,13 +10,13 @@ internal class UpdateEventCommentUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(
         date: LocalDate?,
-        scheduleId: Long,
+        timetableId: Long,
         event: Event,
         comment: String
     ): Map<Long, List<EventExtraData>> {
         return core(
             date = date,
-            scheduleId = scheduleId,
+            timetableId = timetableId,
             event = event,
 
             shouldDelete = { data ->
@@ -30,7 +30,7 @@ internal class UpdateEventCommentUseCase @Inject constructor(
             onCreate = { e, d ->
                 core.eventRepos.saveExtra(
                     EventExtraData(
-                        scheduleId = e.scheduleId,
+                        scheduleId = e.timetableId,
                         eventId = e.id,
                         eventName = e.name,
                         date = d ?: e.startDatetime.toLocalDate(),

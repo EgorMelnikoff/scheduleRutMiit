@@ -15,14 +15,14 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.ModalDialogNamedScheduleHeader
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.ModalDialogScheduleHeader
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.ReviewAction
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ReviewScheduleSheet(
-    namedSchedule: NamedSchedule,
+    schedule: Schedule,
     onAction: (ReviewAction) -> Unit,
 ) {
     AppBottomSheet(
@@ -39,23 +39,23 @@ internal fun ReviewScheduleSheet(
             )
         }
     ) {
-        ModalDialogNamedScheduleHeader(
-            namedSchedule = namedSchedule,
-            schedule = null,
-            isSavedNamedSchedule = true,
+        ModalDialogScheduleHeader(
+            schedule = schedule,
+            timetable = null,
+            isSavedSchedule = true,
 
-            onDeleteNamedSchedule = {
+            onDeleteSchedule = {
                 onAction(
-                    ReviewAction.OnDeleteNamedSchedule(
-                        namedSchedule.id,
-                        namedSchedule.isDefault
+                    ReviewAction.OnDeleteSchedule(
+                        schedule.id,
+                        schedule.isDefault
                     )
                 )
             },
             onOpenRenameDialog = {
                 onAction(
                     ReviewAction.OnRenameScheduleClicked(
-                        namedScheduleId = namedSchedule.id
+                        scheduleId = schedule.id
                     )
                 )
             },
@@ -68,7 +68,7 @@ internal fun ReviewScheduleSheet(
         AppColumnIslands(
             modifier = Modifier.padding(horizontal = AppTheme.paddings.padding16),
             items = buildList {
-                if (!namedSchedule.isDefault) {
+                if (!schedule.isDefault) {
                     add {
                         AppCell(
 
@@ -87,8 +87,8 @@ internal fun ReviewScheduleSheet(
                             showChevron = false,
                             onClick = {
                                 onAction(
-                                    ReviewAction.OnSetNamedSchedule(
-                                        namedScheduleId = namedSchedule.id,
+                                    ReviewAction.OnSetSchedule(
+                                        scheduleId = schedule.id,
                                         setDefault = true
                                     )
                                 )
@@ -113,8 +113,8 @@ internal fun ReviewScheduleSheet(
                         },
                         onClick = {
                             onAction(
-                                ReviewAction.OnSetNamedSchedule(
-                                    namedScheduleId = namedSchedule.id,
+                                ReviewAction.OnSetSchedule(
+                                    scheduleId = schedule.id,
                                     setDefault = false
                                 )
                             )

@@ -17,26 +17,26 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBarTitle
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ScheduleHeaderWidget(
-    namedSchedule: NamedSchedule,
+    schedule: Schedule,
     scheduleTypeName: String?,
     scheduleView: ScheduleView,
     onAction: (ScheduleAction) -> Unit
 ) {
-    val isCustomSchedule = remember(namedSchedule.type) {
-        namedSchedule.type == ScheduleType.MY
+    val isCustomSchedule = remember(schedule.type) {
+        schedule.type == ScheduleType.MY
     }
 
     AppTopBar(
 
         title = {
             AppTopBarTitle(
-                titleText = namedSchedule.shortName,
+                titleText = schedule.shortName,
                 subtitleText = if (scheduleTypeName != null && !isCustomSchedule) {
                     scheduleTypeName
                 } else null,

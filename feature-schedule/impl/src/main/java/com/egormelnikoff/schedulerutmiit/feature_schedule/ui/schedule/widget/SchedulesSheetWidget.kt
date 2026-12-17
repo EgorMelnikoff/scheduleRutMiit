@@ -26,15 +26,15 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.LargeIconButton
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SchedulesSheetWidget(
-    currentNamedScheduleId: Long? = null,
-    namedSchedules: List<NamedSchedule>,
+    currentScheduleId: Long? = null,
+    schedules: List<Schedule>,
     onAction: (ScheduleAction) -> Unit,
     onExportClick: () -> Unit
 ) {
@@ -87,7 +87,7 @@ internal fun SchedulesSheetWidget(
          ) {
             val locale = LocalLocale.current.platformLocale
 
-            namedSchedules.forEachIndexed { index, namedSchedule ->
+            schedules.forEachIndexed { index, schedule ->
                 AppCell(
                     contentPadding = PaddingValues(
                         horizontal = AppTheme.paddings.padding16,
@@ -97,8 +97,8 @@ internal fun SchedulesSheetWidget(
                         CenterContent(
                             title = {
                                 TextBlock(
-                                    text = namedSchedule.shortName,
-                                    label = if (namedSchedule.isDefault) {
+                                    text = schedule.shortName,
+                                    label = if (schedule.isDefault) {
                                         {
                                             AppBadge(
                                                 title = stringResource(R.string.schedule_default),
@@ -109,11 +109,11 @@ internal fun SchedulesSheetWidget(
                                     }
                                 )
                             },
-                            subtitle = if (namedSchedule.type != ScheduleType.MY){
+                            subtitle = if (schedule.type != ScheduleType.MY){
                                 {
                                     TextBlock(
                                         text = "${stringResource(R.string.schedule_current_on)} " +
-                                                "${namedSchedule.lastTimeUpdate.format(dayMonthNameFormatter.withLocale(locale))}",
+                                                "${schedule.lastTimeUpdate.format(dayMonthNameFormatter.withLocale(locale))}",
                                         typography = AppTheme.typography.bodyMedium,
                                         color = AppTheme.colors.onPrimaryContainer,
                                     )
@@ -124,9 +124,9 @@ internal fun SchedulesSheetWidget(
                         )
                     },
                     end = {
-                        val isCurrent = currentNamedScheduleId == namedSchedule.id
+                        val isCurrent = currentScheduleId == schedule.id
                         AnimatedIcon(
-                            targetState = currentNamedScheduleId == namedSchedule.id,
+                            targetState = currentScheduleId == schedule.id,
                             color = if (isCurrent) {
                                 AppTheme.colors.primary
                             } else {
@@ -141,9 +141,9 @@ internal fun SchedulesSheetWidget(
                         }
                     },
                     showChevron = false,
-                    showSeparator = index != namedSchedules.lastIndex,
+                    showSeparator = index != schedules.lastIndex,
                     onClick = {
-                        onAction(ScheduleAction.OnChangeSchedule(namedSchedule.id))
+                        onAction(ScheduleAction.OnChangeSchedule(schedule.id))
                     }
                 )
             }

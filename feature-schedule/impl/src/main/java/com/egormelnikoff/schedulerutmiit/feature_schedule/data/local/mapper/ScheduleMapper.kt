@@ -4,38 +4,37 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.Even
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.EventExtraDataEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.GroupEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.LecturerEntity
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.NamedScheduleEntity
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.NamedScheduleWithSchedulesRelation
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleEntity
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleWithTimetablesRelation
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.RecurrenceEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.RoomEntity
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleEntity
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleWithEventsRelation
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.TimetableEntity
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.TimetableWithEventsRelation
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.EventExtraData
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedScheduleWithSchedules
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Room
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithEvents
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 
-internal fun NamedScheduleWithSchedulesRelation.toDomain() = NamedScheduleWithSchedules(
-    namedScheduleEntity.toDomain(), scheduleWithEvents.map { it.toDomain() }
+internal fun ScheduleWithTimetablesRelation.toDomain() = ScheduleWithTimetables(
+    scheduleEntity.toDomain(), scheduleWithEvents.map { it.toDomain() }
 )
 
-internal fun ScheduleWithEventsRelation.toDomain() = ScheduleWithEvents(
-    scheduleEntity.toDomain(),
+internal fun TimetableWithEventsRelation.toDomain() = TimetableWithEvents(
+    timetableEntity.toDomain(),
     events.map { it.toDomain() },
     eventsExtraData.map { it.toDomain() }
 )
 
-//NamedSchedule
-internal fun NamedScheduleEntity.toDomain() = NamedSchedule(
+internal fun ScheduleEntity.toDomain() = Schedule(
     id = id,
     fullName = fullName,
     shortName = shortName,
@@ -45,7 +44,7 @@ internal fun NamedScheduleEntity.toDomain() = NamedSchedule(
     lastTimeUpdate = lastTimeUpdate.toLocalDateTime()
 )
 
-internal fun NamedSchedule.toEntity() = NamedScheduleEntity(
+internal fun Schedule.toEntity() = ScheduleEntity(
     id = id,
     fullName = fullName,
     shortName = shortName,
@@ -56,10 +55,10 @@ internal fun NamedSchedule.toEntity() = NamedScheduleEntity(
 )
 
 //Schedule
-internal fun ScheduleEntity.toDomain() = Schedule(
+internal fun TimetableEntity.toDomain() = Timetable(
     id,
-    namedScheduleId,
-    timetableId,
+    scheduleId,
+    timetableApiId,
     timetableType,
     downloadUrl,
     startDate,
@@ -68,12 +67,12 @@ internal fun ScheduleEntity.toDomain() = Schedule(
     isDefault
 )
 
-internal fun Schedule.toEntity(
-    newNamedScheduleId: Long? = null
-) = ScheduleEntity(
+internal fun Timetable.toEntity(
+    newScheduleId: Long? = null
+) = TimetableEntity(
     id,
-    newNamedScheduleId ?: namedScheduleId,
-    timetableId,
+    newScheduleId ?: scheduleId,
+    timetableApiId,
     timetableType,
     downloadUrl,
     startDate,
@@ -85,7 +84,7 @@ internal fun Schedule.toEntity(
 //Event
 internal fun EventEntity.toDomain() = Event(
     id,
-    scheduleId,
+    timetableId,
     isHidden,
     isCustomEvent,
     startDatetime,
@@ -101,10 +100,10 @@ internal fun EventEntity.toDomain() = Event(
 )
 
 internal fun Event.toEntity(
-    newScheduleId: Long? = null
+    newTimetableId: Long? = null
 ) = EventEntity(
     id,
-    newScheduleId ?: scheduleId,
+    newTimetableId ?: timetableId,
     isHidden,
     isCustomEvent,
     startDatetime,
@@ -121,13 +120,13 @@ internal fun Event.toEntity(
 
 //EventExtra
 internal fun EventExtraDataEntity.toDomain() = EventExtraData(
-    id, eventId, scheduleId, eventName, date, comment, tag
+    id, eventId, timetableId, eventName, date, comment, tag
 )
 
 internal fun EventExtraData.toEntity(
-    newScheduleId: Long? = null
+    newTimetableId: Long? = null
 ) = EventExtraDataEntity(
-    id, eventId, newScheduleId ?: scheduleId, eventName, date, comment, tag
+    id, eventId, newTimetableId ?: scheduleId, eventName, date, comment, tag
 )
 
 

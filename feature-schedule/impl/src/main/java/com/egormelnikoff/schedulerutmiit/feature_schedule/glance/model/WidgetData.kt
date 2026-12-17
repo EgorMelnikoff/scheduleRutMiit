@@ -5,8 +5,8 @@ import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventExtraPolic
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findEventExtra
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.NamedSchedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithEvents
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.SummaryState
 import kotlinx.serialization.Serializable
 import java.time.DayOfWeek
@@ -21,19 +21,19 @@ internal data class WidgetData(
 ) {
     companion object {
         operator fun invoke(
-            namedSchedule: NamedSchedule?,
-            scheduleWithEvents: ScheduleWithEvents?,
+            schedule: Schedule?,
+            timetableWithEvents: TimetableWithEvents?,
             eventExtraPolicy: EventExtraPolicy
         ): WidgetData? {
-            return scheduleWithEvents?.let { s ->
+            return timetableWithEvents?.let { s ->
                 val splitEvents = s.events.partition { it.isHidden }
 
                 var periodicEvents: Map<Int, Map<DayOfWeek, List<Event>>>? = null
                 var nonPeriodicEvents: Map<LocalDate, List<Event>>? = null
 
-                if (s.schedule.recurrence != null) {
+                if (s.timetable.recurrence != null) {
                     periodicEvents = splitEvents.second.getPeriodicEvents(
-                        s.schedule.recurrence.interval,
+                        s.timetable.recurrence.interval,
                     )
                 } else {
                     nonPeriodicEvents = splitEvents.second.groupBy {
@@ -42,17 +42,17 @@ internal data class WidgetData(
                 }
 
                 val summaryState = SummaryState(
-                    schedule = s.schedule,
+                    timetable = s.timetable,
                     periodicEvents = periodicEvents,
                     nonPeriodicEvents = nonPeriodicEvents
                 )
 
                 val today = LocalDate.now()
 
-                val scheduleString = namedSchedule?.let {
+                val scheduleString = schedule?.let {
                     buildString {
-                        append(namedSchedule.shortName)
-                        append(" (${s.schedule.timetableType.typeName})")
+                        append(schedule.shortName)
+                        append(" (${s.timetable.timetableType.typeName})")
                     }
                 }
 
@@ -73,7 +73,7 @@ internal data class WidgetData(
                     }
                 }
 
-                val eventsExtraData = scheduleWithEvents.eventsExtraData.groupBy { it.eventId }
+                val eventsExtraData = timetableWithEvents.eventsExtraData.groupBy { it.eventId }
 
                 WidgetData(
                     scheduleString = scheduleString,

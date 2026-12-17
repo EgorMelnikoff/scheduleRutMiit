@@ -84,7 +84,7 @@ internal fun ReviewScreenWidget(
                     onAction = onAction
                 )
             }
-            if (reviewState.namedSchedules.isNotEmpty()) {
+            if (reviewState.schedules.isNotEmpty()) {
                 reviewSchedulesWidget(
                     reviewState = reviewState,
                     onAction = onAction
@@ -99,7 +99,7 @@ internal fun ReviewScreenWidget(
 
     reviewState.scheduleSheet?.let {
         ReviewScheduleSheet(
-            namedSchedule = it,
+            schedule = it,
             onAction = onAction
         )
     }
@@ -115,7 +115,7 @@ internal fun ReviewScreenWidget(
             },
             onConfirmation = {
                 onAction(
-                    ReviewAction.OnDeleteNamedSchedule(
+                    ReviewAction.OnDeleteSchedule(
                         id = it.id,
                         isDefault = it.isDefault
                     )

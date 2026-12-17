@@ -1,13 +1,15 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model
 
 import com.egormelnikoff.schedulerutmiit.core.common.serializers.LocalDateTimeSerializer
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.time.LocalDateTime
 
 @Serializable
 internal data class EventImport(
     val id: Long = 0,
-    val scheduleId: Long = 0,
+    @SerialName("scheduleId")
+    val timetableId: Long = 0,
     val isHidden: Boolean,
     val isCustomEvent: Boolean,
     @Serializable(with = LocalDateTimeSerializer::class)

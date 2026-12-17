@@ -28,11 +28,11 @@ internal fun LazyListScope.reviewSchedulesWidget(
                 }
             ) {
                 SchedulesWidget(
-                    namedSchedules = reviewState.namedSchedules,
-                    onClickItem = { namedSchedule ->
+                    schedules = reviewState.schedules,
+                    onClickItem = { schedule ->
                         onAction(
                             ReviewAction.OnShowScheduleSheet(
-                                namedSchedule = namedSchedule
+                                schedule = schedule
                             )
                         )
                     }

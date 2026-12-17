@@ -8,17 +8,17 @@ import androidx.room.TypeConverters
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.converters.ScheduleConverters
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.EventDao
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.EventExtraDao
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.NamedScheduleDao
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.ScheduleDao
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.dao.TimetableDao
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.EventEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.EventExtraDataEntity
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.NamedScheduleEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleEntity
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.TimetableEntity
 
 @Database(
     entities = [
-        NamedScheduleEntity::class,
         ScheduleEntity::class,
+        TimetableEntity::class,
         EventEntity::class,
         EventExtraDataEntity::class,
     ],
@@ -27,8 +27,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.Sche
 )
 @TypeConverters(ScheduleConverters::class)
 internal abstract class ScheduleDatabase : RoomDatabase() {
-    abstract fun namedScheduleDao(): NamedScheduleDao
     abstract fun scheduleDao(): ScheduleDao
+    abstract fun timetableDao(): TimetableDao
     abstract fun eventDao(): EventDao
     abstract fun eventExtraDao(): EventExtraDao
 

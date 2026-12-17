@@ -5,7 +5,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventS
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.EditForm
 
 internal val addEventStateMock = AddEventState.Loaded(
-    schedule = periodicScheduleMock,
+    timetable = periodicTimetableMock,
     editForm = EditForm(
         isEdit = false,
         rooms = listOf(

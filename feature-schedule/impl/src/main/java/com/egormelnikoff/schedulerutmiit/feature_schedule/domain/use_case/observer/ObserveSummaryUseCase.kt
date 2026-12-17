@@ -2,24 +2,24 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.obser
 
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findDefault
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.NamedScheduleRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.SummaryState
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 internal class ObserveSummaryUseCase @Inject constructor(
-    private val namedScheduleRepos: NamedScheduleRepos
+    private val scheduleRepos: ScheduleRepos
 ) {
-    operator fun invoke() = namedScheduleRepos.observeDefault().map { namedSchedule ->
-        val scheduleWithEvents = namedSchedule
-            ?.schedulesWithEvents
+    operator fun invoke() = scheduleRepos.observeDefault().map { schedule ->
+        val timetableWithEvents = schedule
+            ?.timetablesWithEvents
             ?.findDefault()
             ?: return@map null
 
-        val schedule = scheduleWithEvents.schedule
-        val visibleEvents = scheduleWithEvents.events.filter { !it.isHidden }
+        val timetable = timetableWithEvents.timetable
+        val visibleEvents = timetableWithEvents.events.filter { !it.isHidden }
 
-        val periodicEvents = schedule.recurrence?.let { recurrence ->
+        val periodicEvents = timetable.recurrence?.let { recurrence ->
             visibleEvents.getPeriodicEvents(recurrence.interval)
         }
 
@@ -30,7 +30,7 @@ internal class ObserveSummaryUseCase @Inject constructor(
         }
 
         SummaryState(
-            schedule = schedule,
+            timetable = timetable,
             periodicEvents = periodicEvents,
             nonPeriodicEvents = nonPeriodicEvents
         )

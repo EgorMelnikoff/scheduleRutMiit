@@ -18,7 +18,7 @@ fun AddEventScreen(
 ) {
     val viewModel =
         hiltViewModel<AddEventViewModel, AddEventViewModel.Factory> { factory ->
-            factory.create(screen.eventId, screen.scheduleId)
+            factory.create(screen.eventId, screen.timetableId)
         }
     viewModel.Initialize()
     val addEventState by viewModel.state.collectAsStateWithLifecycle()

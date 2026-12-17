@@ -58,7 +58,7 @@ internal fun AddEventScreenWidget(
                     isNextEnabled = { page ->
                         when (page) {
                             0 -> state.editForm.name.isNotBlank()
-                            1 -> state.editForm.date != null && state.editForm.startTime != null && state.editForm.endTime != null && (state.schedule.recurrence != null && state.editForm.interval != -1 || state.schedule.recurrence == null)
+                            1 -> state.editForm.date != null && state.editForm.startTime != null && state.editForm.endTime != null && (state.timetable.recurrence != null && state.editForm.interval != -1 || state.timetable.recurrence == null)
                             2 -> state.editForm.isValid
                             else -> true
                         }
@@ -126,8 +126,8 @@ internal fun AddEventScreenWidget(
                                 )
                             )
                         },
-                        startDate = state.schedule.startDate,
-                        endDate = state.schedule.endDate
+                        startDate = state.timetable.startDate,
+                        endDate = state.timetable.endDate
                     )
                 }
                 if (state.showDialogStartTime) {

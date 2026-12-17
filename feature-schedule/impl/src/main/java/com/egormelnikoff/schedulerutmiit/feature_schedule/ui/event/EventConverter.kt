@@ -22,11 +22,11 @@ internal class EventConverter @Inject constructor() {
                 eventExtraData = state.eventExtraData,
                 date = state.date
             ),
-            schedule = state.schedule,
-            dayText = if (state.event != null && state.schedule != null) {
+            timetable = state.timetable,
+            dayText = if (state.event != null && state.timetable != null) {
                 toDayText(
                     state.event,
-                    state.schedule.timetableType
+                    state.timetable.timetableType
                 )
             } else {
                 null
@@ -56,7 +56,7 @@ internal class EventConverter @Inject constructor() {
     ): EventVo {
         return EventVo(
             id = id,
-            scheduleId = scheduleId,
+            timetableId = timetableId,
             isHiddenEvent = isHidden,
             isCustomEvent = isCustomEvent,
             startDatetime = startDatetime,

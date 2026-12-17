@@ -31,7 +31,7 @@ interface SettingsRepos {
     suspend fun updateLatestRelease(): LatestRelease
     suspend fun getLatestRelease() : LatestRelease?
     suspend fun getEventExtraPolicy() : EventExtraPolicy
-    suspend fun getSchedulesDeletable(): Boolean
+    suspend fun getTimetablesDeletable(): Boolean
 
     suspend fun getCurrentVersion() : Int
 }

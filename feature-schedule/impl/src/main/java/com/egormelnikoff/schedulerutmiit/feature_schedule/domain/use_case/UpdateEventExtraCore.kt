@@ -14,7 +14,7 @@ internal class UpdateEventExtraCore @Inject constructor(
 ) {
     suspend operator fun invoke(
         date: LocalDate?,
-        scheduleId: Long,
+        timetableId: Long,
         event: Event,
         shouldDelete: (EventExtraData?) -> Boolean,
         onUpdate: suspend (Event, LocalDate?) -> Unit,
@@ -32,7 +32,7 @@ internal class UpdateEventExtraCore @Inject constructor(
             eventExtraAction(policy, event, date) { e, dt ->
                 eventRepos.deleteExtra(e.id, dt)
             }
-            return eventRepos.getExtraByScheduleId(scheduleId).groupBy { it.eventId }
+            return eventRepos.getExtraByScheduleId(timetableId).groupBy { it.eventId }
         }
 
         if (eventExtraData != null) {
@@ -41,7 +41,7 @@ internal class UpdateEventExtraCore @Inject constructor(
             eventExtraAction(policy, event, date, onCreate)
         }
 
-        return eventRepos.getExtraByScheduleId(scheduleId).groupBy { it.eventId }
+        return eventRepos.getExtraByScheduleId(timetableId).groupBy { it.eventId }
     }
 
     private suspend fun eventExtraAction(
@@ -57,7 +57,7 @@ internal class UpdateEventExtraCore @Inject constructor(
                 eventRepos.getByNameAndType(
                     event.name,
                     event.typeName,
-                    event.scheduleId
+                    event.timetableId
                 ).forEach { action(it, null) }
             }
         }

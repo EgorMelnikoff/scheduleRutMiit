@@ -10,7 +10,7 @@ import java.time.LocalDateTime
 @Immutable
 internal data class EventVo(
     val id: Long,
-    val scheduleId: Long,
+    val timetableId: Long,
     val isHiddenEvent: Boolean,
     val isCustomEvent: Boolean,
     val startDatetime: LocalDateTime,
