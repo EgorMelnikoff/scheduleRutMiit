@@ -346,6 +346,8 @@ internal class ScheduleViewModel @Inject constructor(
     private fun handleFetchEvent(
         fetchScheduleEvent: FetchScheduleEvent
     ) {
+        //fetchScheduleCache.clear()
+
         val previousJob = fetchScheduleJob
 
         val fetchJob = launchToCoroutine(

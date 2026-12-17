@@ -9,4 +9,6 @@ interface FetchScheduleCache {
     fun addFetchEvent(
         fetchScheduleEvent: FetchScheduleEvent
     )
+
+    fun clear()
 }
