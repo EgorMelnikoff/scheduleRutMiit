@@ -1,6 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.search.domain.model
 
-internal data class PeopleItem(
+internal data class PeopleItemTest(
     val name: String,
     val id: Int,
     val picUrl: String?,
