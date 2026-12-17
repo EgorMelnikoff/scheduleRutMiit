@@ -26,6 +26,7 @@ internal fun PersonScreenWidget(
             if (state.mode is PersonUiState.Mode.Content && state.url.isNotEmpty()) {
                 PersonFooterWidget(
                     profileUrl = state.url,
+                    isProf = state.isProf,
                     onAction = onAction
                 )
             }

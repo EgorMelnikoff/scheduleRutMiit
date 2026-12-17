@@ -16,7 +16,8 @@ internal data class PersonUiState(
     val positionList: PositionListVo?,
     val scientific: ScientificVo?,
     val practice: PracticeVo?,
-    val disciplines: List<String>?
+    val disciplines: List<String>?,
+    val isProf: Boolean
 ) {
     sealed interface Mode {
         data object Loading : Mode

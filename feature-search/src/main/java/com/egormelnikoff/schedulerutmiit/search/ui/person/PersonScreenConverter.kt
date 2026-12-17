@@ -26,7 +26,8 @@ internal class PersonScreenConverter @Inject constructor() {
             positionList = state.person?.let {
                 getPositionListVo(it)
             },
-            disciplines = state.person?.discName
+            disciplines = state.person?.discName,
+            isProf = state.person?.isProf == true
         )
     }
 

@@ -15,6 +15,7 @@ import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonAction
 @Composable
 internal fun PersonFooterWidget(
     profileUrl: String,
+    isProf: Boolean,
     onAction: (PersonAction) -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
@@ -27,14 +28,16 @@ internal fun PersonFooterWidget(
             AppTheme.paddings.padding2
         )
     ) {
-        AppButton(
-            modifier = Modifier.fillMaxWidth(),
-            buttonType = ButtonType.FILLED,
-            buttonTitle = "Расписание",
-            onClick = {
-                onAction(PersonAction.OnScheduleClicked)
-            }
-        )
+        if (isProf) {
+            AppButton(
+                modifier = Modifier.fillMaxWidth(),
+                buttonType = ButtonType.FILLED,
+                buttonTitle = "Расписание",
+                onClick = {
+                    onAction(PersonAction.OnScheduleClicked)
+                }
+            )
+        }
 
         AppButton(
             modifier = Modifier.fillMaxWidth(),

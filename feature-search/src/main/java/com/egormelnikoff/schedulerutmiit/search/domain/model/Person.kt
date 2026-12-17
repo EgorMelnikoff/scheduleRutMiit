@@ -11,5 +11,6 @@ internal data class Person(
     val seniorityPps: String?,
     val levelEducation: String?,
     val birthday: String?,
-    val postNames: List<PostName>
+    val postNames: List<PostName>,
+    val isProf: Boolean
 )

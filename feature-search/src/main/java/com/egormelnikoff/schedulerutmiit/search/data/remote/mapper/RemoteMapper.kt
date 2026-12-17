@@ -41,7 +41,8 @@ internal fun PersonDtoV2.toDomain() = Person(
     seniorityPps = seniorityPps,
     levelEducation = levelEducation,
     postNames = postNames.map { it.toDomain() },
-    birthday = aboutPerson?.birthday
+    birthday = aboutPerson?.birthday,
+    isProf = isProf
 )
 
 internal fun PostNameDtoV2.toDomain() = PostName(
