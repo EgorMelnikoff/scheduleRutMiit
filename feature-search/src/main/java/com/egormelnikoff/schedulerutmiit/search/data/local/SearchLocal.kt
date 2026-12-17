@@ -7,7 +7,7 @@ import com.egormelnikoff.schedulerutmiit.search.domain.model.SearchQuery
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-internal class SearchLocalDataSource @Inject constructor(
+internal class SearchLocal @Inject constructor(
     private val db: SearchQueryDatabase,
     private val searchQueryDao: SearchQueryDao
 ) {

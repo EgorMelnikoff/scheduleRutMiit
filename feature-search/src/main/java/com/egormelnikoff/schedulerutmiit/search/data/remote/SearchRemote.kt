@@ -6,7 +6,7 @@ import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Person
 import javax.inject.Inject
 
-internal class SearchRemoteDataSource @Inject constructor(
+internal class SearchRemote @Inject constructor(
     private val searchApi: SearchApi,
 ) {
     suspend fun getGroupsV2(): List<Group> {

@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.search.data.repos
 
-import com.egormelnikoff.schedulerutmiit.search.data.local.SearchLocalDataSource
-import com.egormelnikoff.schedulerutmiit.search.data.remote.SearchRemoteDataSource
+import com.egormelnikoff.schedulerutmiit.search.data.local.SearchLocal
+import com.egormelnikoff.schedulerutmiit.search.data.remote.SearchRemote
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.search.domain.model.PeopleItem
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Person
@@ -11,32 +11,32 @@ import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 internal class SearchReposImpl @Inject constructor(
-    private val searchLocalDataSource: SearchLocalDataSource,
-    private val searchRemoteDataSource: SearchRemoteDataSource
+    private val searchLocal: SearchLocal,
+    private val searchRemote: SearchRemote
 ) : SearchRepos {
     override suspend fun saveToHistory(searchQuery: SearchQuery) {
-        searchLocalDataSource.insert(searchQuery)
+        searchLocal.insert(searchQuery)
     }
 
-    override fun observeHistory(): Flow<List<SearchQuery>> = searchLocalDataSource.observeAll()
+    override fun observeHistory(): Flow<List<SearchQuery>> = searchLocal.observeAll()
 
     override suspend fun clearHistory() {
-        searchLocalDataSource.deleteAll()
+        searchLocal.deleteAll()
     }
 
     override suspend fun deleteQueryById(queryId: Long) {
-        searchLocalDataSource.deleteById(queryId)
+        searchLocal.deleteById(queryId)
     }
 
     override suspend fun getGroupsV2(): List<Group> {
-        return searchRemoteDataSource.getGroupsV2()
+        return searchRemote.getGroupsV2()
     }
 
     override suspend fun getPeopleV2(query: String): List<PeopleItem> {
-        return searchRemoteDataSource.getPeopleV2(query)
+        return searchRemote.getPeopleV2(query)
     }
 
     override suspend fun getPersonV2(id: Int): Person {
-        return searchRemoteDataSource.getPersonV2(id)
+        return searchRemote.getPersonV2(id)
     }
 }

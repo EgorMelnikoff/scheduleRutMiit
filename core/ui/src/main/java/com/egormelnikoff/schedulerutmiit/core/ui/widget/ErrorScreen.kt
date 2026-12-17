@@ -25,7 +25,7 @@ fun ErrorScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppTheme.colors.background)
+            .background(AppTheme.colors.surface)
             .padding(
                 start = AppTheme.paddings.padding32,
                 end = AppTheme.paddings.padding32,
@@ -35,6 +35,7 @@ fun ErrorScreen(
         contentAlignment = Alignment.Center
     ) {
         Column(
+            modifier = Modifier.align(Alignment.Center),
             verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
         ) {
             title?.let {
@@ -55,6 +56,11 @@ fun ErrorScreen(
                     textAlign = TextAlign.Center
                 )
             }
+        }
+
+        Box(
+            modifier = Modifier.align(Alignment.BottomCenter)
+        ) {
             button?.invoke()
         }
     }
