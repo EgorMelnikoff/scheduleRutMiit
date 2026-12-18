@@ -32,14 +32,14 @@ internal fun LazyListScope.newsDetailImagesWidget(
                     end = AppTheme.paddings.padding16
                 )
             ) {
-                items(news.images) { link ->
+                items(news.images) { image ->
                     Image(
                         modifier = Modifier
                             .height(200.dp)
                             .width(300.dp)
                             .clip(AppTheme.shapes.extraLarge)
                             .background(AppTheme.colors.primaryContainer),
-                        painter = rememberAsyncImagePainter(link),
+                        painter = rememberAsyncImagePainter(image.url),
                         contentDescription = null,
                         contentScale = ContentScale.Crop
                     )

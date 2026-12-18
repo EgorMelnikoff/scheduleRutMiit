@@ -5,7 +5,7 @@ import com.egormelnikoff.schedulerutmiit.news.domain.model.News
 import com.egormelnikoff.schedulerutmiit.news.domain.model.NewsList
 import javax.inject.Inject
 
-internal class NewsRemoteDataSource @Inject constructor(
+internal class NewsRemote @Inject constructor(
     private val newsApi: NewsApi,
 ) {
     suspend fun getNewsListV2(pageSize: Int, page: Int): NewsList {

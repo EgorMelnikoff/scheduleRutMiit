@@ -30,7 +30,7 @@ internal fun LazyListScope.newsDetailImageWidget(
     item {
         if (news.images.isNotEmpty()) {
             val model =
-                rememberAsyncImagePainter(news.images.first())
+                rememberAsyncImagePainter(news.images.first().url)
             val transition by animateFloatAsState(
                 targetValue = if (model.state is AsyncImagePainter.State.Success) 1f else 0f
             )

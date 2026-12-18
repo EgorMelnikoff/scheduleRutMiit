@@ -35,6 +35,9 @@ dependencies {
     api(libs.jsoup)
     api(libs.kotlinx.serialization.json)
 
+    implementation(platform(libs.androidx.compose.bom))
+
+    implementation(libs.bundles.compose)
     implementation(libs.hilt.android)
     implementation(libs.retrofit2.kotlinx.serialization.converter)
 

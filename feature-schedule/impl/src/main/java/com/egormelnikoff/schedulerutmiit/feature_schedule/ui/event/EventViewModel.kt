@@ -151,22 +151,28 @@ internal class EventViewModel @AssistedInject constructor(
     }
 
     private fun onLecturerClicked(lecturer: Lecturer) {
-        launchToCoroutine(
-            errorHandler(
-                "onLecturerClicked"
-            ) { e ->
-                Log.e("onLecturerClicked", e.message, e)
-            }
-        ) {
-            fetchScheduleCache.addFetchEvent(
-                FetchScheduleEvent(
-                    name = lecturer.shortFio,
-                    apiId = lecturer.id,
-                    type = ScheduleType.PERSON
-                )
-            )
-            appRouter.navigateTo(Route.Page.Schedule, true)
-        }
+        appRouter.navigateTo(
+            Route.Dialog.Person(
+                personId = lecturer.id
+            ),
+            resetGraph = true
+        )
+//        launchToCoroutine(
+//            errorHandler(
+//                "onLecturerClicked"
+//            ) { e ->
+//                Log.e("onLecturerClicked", e.message, e)
+//            }
+//        ) {
+//            fetchScheduleCache.addFetchEvent(
+//                FetchScheduleEvent(
+//                    name = lecturer.shortFio,
+//                    apiId = lecturer.id,
+//                    type = ScheduleType.PERSON
+//                )
+//            )
+//            appRouter.navigateTo(Route.Page.Schedule, true)
+//        }
     }
 
 
