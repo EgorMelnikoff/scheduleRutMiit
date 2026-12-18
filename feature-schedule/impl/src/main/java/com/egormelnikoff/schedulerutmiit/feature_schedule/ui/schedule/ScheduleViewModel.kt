@@ -17,7 +17,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchScheduleEvent
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.DeleteScheduleUseCase
@@ -344,9 +344,9 @@ internal class ScheduleViewModel @Inject constructor(
     }
 
     private fun handleFetchEvent(
-        fetchScheduleEvent: FetchScheduleEvent
+        fetchSchedule: FetchSchedule
     ) {
-        //fetchScheduleCache.clear()
+        fetchScheduleCache.clear()
 
         val previousJob = fetchScheduleJob
 
@@ -368,9 +368,7 @@ internal class ScheduleViewModel @Inject constructor(
             }
 
             scheduleRepos.getAndOpen(
-                name = fetchScheduleEvent.name,
-                apiId = fetchScheduleEvent.apiId,
-                type = fetchScheduleEvent.type
+                fetchSchedule = fetchSchedule,
             )
 
             updateState {

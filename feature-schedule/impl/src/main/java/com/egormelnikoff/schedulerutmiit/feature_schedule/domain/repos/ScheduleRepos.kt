@@ -1,6 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos
 
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import kotlinx.coroutines.flow.Flow
@@ -15,9 +15,7 @@ internal interface ScheduleRepos {
 
     suspend fun get(
         scheduleId: Long = 0,
-        name: String = "",
-        apiId: Int = 0,
-        type: ScheduleType = ScheduleType.GROUP,
+        fetchSchedule: FetchSchedule
     ): Pair<Boolean,ScheduleWithTimetables>
 
     suspend fun getById(
@@ -30,9 +28,7 @@ internal interface ScheduleRepos {
 
     suspend fun getAndOpen(
         scheduleId: Long = 0,
-        name: String = "",
-        apiId: Int = 0,
-        type: ScheduleType = ScheduleType.GROUP,
+        fetchSchedule: FetchSchedule? = null
     )
 
     suspend fun save(scheduleWithTimetables: ScheduleWithTimetables): Pair<Long, Boolean>

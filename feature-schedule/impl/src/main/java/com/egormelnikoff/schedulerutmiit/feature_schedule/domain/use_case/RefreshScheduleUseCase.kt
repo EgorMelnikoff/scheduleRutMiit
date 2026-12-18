@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case
 
 import com.egormelnikoff.schedulerutmiit.core.settings.api.repos.SettingsRepos
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.mapper.toLong
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
@@ -63,10 +64,13 @@ internal class RefreshScheduleUseCase @Inject constructor(
         deletableOldTimetables: Boolean
     ): Boolean {
         val updatedSchedule = scheduleRepos.get(
-            schedule.id,
-            schedule.shortName,
-            schedule.apiId?.toInt() ?: 0,
-            schedule.type
+            scheduleId = schedule.id,
+            fetchSchedule = FetchSchedule(
+                name = schedule.shortName,
+                apiId = schedule.apiId?.toInt() ?: 0,
+                type = schedule.type
+            )
+
         ).second
 
         val oldSchedule = scheduleRepos.getById(schedule.id)

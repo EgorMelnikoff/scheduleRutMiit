@@ -1,6 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.data.repos
 
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.ScheduleLocal
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.TimetableLocal
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.remote.ScheduleRemote
@@ -43,32 +43,28 @@ internal class ScheduleReposImpl @Inject constructor(
 
     override suspend fun get(
         scheduleId: Long,
-        name: String,
-        apiId: Int,
-        type: ScheduleType,
+        fetchSchedule: FetchSchedule
     ): Pair<Boolean, ScheduleWithTimetables> {
         if (scheduleId != 0L) {
             return true to scheduleLocal.getById(scheduleId)
-        } else if (apiId != 0) {
-            scheduleLocal.getByApiId(apiId)?.let {
+        } else if (fetchSchedule.apiId != 0) {
+            scheduleLocal.getByApiId(fetchSchedule.apiId)?.let {
                 return true to it
             }
         }
 
-        return false to scheduleRemote.getSchedule(scheduleId, name, apiId, type)
+        return false to scheduleRemote.getSchedule(scheduleId, fetchSchedule)
     }
 
     override suspend fun getAndOpen(
         scheduleId: Long,
-        name: String,
-        apiId: Int,
-        type: ScheduleType
+        fetchSchedule: FetchSchedule?
     ) {
-        if (scheduleId != 0L) {
+        if (scheduleId != 0L || fetchSchedule == null) {
             source.value = ScheduleSource.ById(scheduleId)
             return
         }
-        val schedule = get(scheduleId, name, apiId, type)
+        val schedule = get(scheduleId, fetchSchedule)
 
         source.value = if (schedule.first) {
             ScheduleSource.ById(schedule.second.schedule.id)

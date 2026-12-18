@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.cache
 
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchScheduleEvent
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -10,7 +10,7 @@ import javax.inject.Inject
 
 internal class FetchScheduleCacheImpl @Inject constructor(
 ) : FetchScheduleCache {
-    private val _scheduleRequests = MutableSharedFlow<FetchScheduleEvent>(
+    private val _scheduleRequests = MutableSharedFlow<FetchSchedule>(
         replay = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST
     )
@@ -23,8 +23,8 @@ internal class FetchScheduleCacheImpl @Inject constructor(
     }
 
     override fun addFetchEvent(
-        fetchScheduleEvent: FetchScheduleEvent
+        fetchSchedule: FetchSchedule
     ) {
-        _scheduleRequests.tryEmit(fetchScheduleEvent)
+        _scheduleRequests.tryEmit(fetchSchedule)
     }
 }

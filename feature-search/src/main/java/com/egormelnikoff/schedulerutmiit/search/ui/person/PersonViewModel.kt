@@ -8,7 +8,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchScheduleEvent
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.search.domain.repos.SearchRepos
 import dagger.assisted.Assisted
@@ -60,7 +60,7 @@ internal class PersonViewModel @AssistedInject constructor(
 
     private fun onScheduleClicked(personId: Int) {
         fetchScheduleCache.addFetchEvent(
-            FetchScheduleEvent(
+            FetchSchedule(
                 apiId = personId,
                 name = screenState.person?.fio.orEmpty(),
                 type = ScheduleType.PERSON

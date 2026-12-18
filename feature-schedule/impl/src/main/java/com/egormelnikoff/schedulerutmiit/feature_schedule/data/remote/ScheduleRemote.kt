@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.data.remote
 
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.remote.mapper.ScheduleMapperV2
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getShortName
@@ -15,29 +16,27 @@ internal class ScheduleRemote @Inject constructor(
 ) {
     suspend fun getSchedule(
         savedId: Long,
-        name: String,
-        apiId: Int,
-        type: ScheduleType
+        fetchSchedule: FetchSchedule
     ): ScheduleWithTimetables = coroutineScope {
-        val scheduleDto = when (type) {
-            ScheduleType.GROUP -> scheduleApi.getGroupSchedule(apiId)
-            ScheduleType.PERSON -> scheduleApi.getPersonSchedule(apiId)
+        val scheduleDto = when (fetchSchedule.type) {
+            ScheduleType.GROUP -> scheduleApi.getGroupSchedule(fetchSchedule.apiId)
+            ScheduleType.PERSON -> scheduleApi.getPersonSchedule(fetchSchedule.apiId)
             else -> emptyList()
         }
 
         val schedules = scheduleMapperV2.map(
             scheduleId = savedId,
-            type = type,
-            apiId = apiId,
+            type = fetchSchedule.type,
+            apiId = fetchSchedule.apiId,
             dto = scheduleDto
         )
 
         val schedule = Schedule(
             id = savedId,
-            fullName = name,
-            shortName = name.getShortName(type),
-            apiId = apiId.toString(),
-            type = type,
+            fullName = fetchSchedule.name,
+            shortName = fetchSchedule.name.getShortName(fetchSchedule.type),
+            apiId = fetchSchedule.apiId.toString(),
+            type = fetchSchedule.type,
             isDefault = false,
             lastTimeUpdate = LocalDateTime.now()
         )

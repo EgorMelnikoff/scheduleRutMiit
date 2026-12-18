@@ -1,6 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.api.model
 
-data class FetchScheduleEvent(
+data class FetchSchedule(
     val name: String,
     val apiId: Int,
     val type: ScheduleType

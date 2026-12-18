@@ -15,6 +15,7 @@ fun PersonLoadingWidget(
 ) {
     ShimmerBox { brush ->
         ScaffoldColumn(
+            itemSpacing = AppTheme.paddings.none,
             paddingValues = paddingValues
         ) {
             AppShimmerCard(

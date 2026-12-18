@@ -10,7 +10,7 @@ import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchScheduleEvent
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
@@ -140,7 +140,7 @@ internal class EventViewModel @AssistedInject constructor(
             }
         ) {
             fetchScheduleCache.addFetchEvent(
-                FetchScheduleEvent(
+                FetchSchedule(
                     name = group.name,
                     apiId = group.id,
                     type = ScheduleType.GROUP
@@ -185,7 +185,7 @@ internal class EventViewModel @AssistedInject constructor(
             }
         ) {
             fetchScheduleCache.addFetchEvent(
-                FetchScheduleEvent(
+                FetchSchedule(
                     name = room.name,
                     apiId = room.id,
                     type = ScheduleType.ROOM
