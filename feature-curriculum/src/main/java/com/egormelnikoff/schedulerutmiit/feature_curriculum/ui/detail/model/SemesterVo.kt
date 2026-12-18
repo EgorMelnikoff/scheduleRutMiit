@@ -6,5 +6,6 @@ import androidx.compose.runtime.Immutable
 internal data class SemesterVo(
     val name: String,
     val number: Int,
+    val isExpanded: Boolean,
     val disciplines: List<DisciplineVo>
 )

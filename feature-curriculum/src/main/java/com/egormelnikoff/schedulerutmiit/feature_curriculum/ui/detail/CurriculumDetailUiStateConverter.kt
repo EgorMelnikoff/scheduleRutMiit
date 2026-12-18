@@ -15,8 +15,10 @@ internal class CurriculumDetailUiStateConverter @Inject constructor() {
     ): CurriculumDetailUiState = CurriculumDetailUiState(
         curriculumId = state.curriculumId,
         plan = state.plan,
-        semesters = state.semesters.toSemestersVo(state.lecturersBySubject),
-        expandedSemesterNumbers = state.expandedSemesterNumbers,
+        semesters = state.semesters.toSemestersVo(
+            lecturersBySubject = state.lecturersBySubject,
+            expandedSemesterNumbers = state.expandedSemesterNumbers
+        ),
         savedPlanIds = state.savedPlanIds,
         disciplineSheet = state.disciplineSheet?.let { subjectName ->
             LecturersSheetVo(
@@ -29,11 +31,13 @@ internal class CurriculumDetailUiStateConverter @Inject constructor() {
     )
 
     private fun List<Semester>.toSemestersVo(
-        lecturersBySubject: Map<String, List<Lecturer>>
+        lecturersBySubject: Map<String, List<Lecturer>>,
+        expandedSemesterNumbers: Set<Int>,
     ): List<SemesterVo> = map { semester ->
         SemesterVo(
             name = semester.name,
             number = semester.number,
+            isExpanded = semester.number in expandedSemesterNumbers,
             disciplines = semester.disciplines.map { discipline ->
                 DisciplineVo(
                     name = discipline.name,

@@ -11,7 +11,6 @@ internal data class CurriculumDetailUiState(
     val curriculumId: Int,
     val plan: Plan? = null,
     val semesters: List<SemesterVo> = emptyList(),
-    val expandedSemesterNumbers: Set<Int> = emptySet(),
     val savedPlanIds: Set<Long> = emptySet(),
     val disciplineSheet: LecturersSheetVo? = null,
     val isLoading: Boolean = false,

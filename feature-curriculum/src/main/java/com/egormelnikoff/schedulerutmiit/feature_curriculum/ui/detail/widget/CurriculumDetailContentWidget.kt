@@ -42,7 +42,7 @@ internal fun CurriculumDetailContentWidget(
                     CurriculumSemesterHeaderWidget(
                         title = semester.name,
                         disciplinesCount = semester.disciplines.size,
-                        expanded = semester.number in state.expandedSemesterNumbers,
+                        expanded = semester.isExpanded,
                         onClick = {
                             onAction(CurriculumDetailAction.OnSemesterClick(semester.number))
                         }
@@ -50,7 +50,7 @@ internal fun CurriculumDetailContentWidget(
                 }
             }
 
-            if (semester.number in state.expandedSemesterNumbers) {
+            if (semester.isExpanded) {
                 itemsIndexed(
                     items = semester.disciplines,
                     key = { index, discipline ->
