@@ -68,13 +68,13 @@ internal class AddScheduleViewModel @Inject constructor(
     private fun onSaveClicked() {
         val state = screenState
 
-        if (!state.isButtonEnabled) return
+        if (!state.isButtonEnabled || state.startDate == null || state.endDate == null) return
 
         viewModelScope.launch {
             val result = addCustomScheduleUseCase(
                 state.name.trim(),
-                state.startDate!!,
-                state.endDate!!,
+                state.startDate,
+                state.endDate,
                 state.timetableType
             )
 

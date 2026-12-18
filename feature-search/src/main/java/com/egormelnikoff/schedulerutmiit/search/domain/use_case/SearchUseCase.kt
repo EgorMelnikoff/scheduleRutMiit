@@ -11,12 +11,12 @@ import javax.inject.Inject
 internal class SearchUseCase @Inject constructor(
     private val searchRepos: SearchRepos
 ) {
-    private var cachedGroups: List<Group>? = null
+    private var cachedGroups: List<Group> = listOf()
 
     suspend operator fun invoke(
         searchParams: Pair<String, SearchType>
     ): SearchResult = withContext(Dispatchers.IO) {
-        if (cachedGroups == null) {
+        if (cachedGroups.isEmpty()) {
             searchRepos.getGroupsV2().let { groups ->
                 cachedGroups = groups
             }
@@ -25,8 +25,8 @@ internal class SearchUseCase @Inject constructor(
         var groups: List<Group>? = null
         var people: List<PeopleItem>? = null
 
-        if ((searchParams.second == SearchType.ALL || searchParams.second == SearchType.GROUPS) && cachedGroups != null) {
-            groups = cachedGroups!!.filterByQuery(searchParams.first)
+        if ((searchParams.second == SearchType.ALL || searchParams.second == SearchType.GROUPS) && cachedGroups.isNotEmpty()) {
+            groups = cachedGroups.filterByQuery(searchParams.first)
 
         }
 
