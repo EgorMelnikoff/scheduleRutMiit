@@ -3,7 +3,6 @@ package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.common
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -12,6 +11,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
+import com.egormelnikoff.schedulerutmiit.core.ui.components.divider.AppDivider
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
@@ -54,11 +54,10 @@ internal fun PlanItemWidget(
                     title = stringResource(R.string.curriculum_plan_specialty),
                     subtitle = "${plan.kodSpec} ${plan.nameSpec}",
                 )
-                HorizontalDivider(
+                AppDivider(
                     modifier = Modifier.padding(
                         horizontal = AppTheme.paddings.padding12
                     ),
-                    color = AppTheme.colors.outline
                 )
             }
             plan.year?.let { year ->

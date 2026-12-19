@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRow
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRowStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -35,6 +36,7 @@ internal fun RecurrenceWidget(
             title = stringResource(R.string.schedule_repetition),
         ) {
             AppButtonRow(
+                style = AppButtonRowStyle.SECONDARY_CONTAINER,
                 selectedElement = currentInterval,
                 elements = (1..maxInterval).toList(),
                 onClick = { element ->

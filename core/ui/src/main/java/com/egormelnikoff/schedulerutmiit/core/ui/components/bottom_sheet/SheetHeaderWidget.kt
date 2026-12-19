@@ -1,7 +1,6 @@
-package com.egormelnikoff.schedulerutmiit.core.settings.ui.widget
+package com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,23 +16,25 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
 fun SheetHeaderWidget(
-    title: String,
+    title: String?,
     onDismiss: () -> Unit
 ) {
     Box(
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text(
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .padding(
-                    end = AppTheme.paddings.padding48
-                ),
-            text = title,
-            style = AppTheme.typography.titleLarge,
-            color = AppTheme.colors.onBackground,
-            maxLines = 2
-        )
+        title?.let {
+            Text(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .padding(
+                        end = AppTheme.paddings.padding48
+                    ),
+                text = title,
+                style = AppTheme.typography.titleLarge,
+                color = AppTheme.colors.onBackground,
+                maxLines = 2
+            )
+        }
 
         IconButton(
             modifier = Modifier
@@ -41,8 +42,8 @@ fun SheetHeaderWidget(
                 .align(Alignment.CenterEnd),
             onClick = onDismiss,
             colors = IconButtonDefaults.iconButtonColors().copy(
-                containerColor = AppTheme.colors.primaryContainer,
-                contentColor = AppTheme.colors.onPrimaryContainer
+                containerColor = AppTheme.colors.secondaryContainer,
+                contentColor = AppTheme.colors.onSecondaryContainer
             ),
         ) {
             Icon(

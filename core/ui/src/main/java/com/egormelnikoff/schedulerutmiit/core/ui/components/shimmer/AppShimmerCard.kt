@@ -25,7 +25,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 @Composable
 fun ShimmerBox(
     modifier: Modifier = Modifier,
-    color: Color = AppTheme.colors.primaryContainer,
+    color: Color = AppTheme.colors.secondaryContainer,
     shimmerWidth: Float = 1000f,
     content: @Composable (Brush) -> Unit
 ) {
@@ -45,9 +45,9 @@ fun ShimmerBox(
 
     val brush = Brush.linearGradient(
         colors = listOf(
+            color.copy(alpha = 0.9f),
             color.copy(alpha = 0.6f),
-            color.copy(alpha = 0.3f),
-            color.copy(alpha = 0.6f),
+            color.copy(alpha = 0.9f),
         ),
         start = Offset(translateAnim, 0f),
         end = Offset(translateAnim + shimmerWidth, shimmerWidth)

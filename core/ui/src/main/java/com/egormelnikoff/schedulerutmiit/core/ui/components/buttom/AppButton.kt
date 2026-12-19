@@ -34,7 +34,7 @@ fun AppButton(
         modifier = modifier,
         onClick = onClick,
         enabled = enabled,
-        border = if (!enabled) {
+        border = if (!enabled || buttonType == ButtonType.OUTLINED) {
             BorderStroke(
                 width = 1.dp,
                 color = AppTheme.colors.outline
@@ -57,7 +57,7 @@ fun AppButton(
             )
 
             ButtonType.ELEVATED -> ButtonColors(
-                containerColor = AppTheme.colors.primaryContainer,
+                containerColor = AppTheme.colors.secondaryContainer,
                 contentColor = AppTheme.colors.onBackground,
                 disabledContainerColor = AppTheme.colors.surface,
                 disabledContentColor = AppTheme.colors.outline

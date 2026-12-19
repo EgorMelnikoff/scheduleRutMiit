@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRow
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRowStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableType
@@ -18,6 +19,7 @@ internal fun AddScheduleTypeWidget(
     onAction: (AddScheduleAction) -> Unit
 ) {
     AppButtonRow(
+        style = AppButtonRowStyle.SECONDARY_CONTAINER,
         selectedElement = addScheduleState.timetableType.isPeriodic(),
         elements = listOf(true, false),
         onClick = { isPeriodic ->

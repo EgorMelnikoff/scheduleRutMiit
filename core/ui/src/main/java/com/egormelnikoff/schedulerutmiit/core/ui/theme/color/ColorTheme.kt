@@ -18,6 +18,8 @@ data class ColorTheme(
     val onFloor1: Color,
     val floor2: Color,
     val onFloor2: Color,
+    val floor3: Color,
+    val onFloor3: Color,
     val error: Color,
     val onError: Color,
     val warning: Color,
@@ -37,7 +39,8 @@ fun createLightColorTheme(
     primaryColor: Color,
     floor0Color: Color = Floor0Light,
     floor1Color: Color = Floor1Light,
-    floor2Color: Color = Floor2Light
+    floor2Color: Color = Floor2Light,
+    floor3Color: Color = Floor3Light
 ) = ColorTheme(
     primary = primaryColor,
     onPrimary = White,
@@ -47,6 +50,8 @@ fun createLightColorTheme(
     onFloor1 = Grey,
     floor2 = floor2Color,
     onFloor2 = Grey,
+    floor3 = floor3Color,
+    onFloor3 = Grey,
     error = Red,
     onError = White,
     warning = Yellow,
@@ -70,6 +75,8 @@ fun createDarkColorTheme(
     onFloor1 = LightGrey,
     floor2 = floor2Color,
     onFloor2 = LightGrey,
+    floor3 = Floor3Dark,
+    onFloor3 = LightGrey,
     error = Red,
     onError = White,
     warning = Yellow,

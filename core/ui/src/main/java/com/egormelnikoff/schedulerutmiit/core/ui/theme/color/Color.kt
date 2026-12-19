@@ -12,13 +12,15 @@ val Black = Color(0xFF000000)
 val Grey = Color(0xFF595959)
 val LightGrey = Color(0xFFc4c4c4)
 
-val Floor0Light = Color(0xFFf2f2f2)
+val Floor0Light = Color(0xFFededed)
 val Floor1Light = Color(0xFFffffff)
-val Floor2Light = Color(0xFFe8e8e8)
+val Floor2Light = Color(0xFFf0f0f0)
+val Floor3Light = Color(0xFFdedede)
 
 val Floor0Dark = Color(0xFF111111)
 val Floor1Dark = Color(0xFF212121)
 val Floor2Dark = Color(0xFF2e2e2e)
+val Floor3Dark = Color(0xFF242424)
 
 val Red = Color(0xFFcc584c)
 val Orange = Color(0xFFe78450)

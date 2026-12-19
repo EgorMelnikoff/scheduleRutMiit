@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.Theme
 import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRow
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRowStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 data class ThemeSelectorItemContent(
@@ -44,6 +45,7 @@ fun ThemeSelectorWidget(
     )
 
     AppButtonRow(
+        style = AppButtonRowStyle.PRIMARY_CONTAINER,
         selectedElement = currentTheme,
         elements = themes.entries.map { it.value.theme },
         onClick = { themeName ->

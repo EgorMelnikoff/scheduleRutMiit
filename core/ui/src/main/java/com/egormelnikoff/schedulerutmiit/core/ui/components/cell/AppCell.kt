@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
@@ -53,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter
+import com.egormelnikoff.schedulerutmiit.core.ui.components.divider.AppDivider
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 interface AppCellScope : RowScope
@@ -133,10 +133,7 @@ fun AppCell(
         bottom.invoke()
 
         if (showSeparator) {
-            HorizontalDivider(
-                thickness = 0.dp,
-                color = AppTheme.colors.outline
-            )
+            AppDivider()
         }
     }
 }

@@ -19,9 +19,13 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerWidth
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 
+enum class AppButtonRowStyle {
+    PRIMARY_CONTAINER, SECONDARY_CONTAINER
+}
 
 @Composable
 fun <T> AppButtonRow(
+    style: AppButtonRowStyle = AppButtonRowStyle.PRIMARY_CONTAINER,
     selectedElement: T,
     elements: List<T>,
     onClick: (T) -> Unit,
@@ -38,9 +42,12 @@ fun <T> AppButtonRow(
                         activeContainerColor = AppTheme.colors.primary,
                         activeBorderColor = Color.Transparent,
                         activeContentColor = AppTheme.colors.onPrimary,
-                        inactiveContainerColor = AppTheme.colors.primaryContainer,
+                        inactiveContainerColor = when(style){
+                            AppButtonRowStyle.SECONDARY_CONTAINER -> AppTheme.colors.secondaryContainer
+                            AppButtonRowStyle.PRIMARY_CONTAINER -> AppTheme.colors.primaryContainer
+                        },
                         inactiveBorderColor = Color.Transparent,
-                        inactiveContentColor = AppTheme.colors.onPrimaryContainer
+                        inactiveContentColor = AppTheme.colors.onSecondaryContainer
                     ),
                     border = BorderStroke(
                         width = 0.dp,

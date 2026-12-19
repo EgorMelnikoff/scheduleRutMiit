@@ -152,6 +152,8 @@ private fun ColorTheme.animateColors(): ColorTheme {
     val onFloor1 by animateColorAsState(onFloor1, animation)
     val floor2 by animateColorAsState(floor2, animation)
     val onFloor2 by animateColorAsState(onFloor2, animation)
+    val floor3 by animateColorAsState(floor3, animation)
+    val onFloor3 by animateColorAsState(onFloor3, animation)
     val error by animateColorAsState(error, animation)
     val onError by animateColorAsState(onError, animation)
     val warning by animateColorAsState(warning, animation)
@@ -169,6 +171,8 @@ private fun ColorTheme.animateColors(): ColorTheme {
         onFloor1 = onFloor1,
         floor2 = floor2,
         onFloor2 = onFloor2,
+        floor3 = floor3,
+        onFloor3 = onFloor3,
         error = error,
         onError = onError,
         warning = warning,
@@ -203,6 +207,9 @@ private fun ColorTheme.toColorScheme(isDarkTheme: Boolean): ColorScheme {
 
         primaryContainer = floor2,
         onPrimaryContainer = onFloor2,
+
+        secondaryContainer = floor3,
+        onSecondaryContainer = onFloor3,
 
         outline = outline,
 

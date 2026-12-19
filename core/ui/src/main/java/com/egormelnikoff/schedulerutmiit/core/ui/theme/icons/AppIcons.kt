@@ -63,6 +63,8 @@ class AppIcons internal constructor() {
         @Composable get() = ImageVector.vectorResource(R.drawable.moon)
     val moreVert: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.more_vert)
+    val moreHoriz: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.more_horiz)
     val news: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.news)
     val one: ImageVector

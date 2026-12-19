@@ -56,11 +56,7 @@ fun ErrorScreen(
                     textAlign = TextAlign.Center
                 )
             }
-        }
 
-        Box(
-            modifier = Modifier.align(Alignment.BottomCenter)
-        ) {
             button?.invoke()
         }
     }
