@@ -4,17 +4,17 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.Even
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.EventExtraDataEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.GroupEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.LecturerEntity
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.RecurrenceEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.RoomEntity
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.ScheduleEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.TimetableEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.EventExtraDataImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.EventImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.GroupImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.LecturerImport
-import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.ScheduleImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.RecurrenceImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.RoomImport
+import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.ScheduleImport
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.export.model.TimetableImport
 
 internal fun ScheduleEntity.toImport() = ScheduleImport(

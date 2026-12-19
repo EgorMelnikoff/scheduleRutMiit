@@ -12,7 +12,6 @@ internal sealed interface ScheduleAction {
     ) : ScheduleAction
 
     data object OnTitleClicked : ScheduleAction
-    data object OnDismissSchedulesSheet : ScheduleAction
     data class OnChangeSchedule(
         val id: Long
     ) : ScheduleAction

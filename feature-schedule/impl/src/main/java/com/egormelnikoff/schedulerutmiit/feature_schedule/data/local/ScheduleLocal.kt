@@ -45,6 +45,12 @@ internal class ScheduleLocal @Inject constructor(
         }
     }
 
+    fun observeAlWithTimetables(): Flow<List<ScheduleWithTimetables>> {
+        return scheduleDao.observeAlWithTimetables().map { entities ->
+            entities.map { it.toDomain() }
+        }
+    }
+
     fun observeById(scheduleId: Long) =
         scheduleDao.observeById(scheduleId).map { it?.toDomain() }
 

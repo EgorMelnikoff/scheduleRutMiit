@@ -5,8 +5,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.mapper.toDo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.mapper.toEntity
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.EventExtraData
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 import javax.inject.Inject
 

@@ -36,12 +36,6 @@ internal fun ScheduleScreenWidget(
         onAction(ScheduleAction.OnImportData(uri))
     }
 
-    val exportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("application/json")
-    ) { uri ->
-        uri?.let { onAction(ScheduleAction.OnExportData(it)) }
-    }
-
     val scheduleListState = rememberLazyListState()
     val scheduleCalendarState = rememberScheduleCalendarState(state.timetableVo?.calendarData)
 
@@ -155,17 +149,6 @@ internal fun ScheduleScreenWidget(
                 )
             }
         }
-    }
-
-    if (state.schedulesSheet) {
-        SchedulesSheetWidget(
-            schedules = state.schedules,
-            currentScheduleId = state.schedule?.id,
-            onAction = onAction,
-            onExportClick = {
-                exportLauncher.launch("backup")
-            }
-        )
     }
 
     if (state.importSheet) {

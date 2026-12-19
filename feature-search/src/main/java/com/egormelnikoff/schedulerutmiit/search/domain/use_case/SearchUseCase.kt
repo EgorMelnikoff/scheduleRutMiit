@@ -11,6 +11,7 @@ import javax.inject.Inject
 internal class SearchUseCase @Inject constructor(
     private val searchRepos: SearchRepos
 ) {
+    // Унести в SearchRamCache
     private var cachedGroups: List<Group> = listOf()
 
     suspend operator fun invoke(

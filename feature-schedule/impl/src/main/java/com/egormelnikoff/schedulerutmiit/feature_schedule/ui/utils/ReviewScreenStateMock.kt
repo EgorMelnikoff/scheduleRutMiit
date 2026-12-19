@@ -12,11 +12,4 @@ internal val reviewStateMock = ReviewState(
     summaryState = SummaryState(
         date
     ),
-    schedules = listOf(
-        scheduleMock,
-        scheduleMock.copy(
-            shortName = "УВВ-411",
-            fullName = "УВВ-411"
-        )
-    )
 )

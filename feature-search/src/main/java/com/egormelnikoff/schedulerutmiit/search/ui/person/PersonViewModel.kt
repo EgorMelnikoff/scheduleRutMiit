@@ -40,7 +40,6 @@ internal class PersonViewModel @AssistedInject constructor(
             is PersonAction.OnBack -> onBackClicked()
             is PersonAction.OnP2R -> onP2R()
             is PersonAction.OnScheduleClicked -> onScheduleClicked(personId)
-            is PersonAction.OnLinkClicked -> {}
         }
     }
 

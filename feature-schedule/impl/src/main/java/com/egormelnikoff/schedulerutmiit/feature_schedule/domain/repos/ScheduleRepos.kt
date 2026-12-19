@@ -34,6 +34,7 @@ internal interface ScheduleRepos {
     suspend fun save(scheduleWithTimetables: ScheduleWithTimetables): Pair<Long, Boolean>
     suspend fun delete(scheduleId: Long)
     fun observeAll(): Flow<List<Schedule>>
+    fun observeAlWithTimetables(): Flow<List<ScheduleWithTimetables>>
     suspend fun getAll(): List<Schedule>
     suspend fun setDefault(scheduleId: Long)
     suspend fun updateName(

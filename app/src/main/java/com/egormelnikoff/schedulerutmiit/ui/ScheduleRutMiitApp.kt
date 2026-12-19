@@ -35,6 +35,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.Hidde
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.rename_schedule.RenameScheduleScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.ReviewScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScreenSchedule
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.ScheduleListScreen
 import com.egormelnikoff.schedulerutmiit.news.ui.detail.NewsScreen
 import com.egormelnikoff.schedulerutmiit.news.ui.list.NewsScreen
 import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchScreen
@@ -204,6 +205,10 @@ fun RootHost(
 
             entry<Route.Dialog.TaskList> {
                 TasksScreen()
+            }
+
+            entry<Route.Dialog.ScheduleList> {
+                ScheduleListScreen()
             }
 
             entry<Route.Dialog.EventDetail> { screen ->

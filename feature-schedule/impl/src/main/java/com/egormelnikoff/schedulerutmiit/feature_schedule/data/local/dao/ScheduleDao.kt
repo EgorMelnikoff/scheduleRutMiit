@@ -27,6 +27,9 @@ internal interface ScheduleDao {
     @Query("SELECT * FROM NamedSchedules")
     fun observeAll(): Flow<List<ScheduleEntity>>
 
+    @Query("SELECT * FROM NamedSchedules")
+    fun observeAlWithTimetables(): Flow<List<ScheduleWithTimetablesRelation>>
+
     @Transaction
     @Query("SELECT * FROM NamedSchedules WHERE NamedScheduleId = :scheduleId")
     fun observeById(scheduleId: Long): Flow<ScheduleWithTimetablesRelation?>

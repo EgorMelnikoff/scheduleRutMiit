@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="search_academic_degree">Ученая степень</string>
+    <string name="search_academic_rank">Ученое звание</string>
     <string name="search_all">Все</string>
+    <string name="search_disciplines">Преподаваемые дисциплины</string>
     <string name="search_enter_your_query">Введите свой запрос</string>
     <string name="search_for_example">Например</string>
     <string name="search_groups">Группы</string>
     <string name="search_nothing_found">Ничего не найдено</string>
+    <string name="search_on_site">На сайт</string>
     <string name="search_or">или</string>
     <string name="search_people">Преподаватели</string>
+    <string name="search_person">Преподаватель</string>
+    <string name="search_schedule">Расписание</string>
+    <string name="search_specialty_experience">Опыт по специальности</string>
     <string name="search_title">Поиск расписаний</string>
+    <string name="search_work_experience">Опыт работы</string>
 </resources>

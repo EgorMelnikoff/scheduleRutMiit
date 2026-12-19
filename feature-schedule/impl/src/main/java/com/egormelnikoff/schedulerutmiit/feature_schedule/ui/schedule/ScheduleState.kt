@@ -29,7 +29,6 @@ internal data class ScheduleState(
     val scheduleView: ScheduleView = ScheduleView.CALENDAR,
     val eventsCountView: EventsCountView = EventsCountView.DETAILS,
 
-    val schedulesSheet: Boolean = false,
     val scheduleSheet: Boolean = false,
     val importSheet: Boolean = false,
     val returnScheduleSheet: Boolean = false

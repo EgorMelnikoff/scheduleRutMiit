@@ -11,8 +11,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Room
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableType
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import org.jsoup.Jsoup
 import org.jsoup.parser.Parser
 import java.time.LocalDate

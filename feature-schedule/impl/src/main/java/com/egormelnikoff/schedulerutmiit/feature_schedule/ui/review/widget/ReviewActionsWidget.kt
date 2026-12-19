@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
+import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppGridIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppRowIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -34,58 +35,91 @@ internal fun LazyListScope.reviewActionsWidget(
                     onChangeTopBarVisibility(y)
                 }
         ) {
+            AppGridIslands(
+                title = stringResource(R.string.schedule_title_list),
+                items = listOf(
+                    listOf(
+                        {
+                            AppCell(
+                                contentPadding = PaddingValues(
+                                    AppTheme.paddings.padding16
+                                ),
+                                start = {
+                                    Icon(
+                                        icon = AppTheme.icons.search,
+                                        iconSize = 20.dp,
+                                        iconColor = AppTheme.colors.onSurface
+                                    )
+                                },
+                                center = {
+                                    TextBlock(
+                                        text = stringResource(R.string.schedule_find_short),
+                                        typography = AppTheme.typography.titleSmall,
+                                    )
+                                },
+                                showChevron = false,
+                                onClick = {
+                                    onAction(ReviewAction.OnFindScheduleClicked)
+                                }
+                            )
+                        },
+                        {
+                            AppCell(
+                                contentPadding = PaddingValues(
+                                    AppTheme.paddings.padding16
+                                ),
+                                start = {
+                                    Icon(
+                                        icon = AppTheme.icons.add,
+                                        iconSize = 20.dp,
+                                        iconColor = AppTheme.colors.onSurface
+                                    )
+                                },
+                                center = {
+                                    TextBlock(
+                                        text = stringResource(R.string.schedule_create),
+                                        typography = AppTheme.typography.titleSmall,
+                                    )
+                                },
+                                showChevron = false,
+                                onClick = {
+                                    onAction(ReviewAction.OnCreateScheduleClicked)
+                                }
+                            )
+                        }
+                    ),
+                    listOf {
+                        AppCell(
+                            contentPadding = PaddingValues(
+                                AppTheme.paddings.padding16
+                            ),
+                            start = {
+                                Icon(
+                                    icon = AppTheme.icons.list,
+                                    iconSize = 20.dp,
+                                    iconColor = AppTheme.colors.onSurface
+                                )
+                            },
+                            center = {
+                                TextBlock(
+                                    text = stringResource(R.string.schedule_saved),
+                                    typography = AppTheme.typography.titleSmall,
+                                )
+                            },
+                            showChevron = false,
+                            onClick = {
+                                onAction(ReviewAction.OnSavedSchedulesClicked)
+                            }
+                        )
+                    }
+                )
+            )
             AppRowIslands(
                 items = listOf(
                     {
-                        AppCell(
-                            contentPadding = PaddingValues(
-                                AppTheme.paddings.padding16
-                            ),
-                            start = {
-                                Icon(
-                                    icon = AppTheme.icons.search,
-                                    iconSize = 20.dp,
-                                    iconColor = AppTheme.colors.onSurface
-                                )
-                            },
-                            center = {
-                                TextBlock(
-                                    text = "${stringResource(R.string.schedule_find)} ${stringResource(R.string.schedule_title).replaceFirstChar { it.lowercase() }}",
-                                    typography = AppTheme.typography.titleSmall,
-                                )
-                            },
-                            showChevron = false,
-                            onClick = {
-                                onAction(ReviewAction.OnFindScheduleClicked)
-                            }
-                        )
+
                     }, {
-                        AppCell(
-                            contentPadding = PaddingValues(
-                                AppTheme.paddings.padding16
-                            ),
-                            start = {
-                                Icon(
-                                    icon = AppTheme.icons.add,
-                                    iconSize = 20.dp,
-                                    iconColor = AppTheme.colors.onSurface
-                                )
-                            },
-                            center = {
-                                TextBlock(
-                                    text = "${stringResource(R.string.schedule_create)} ${
-                                        stringResource(
-                                            R.string.schedule_title
-                                        ).replaceFirstChar { it.lowercase() }
-                                    }",
-                                    typography = AppTheme.typography.titleSmall,
-                                )
-                            },
-                            showChevron = false,
-                            onClick = {
-                                onAction(ReviewAction.OnCreateScheduleClicked)
-                            }
-                        )
+
                     }
                 ),
             )

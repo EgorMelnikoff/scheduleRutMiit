@@ -23,16 +23,15 @@ internal fun PersonScreenWidget(
             )
         },
         footer = {
-            if (state.mode is PersonUiState.Mode.Content && state.url.isNotEmpty()) {
+            if (state.mode is PersonUiState.Mode.Content && state.url.isNotEmpty() && state.isProf) {
                 PersonFooterWidget(
-                    profileUrl = state.url,
-                    isProf = state.isProf,
                     onAction = onAction
                 )
             }
         },
         header = {
             PersonHeaderWidget(
+                profileUrl = state.url,
                 onAction = onAction
             )
         }

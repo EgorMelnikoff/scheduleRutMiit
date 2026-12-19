@@ -26,7 +26,6 @@ internal data class ScheduleUiState(
     val scheduleView: ScheduleView,
     val eventsCountView: EventsCountView,
 
-    val schedulesSheet: Boolean,
     val scheduleSheet: Boolean,
     val importSheet: Boolean,
     val returnScheduleSheet: Boolean,

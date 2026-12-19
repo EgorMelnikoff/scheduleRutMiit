@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="schedule_add_class">Добавить пару</string>
+    <string name="schedule_already_selected">Расписание уже выбрано</string>
     <string name="schedule_back">Назад</string>
     <string name="schedule_class">Пара</string>
     <string name="schedule_class_name">Название</string>
@@ -39,7 +40,10 @@
     <string name="schedule_every_week">Каждую неделю</string>
     <string name="schedule_exit">Выход</string>
     <string name="schedule_exit_message">Это очистит все поля, вы действительно хотите продолжить?</string>
-    <string name="schedule_find">Найти</string>
+    <string name="schedule_find">Найти расписание</string>
+    <string name="schedule_find_short">Найти</string>
+    <string name="schedule_saved">Сохранённые</string>
+    <string name="schedule_title_list">Расписания</string>
     <string name="schedule_full_name_of_lecturer">ФИО преподавателя</string>
     <string name="schedule_good_afternoon">Добрый день</string>
     <string name="schedule_good_evening">Добрый вечер</string>
@@ -50,7 +54,8 @@
     <string name="schedule_hidden_events">Скрытые пары</string>
     <string name="schedule_hide">Скрыть</string>
     <string name="schedule_hide_event">Скрыть пару</string>
-    <string name="schedule_import">Импорт</string>
+    <string name="schedule_import">Импортировать</string>
+    <string name="schedule_export">Экспортировать</string>
     <string name="schedule_import_message">Будьте внимательны, это очистит текущее состояние</string>
     <string name="schedule_impossible_restore_eventextra">Восстановить комментари и теги к парам будет невозможно</string>
     <string name="schedule_is_not_saved">Расписание не сохранено</string>
@@ -62,6 +67,7 @@
     <string name="schedule_no_classes">Занятий больше не планируется</string>
     <string name="schedule_no_events">Пар нет</string>
     <string name="schedule_no_saved_schedule">Отсутствует сохраненное расписание</string>
+    <string name="schedule_no_timetables">Расписаний нет</string>
     <string name="schedule_not_specified">Не указан</string>
     <string name="schedule_once_week">Раз в %1$d недели</string>
     <string name="schedule_open">Открыть</string>

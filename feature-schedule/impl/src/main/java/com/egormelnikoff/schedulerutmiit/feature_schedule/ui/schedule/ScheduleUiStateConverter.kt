@@ -9,8 +9,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.f
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.EventExtraData
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
@@ -51,7 +51,6 @@ internal class ScheduleUiStateConverter @Inject constructor() {
             eventView = state.eventView,
             scheduleView = state.scheduleView,
             eventsCountView = state.eventsCountView,
-            schedulesSheet = state.schedulesSheet,
             scheduleSheet = state.scheduleSheet,
             importSheet = state.importSheet,
             returnScheduleSheet = state.returnScheduleSheet

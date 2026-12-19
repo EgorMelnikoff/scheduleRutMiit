@@ -12,18 +12,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.AppSettings
-import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldPaddingSide
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.isDarkTheme
-import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.ReviewAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.ReviewState
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.reviewStateMock
@@ -84,44 +81,11 @@ internal fun ReviewScreenWidget(
                     onAction = onAction
                 )
             }
-            if (reviewState.schedules.isNotEmpty()) {
-                reviewSchedulesWidget(
-                    reviewState = reviewState,
-                    onAction = onAction
-                )
-            }
             reviewServicesWidget(
                 reviewState = reviewState,
                 onAction = onAction
             )
         }
-    }
-
-    reviewState.scheduleSheet?.let {
-        ReviewScheduleSheet(
-            schedule = it,
-            onAction = onAction
-        )
-    }
-
-    reviewState.scheduleDeleteSheet?.let {
-        AppAlertBottomSheet(
-            dialogTitle = "${stringResource(R.string.schedule_delete_schedule)}?",
-            dialogText = stringResource(R.string.schedule_impossible_restore_eventextra),
-            onDismissRequest = {
-                onAction(
-                    ReviewAction.OnShowDeleteScheduleSheet(null)
-                )
-            },
-            onConfirmation = {
-                onAction(
-                    ReviewAction.OnDeleteSchedule(
-                        id = it.id,
-                        isDefault = it.isDefault
-                    )
-                )
-            }
-        )
     }
 }
 

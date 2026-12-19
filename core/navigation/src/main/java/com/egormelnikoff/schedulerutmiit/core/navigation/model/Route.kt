@@ -18,6 +18,8 @@ sealed interface Route : NavKey {
 
         data object Settings : Dialog
 
+        data object ScheduleList : Dialog
+
         data class EventDetail(
             val eventId: Long,
             val date: LocalDate?

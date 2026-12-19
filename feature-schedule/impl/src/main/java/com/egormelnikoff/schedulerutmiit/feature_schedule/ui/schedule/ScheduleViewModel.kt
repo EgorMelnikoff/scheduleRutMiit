@@ -121,25 +121,13 @@ internal class ScheduleViewModel @Inject constructor(
             ScheduleAction.OnP2R -> onP2R()
             is ScheduleAction.OnViewClicked -> onViewClicked(action.view)
 
-            ScheduleAction.OnTitleClicked -> updateState {
-                copy(
-                    schedulesSheet = true,
-                    scheduleSheet = false,
-                    importSheet = false,
-                    returnScheduleSheet = false
-                )
-            }
-
-            ScheduleAction.OnDismissSchedulesSheet -> updateState {
-                copy(schedulesSheet = false)
-            }
+            ScheduleAction.OnTitleClicked -> onScheduleTitleClicked()
 
             is ScheduleAction.OnChangeSchedule -> onSetSchedule(action.id)
 
             ScheduleAction.OnMenuVertClicked -> updateState {
                 copy(
                     scheduleSheet = true,
-                    schedulesSheet = false,
                     importSheet = false,
                     returnScheduleSheet = false
                 )
@@ -161,7 +149,6 @@ internal class ScheduleViewModel @Inject constructor(
             ScheduleAction.OnImportClicked -> updateState {
                 copy(
                     importSheet = true,
-                    schedulesSheet = false,
                     scheduleSheet = false,
                     returnScheduleSheet = false
                 )
@@ -177,7 +164,6 @@ internal class ScheduleViewModel @Inject constructor(
             ScheduleAction.OnReturnToDefaultClicked -> updateState {
                 copy(
                     returnScheduleSheet = true,
-                    schedulesSheet = false,
                     scheduleSheet = false,
                     importSheet = false
                 )
@@ -377,6 +363,10 @@ internal class ScheduleViewModel @Inject constructor(
         }
 
         fetchScheduleJob = fetchJob
+    }
+
+    private fun onScheduleTitleClicked() {
+        appRouter.navigateTo(Route.Dialog.ScheduleList)
     }
 
     private fun onSetSchedule(

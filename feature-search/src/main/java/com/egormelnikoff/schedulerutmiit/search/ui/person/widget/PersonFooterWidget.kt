@@ -7,19 +7,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.ButtonType
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.search.R
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonAction
 
 @Composable
 internal fun PersonFooterWidget(
-    profileUrl: String,
-    isProf: Boolean,
     onAction: (PersonAction) -> Unit
 ) {
-    val uriHandler = LocalUriHandler.current
-
     Column(
         modifier = Modifier.padding(
             horizontal = AppTheme.paddings.padding16
@@ -28,23 +26,12 @@ internal fun PersonFooterWidget(
             AppTheme.paddings.padding2
         )
     ) {
-        if (isProf) {
-            AppButton(
-                modifier = Modifier.fillMaxWidth(),
-                buttonType = ButtonType.FILLED,
-                buttonTitle = "Расписание",
-                onClick = {
-                    onAction(PersonAction.OnScheduleClicked)
-                }
-            )
-        }
-
         AppButton(
             modifier = Modifier.fillMaxWidth(),
-            buttonTitle = "На сайт",
-            buttonType = ButtonType.ELEVATED,
+            buttonType = ButtonType.FILLED,
+            buttonTitle = stringResource(R.string.search_schedule),
             onClick = {
-                uriHandler.openUri(profileUrl)
+                onAction(PersonAction.OnScheduleClicked)
             }
         )
     }

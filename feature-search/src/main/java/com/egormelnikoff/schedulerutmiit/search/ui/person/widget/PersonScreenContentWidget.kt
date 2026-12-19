@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
@@ -23,6 +24,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIsla
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.search.R
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonUiState
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.AboutVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PositionListVo
@@ -72,7 +74,7 @@ internal fun PersonScreenContentWidget(
         if (!state.disciplines.isNullOrEmpty()) {
             item {
                 PersonListDataWidget(
-                    title = "Преподаваемые дисциплины",
+                    title = stringResource(R.string.search_disciplines),
                     items = state.disciplines
                 )
             }
@@ -207,7 +209,7 @@ internal fun PersonPracticeWidget(
                         CenterContent(
                             title = {
                                 TextBlock(
-                                    text = "Опыт работы",
+                                    text = stringResource(R.string.search_work_experience),
                                     maxLines = 1,
                                     typography = AppTheme.typography.bodyMedium,
                                     color = AppTheme.colors.onPrimaryContainer,
@@ -232,7 +234,7 @@ internal fun PersonPracticeWidget(
                         CenterContent(
                             title = {
                                 TextBlock(
-                                    text = "Опыт по специальности",
+                                    text = stringResource(R.string.search_specialty_experience),
                                     maxLines = 1,
                                     typography = AppTheme.typography.bodyMedium,
                                     color = AppTheme.colors.onPrimaryContainer,
@@ -294,7 +296,7 @@ internal fun PersonScienceWidget(
                         CenterContent(
                             title = {
                                 TextBlock(
-                                    text = "Ученое звание",
+                                    text = stringResource(R.string.search_academic_rank),
                                     maxLines = 1,
                                     typography = AppTheme.typography.bodyMedium,
                                     color = AppTheme.colors.onPrimaryContainer,
@@ -319,7 +321,7 @@ internal fun PersonScienceWidget(
                         CenterContent(
                             title = {
                                 TextBlock(
-                                    text = "Ученое звание",
+                                    text = stringResource(R.string.search_academic_degree),
                                     maxLines = 1,
                                     typography = AppTheme.typography.bodyMedium,
                                     color = AppTheme.colors.onBackground,

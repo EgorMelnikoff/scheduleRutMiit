@@ -54,7 +54,8 @@ internal fun SearchContentWidget(
                 ) {
                     AppCell(
                         contentPadding = PaddingValues(
-                            AppTheme.paddings.padding8
+                            horizontal = AppTheme.paddings.padding8,
+                            vertical = AppTheme.paddings.padding12
                         ),
                         center = {
                             TextBlock(

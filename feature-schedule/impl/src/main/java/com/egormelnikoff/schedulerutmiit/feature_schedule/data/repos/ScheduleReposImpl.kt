@@ -121,6 +121,9 @@ internal class ScheduleReposImpl @Inject constructor(
 
     override fun observeAll() = scheduleLocal.observeAll()
 
+    override fun observeAlWithTimetables(): Flow<List<ScheduleWithTimetables>> {
+        return scheduleLocal.observeAlWithTimetables()
+    }
     override suspend fun getAll(): List<Schedule> {
         return scheduleLocal.getAll()
     }

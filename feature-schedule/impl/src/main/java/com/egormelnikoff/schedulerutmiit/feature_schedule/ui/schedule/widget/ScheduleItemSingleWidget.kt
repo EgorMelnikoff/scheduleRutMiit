@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
@@ -28,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventView
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
+import com.egormelnikoff.schedulerutmiit.core.ui.components.divider.AppDivider
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.getColorByIndex
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
@@ -102,7 +102,10 @@ internal fun ScheduleItemSingleWidget(
             if (eventView.groupsVisible && !event.groups.isNullOrEmpty()) {
                 FlowRow(
                     itemVerticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding6, Alignment.Start),
+                    horizontalArrangement = Arrangement.spacedBy(
+                        AppTheme.paddings.padding6,
+                        Alignment.Start
+                    ),
                     verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding4)
                 ) {
                     Icon(
@@ -127,7 +130,10 @@ internal fun ScheduleItemSingleWidget(
             if (eventView.roomsVisible && !event.rooms.isNullOrEmpty()) {
                 FlowRow(
                     itemVerticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding6, Alignment.Start),
+                    horizontalArrangement = Arrangement.spacedBy(
+                        AppTheme.paddings.padding6,
+                        Alignment.Start
+                    ),
                     verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding4)
                 ) {
                     Icon(
@@ -152,7 +158,10 @@ internal fun ScheduleItemSingleWidget(
             if (eventView.lecturersVisible && !event.lecturers.isNullOrEmpty()) {
                 FlowRow(
                     itemVerticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding6, Alignment.Start),
+                    horizontalArrangement = Arrangement.spacedBy(
+                        AppTheme.paddings.padding6,
+                        Alignment.Start
+                    ),
                     verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding4)
                 ) {
                     Icon(
@@ -175,10 +184,10 @@ internal fun ScheduleItemSingleWidget(
             }
 
             if (eventView.commentVisible && event.comment.isNotBlank()) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = AppTheme.paddings.padding4),
-                    color = AppTheme.colors.outline,
-                    thickness = 0.5.dp
+                AppDivider(
+                    modifier = Modifier.padding(
+                        vertical = AppTheme.paddings.padding4
+                    ),
                 )
                 Text(
                     text = event.comment,
