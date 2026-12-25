@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -22,6 +23,7 @@ enum class AppBadgeStyle {
 
 @Composable
 fun AppBadge(
+    icon: ImageVector? = null,
     title: String,
     style: AppBadgeStyle = AppBadgeStyle.NEUTRAL,
     showChevron: Boolean = true,
@@ -53,7 +55,11 @@ fun AppBadge(
             }
             .background(backgroundColor)
             .padding(
-                start = AppTheme.paddings.padding8,
+                start = if (icon != null) {
+                    AppTheme.paddings.padding4
+                } else {
+                    AppTheme.paddings.padding8
+                },
                 end = if (showChevron && onClick != null) {
                     AppTheme.paddings.padding4
                 } else {
@@ -65,6 +71,14 @@ fun AppBadge(
         horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding2),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        if (icon != null) {
+            Icon(
+                modifier = Modifier.size(16.dp),
+                imageVector = icon,
+                contentDescription = title,
+                tint = contentColor,
+            )
+        }
         Text(
             text = title,
             style = AppTheme.typography.titleSmall,

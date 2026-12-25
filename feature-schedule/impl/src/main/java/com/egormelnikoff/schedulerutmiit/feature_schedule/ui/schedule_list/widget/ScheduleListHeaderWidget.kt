@@ -49,7 +49,7 @@ internal fun ScheduleListHeaderWidget(
                 AppCell(
                     contentPadding = PaddingValues(
                         start = AppTheme.paddings.padding16,
-                        end = AppTheme.paddings.padding8,
+                        end = AppTheme.paddings.padding4,
                         top = AppTheme.paddings.padding6,
                         bottom = AppTheme.paddings.padding6
                     ),

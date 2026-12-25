@@ -20,10 +20,6 @@ internal fun MenuTopBarWidget(
     AppCenteredTopBar(
         titleText = state.titleText?.resolve(),
         subtitleText = state.subtitleText?.resolve(),
-       // backgroundColor = AppTheme.colors.surface,
-        onTitleClick = {
-            onAction(MenuAction.OnSavedSchedulesClicked)
-        },
         end = {
             IconButton(
                 onClick = {

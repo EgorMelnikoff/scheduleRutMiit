@@ -47,5 +47,6 @@
     <string name="settings_theme">Theme</string>
     <string name="settings_title">Settings</string>
     <string name="settings_use_amoled">Use AMOLED</string>
-    <string name="settings_use_image">Use image</string>
+    <string name="settings_use_image">Time of day in the menu</string>
+    <string name="settings_use_image_subtitle">Display a dynamic widget in the menu</string>
 </resources>

@@ -43,5 +43,6 @@
     <string name="settings_theme">Тема</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_use_amoled">Использовать AMOLED</string>
-    <string name="settings_use_image">Использовать изображение</string>
+    <string name="settings_use_image">Время дня в меню</string>
+    <string name="settings_use_image_subtitle">Отображать динамичный виджет в меню</string>
 </resources>

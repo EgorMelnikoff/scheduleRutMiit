@@ -23,6 +23,8 @@ internal object ScheduleListMock {
                 isDefault = true
             )
         ),
+        type = UiText.Simple("Распиание преподавателя"),
+        isDefault = true,
         isSelected = true
     )
 }

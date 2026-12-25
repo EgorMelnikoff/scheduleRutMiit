@@ -53,6 +53,9 @@
     <string name="schedule_good_morning">Good morning</string>
     <string name="schedule_good_night">Good night</string>
     <string name="schedule_group_number">Group number</string>
+    <string name="schedule_group">Group schedule</string>
+    <string name="schedule_lecturer">Lecturer schedule</string>
+    <string name="schedule_custom">Custom schedule</string>
     <string name="schedule_groups">Groups</string>
     <string name="schedule_hidden_events">Hidden events</string>
     <string name="schedule_hide">Hide</string>

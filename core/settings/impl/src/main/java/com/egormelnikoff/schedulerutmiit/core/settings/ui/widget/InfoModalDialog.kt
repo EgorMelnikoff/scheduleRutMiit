@@ -145,8 +145,8 @@ fun InfoModalDialog(
                 modifier = Modifier.size(40.dp),
                 onClick = onDismiss,
                 colors = IconButtonDefaults.iconButtonColors().copy(
-                    containerColor = AppTheme.colors.primaryContainer,
-                    contentColor = AppTheme.colors.onPrimaryContainer
+                    containerColor = AppTheme.colors.secondaryContainer,
+                    contentColor = AppTheme.colors.onSecondaryContainer
                 ),
             ) {
                 Icon(

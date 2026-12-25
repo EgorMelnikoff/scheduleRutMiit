@@ -4,6 +4,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.d
 import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.dayMonthYearFormatter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
+import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.model.ScheduleItemVo
@@ -15,7 +16,10 @@ internal class ScheduleListConverter @Inject constructor() {
     fun toUiState(state: ScheduleListState): ScheduleListUiState {
         return ScheduleListUiState(
             schedules = state.items.map {
-                it.toVo(state.selectedScheduleId)
+                it.toVo(
+                    defaultScheduleId = state.defaultScheduleId,
+                    selectedScheduleId = state.selectedScheduleId
+                )
             },
             isMoreSheetVisible = state.isMoreSheetVisible,
             isImportSheetVisible = state.isImportSheetVisible,
@@ -25,7 +29,10 @@ internal class ScheduleListConverter @Inject constructor() {
         )
     }
 
-    private fun ScheduleWithTimetables.toVo(selectedScheduleId: Long?): ScheduleItemVo {
+    private fun ScheduleWithTimetables.toVo(
+        defaultScheduleId: Long?,
+        selectedScheduleId: Long?
+    ): ScheduleItemVo {
         return ScheduleItemVo(
             id = this.schedule.id,
             name = this.schedule.shortName,
@@ -40,6 +47,13 @@ internal class ScheduleListConverter @Inject constructor() {
                     )
                 )
             ),
+            type = when(this.schedule.type) {
+                ScheduleType.GROUP -> UiText.Resource(R.string.schedule_group)
+                ScheduleType.PERSON -> UiText.Resource(R.string.schedule_lecturer)
+                ScheduleType.MY -> UiText.Resource(R.string.schedule_custom)
+                else -> null
+            },
+            isDefault =  this.schedule.id == defaultScheduleId,
             isSelected = this.schedule.id == selectedScheduleId,
             timetables = this.timetablesWithEvents.map { it.toVo() }
         )

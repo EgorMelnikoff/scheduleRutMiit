@@ -8,6 +8,8 @@ internal data class ScheduleItemVo(
     val id: Long,
     val name: String,
     val description: UiText?,
+    val type: UiText?,
+    val isDefault: Boolean,
     val isSelected: Boolean,
     val timetables: List<TimetableItemVo>
 )

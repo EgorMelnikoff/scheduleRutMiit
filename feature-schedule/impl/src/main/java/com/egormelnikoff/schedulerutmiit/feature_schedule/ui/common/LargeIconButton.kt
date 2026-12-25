@@ -15,7 +15,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 internal fun LargeIconButton(
     onClick: () -> Unit,
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors().copy(
-        containerColor = AppTheme.colors.primaryContainer,
+        containerColor = AppTheme.colors.secondaryContainer,
         contentColor = AppTheme.colors.onBackground
     ),
     icon: ImageVector,

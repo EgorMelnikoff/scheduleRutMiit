@@ -51,6 +51,9 @@
     <string name="schedule_good_morning">Доброе утро</string>
     <string name="schedule_good_night">Доброй ночи</string>
     <string name="schedule_group_number">Номер группы</string>
+    <string name="schedule_group">Расписание группы</string>
+    <string name="schedule_lecturer">Расписание преподавателя</string>
+    <string name="schedule_custom">Настраиваемое расписание</string>
     <string name="schedule_groups">Группы</string>
     <string name="schedule_hidden_events">Скрытые пары</string>
     <string name="schedule_hidden_events_message">Будьте внимательны, скрытые пары не отображаются в расписании и виджете</string>

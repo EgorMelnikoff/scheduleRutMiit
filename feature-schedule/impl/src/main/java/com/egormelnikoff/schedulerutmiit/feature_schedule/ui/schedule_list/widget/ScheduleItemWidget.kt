@@ -1,8 +1,10 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.widget
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -14,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
+import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppBadge
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
@@ -91,6 +94,29 @@ internal fun ScheduleItemWidget(
                     horizontal = AppTheme.paddings.padding16
                 )
             )
+            Row(
+                modifier = Modifier.padding(
+                    start = AppTheme.paddings.padding16,
+                    end = AppTheme.paddings.padding16,
+                    bottom = AppTheme.paddings.padding12
+                ),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
+            ) {
+                if (schedule.isDefault) {
+                    AppBadge(
+                        icon = AppTheme.icons.starFill,
+                        title = stringResource(R.string.schedule_default)
+                    )
+                }
+
+                if (schedule.type != null) {
+                    AppBadge(
+                        title = schedule.type.resolve()
+                    )
+                }
+
+            }
+
             SpacerHeight(AppTheme.paddings.padding4)
             Box(
                 modifier = Modifier.padding(

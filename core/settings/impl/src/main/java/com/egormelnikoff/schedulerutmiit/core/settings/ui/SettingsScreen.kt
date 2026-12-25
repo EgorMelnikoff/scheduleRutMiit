@@ -229,8 +229,19 @@ fun SettingsScreen(
                                         )
                                     },
                                     center = {
-                                        TextBlock(
-                                            text = stringResource(R.string.settings_use_image),
+                                        CenterContent(
+                                            title = {
+                                                TextBlock(
+                                                    text = stringResource(R.string.settings_use_image)
+                                                )
+                                            },
+                                            subtitle = {
+                                                TextBlock(
+                                                    text = stringResource(R.string.settings_use_image_subtitle),
+                                                    typography = AppTheme.typography.bodyMedium,
+                                                    color = AppTheme.colors.onPrimaryContainer,
+                                                )
+                                            }
                                         )
                                     },
                                     end = {
