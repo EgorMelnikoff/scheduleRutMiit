@@ -11,7 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
@@ -49,7 +51,7 @@ fun SheetHeaderWidget(
             Icon(
                 modifier = Modifier.size(20.dp),
                 imageVector = AppTheme.icons.clear,
-                contentDescription = "close"
+                contentDescription = stringResource(R.string.ui_close)
             )
         }
     }

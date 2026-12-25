@@ -232,7 +232,7 @@ internal class ScheduleViewModel @Inject constructor(
             if (uri == null) {
                 _uiEventFlow.sendEvent(
                     UiEvent.WarningMessage(
-                        UiText.Simple("Нет данных")
+                        UiText.Resource(R.string.schedule_no_data)
                     )
                 )
                 return@launch

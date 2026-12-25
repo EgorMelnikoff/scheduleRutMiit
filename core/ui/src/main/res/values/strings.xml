@@ -3,6 +3,7 @@
     <string name="ui_auto">Auto</string>
     <string name="ui_back">Back</string>
     <string name="ui_cancel">Cancel</string>
+    <string name="ui_close">Close</string>
     <string name="ui_confirm">Confirm</string>
     <string name="ui_continue">Continue</string>
     <string name="ui_dark">Dark</string>

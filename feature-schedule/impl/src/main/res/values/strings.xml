@@ -19,13 +19,15 @@
     <string name="schedule_delete">Delete</string>
     <string name="schedule_delete_event">Delete class</string>
     <string name="schedule_delete_schedule">Delete schedule</string>
-    <string name="schedule_do_you_want_continue">Do you really want to continue?</string>
+    <string name="schedule_delete_schedule_alert">Delete schedule?</string>
+    <string name="schedule_delete_schedule_message">The schedule will be deleted along with classes, comments and tags</string>
     <string name="schedule_download_pdf">Download pdf</string>
     <string name="schedule_edit">Edit</string>
     <string name="schedule_editing">Editing</string>
     <string name="schedule_empty_base">Save at least one schedule to display it</string>
     <string name="schedule_empty_day">There are no classes scheduled for this day</string>
     <string name="schedule_empty_here">It`s empty here</string>
+    <string name="schedule_hidden_events_message">Please note: hidden classes are not displayed in the schedule and widget</string>
     <string name="schedule_enter_comment">Enter comment</string>
     <string name="schedule_error">Error</string>
     <string name="schedule_error_load_schedule">There was an error loading the schedule</string>
@@ -39,8 +41,8 @@
             <item quantity="two">%d classes</item>
         </plurals>
     <string name="schedule_every_week">Every week</string>
-    <string name="schedule_exit">Exit</string>
-    <string name="schedule_exit_message">This will clear all fields, are you sure you want to continue?</string>
+    <string name="schedule_exit">Exit?</string>
+    <string name="schedule_exit_message">All entered data will be cleared</string>
     <string name="schedule_find">Find schedule</string>
     <string name="schedule_find_short">Find</string>
     <string name="schedule_saved">Saved</string>
@@ -57,8 +59,8 @@
     <string name="schedule_hide_event">Hide class</string>
     <string name="schedule_import">Import</string>
     <string name="schedule_export">Export</string>
+    <string name="schedule_import_alert_title">Import?</string>
     <string name="schedule_import_message">Be careful, this will clear the current state</string>
-    <string name="schedule_impossible_restore_eventextra">It will be impossible to restore comments and tags for pairs</string>
     <string name="schedule_is_not_saved">Schedule is not saved</string>
     <string name="schedule_lecturers">Lecturers</string>
     <string name="schedule_make_default">Make default</string>
@@ -66,9 +68,13 @@
     <string name="schedule_name_hint">Name</string>
     <string name="schedule_news">News</string>
     <string name="schedule_no_classes">There are no more classes planned</string>
+    <string name="schedule_no_data">No data</string>
     <string name="schedule_no_events">no classes</string>
     <string name="schedule_no_saved_schedule">No saved schedule</string>
     <string name="schedule_no_timetables">No schedules</string>
+    <string name="schedule_not_default_message">The schedule will not open by default and will not be shown in the widget</string>
+    <string name="schedule_not_default_title">Non-default schedule</string>
+    <string name="schedule_not_saved_message">If you close the app, the schedule will not be saved and may be unavailable if the server fails</string>
     <string name="schedule_not_specified">Not specified</string>
     <string name="schedule_once_week">Once every %1$d week</string>
     <string name="schedule_open">Open</string>
@@ -76,12 +82,17 @@
     <string name="schedule_rename">Rename</string>
     <string name="schedule_renaming">Renaming</string>
     <string name="schedule_repetition">Repetition</string>
-    <string name="schedule_return_default_schedule">Return to the default schedule</string>
+    <string name="schedule_return">Return</string>
+    <string name="schedule_return_default_schedule_alert">Return to the default schedule?</string>
+    <string name="schedule_return_default_schedule_message">The default schedule will be opened</string>
     <string name="schedule_room">Room</string>
     <string name="schedule_room_number">Room number</string>
     <string name="schedule_save">Save</string>
     <string name="schedule_saved_schedules">Saved schedules</string>
     <string name="schedule_services">Services</string>
+    <string name="schedule_shrug">¯\\_(ツ)_/¯</string>
+    <string name="schedule_soon">Coming soon</string>
+    <string name="schedule_structure">Structure</string>
     <string name="schedule_success">Success</string>
     <string name="schedule_tag">Tag</string>
     <string name="schedule_tasks">Tasks</string>
@@ -91,5 +102,7 @@
     <string name="schedule_tomorrow">Tomorrow</string>
     <string name="schedule_update">Update</string>
     <string name="schedule_week">Week %1$s</string>
+    <string name="schedule_widget_date_today">Today, %1$s</string>
+    <string name="schedule_widget_date_tomorrow">Tomorrow, %1$s</string>
     <string name="schedule_your_schedules">Your schedules</string>
 </resources>

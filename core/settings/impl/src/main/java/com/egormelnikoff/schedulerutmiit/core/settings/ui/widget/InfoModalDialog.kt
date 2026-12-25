@@ -48,6 +48,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppAssistChip
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.core.ui.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -151,7 +152,7 @@ fun InfoModalDialog(
                 Icon(
                     modifier = Modifier.size(20.dp),
                     imageVector = AppTheme.icons.clear,
-                    contentDescription = "close"
+                    contentDescription = stringResource(UiR.string.ui_close)
                 )
             }
         }

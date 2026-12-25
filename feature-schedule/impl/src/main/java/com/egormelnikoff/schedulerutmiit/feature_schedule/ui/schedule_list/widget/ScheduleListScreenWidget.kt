@@ -70,7 +70,7 @@ internal fun ScheduleListScreenWidget(
                 item {
                     EmptyScreen(
                         modifier = Modifier.fillParentMaxSize(),
-                        title = "¯\\_(ツ)_/¯",
+                        title = stringResource(R.string.schedule_shrug),
                         subtitle = stringResource(R.string.schedule_no_timetables),
                         isBoldTitle = false,
                         paddingValues = paddingValues
@@ -104,7 +104,7 @@ internal fun ScheduleListScreenWidget(
             onConfirmation = {
                 importLauncher.launch(arrayOf("application/json"))
             },
-            dialogTitle = stringResource(R.string.schedule_import) + "?",
+            dialogTitle = stringResource(R.string.schedule_import_alert_title),
             dialogText = stringResource(R.string.schedule_import_message)
         )
     }
@@ -117,8 +117,8 @@ internal fun ScheduleListScreenWidget(
             onConfirmation = {
                 onAction(ScheduleListAction.OnConfirmDeleteClicked)
             },
-            dialogTitle = stringResource(R.string.schedule_delete_schedule),
-            dialogText = stringResource(R.string.schedule_do_you_want_continue),
+            dialogTitle = stringResource(R.string.schedule_delete_schedule_alert),
+            dialogText = stringResource(R.string.schedule_delete_schedule_message),
             confirmText = stringResource(R.string.schedule_delete)
         )
     }

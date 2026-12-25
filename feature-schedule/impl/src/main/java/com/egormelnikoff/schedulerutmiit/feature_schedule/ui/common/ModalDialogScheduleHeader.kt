@@ -108,8 +108,8 @@ internal fun ModalDialogScheduleHeader(
 
     if (showDeleteDialog) {
         AppAlertDialog(
-            dialogTitle = stringResource(R.string.schedule_delete_schedule),
-            dialogText = stringResource(R.string.schedule_do_you_want_continue),
+            dialogTitle = stringResource(R.string.schedule_delete_schedule_alert),
+            dialogText = stringResource(R.string.schedule_delete_schedule_message),
             onDismissRequest = {
                 showDeleteDialog = false
             },

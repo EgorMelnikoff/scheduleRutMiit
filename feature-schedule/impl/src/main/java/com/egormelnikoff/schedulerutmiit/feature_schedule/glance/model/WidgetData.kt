@@ -13,9 +13,15 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 
 @Serializable
+internal enum class WidgetDateType {
+    TODAY, TOMORROW, OTHER
+}
+
+@Serializable
 internal data class WidgetData(
     val scheduleString: String? = null,
     val dateString: String? = null,
+    val dateType: WidgetDateType = WidgetDateType.OTHER,
     val currentWeek: Int = -1,
     val events: Map<String, List<WidgetDataEventItem>> = emptyMap(),
 ) {
@@ -58,27 +64,20 @@ internal data class WidgetData(
                 }
 
 
-                val dateString = when (summaryState.date) {
-                    today -> {
-                        "Сегодня, " + //${glanceStringResource(R.string.schedule_today)}
-                                "${summaryState.date.format(dayMonthNameFormatter)}"
-                    }
-
-                    today.plusDays(1) -> {
-                        "Завтра, " + //${glanceStringResource(R.string.schedule_tomorrow)}
-                                "${summaryState.date.format(dayMonthNameFormatter)}"
-                    }
-
-                    else -> {
-                        summaryState.date.format(dayMonthNameFormatter)
-                    }
+                val dateType = when (summaryState.date) {
+                    today -> WidgetDateType.TODAY
+                    today.plusDays(1) -> WidgetDateType.TOMORROW
+                    else -> WidgetDateType.OTHER
                 }
+
+                val dateString = summaryState.date.format(dayMonthNameFormatter)
 
                 val eventsExtraData = timetableWithEvents.eventsExtraData.groupBy { it.eventId }
 
                 WidgetData(
                     scheduleString = scheduleString,
                     dateString = dateString,
+                    dateType = dateType,
                     currentWeek = summaryState.currentWeek,
                     events = summaryState.events.mapValues { entry ->
                         entry.value.map {

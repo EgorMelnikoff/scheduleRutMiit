@@ -111,7 +111,7 @@ internal fun SearchContentWidget(
                         },
                         end = {
                             AppBadge(
-                                title = "Подробнее",
+                                title = stringResource(R.string.search_more),
                                 onClick = {
                                     onAction(SearchAction.OnPersonInfoClicked(person.id))
                                 }

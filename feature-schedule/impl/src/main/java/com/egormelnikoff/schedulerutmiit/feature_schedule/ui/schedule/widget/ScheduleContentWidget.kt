@@ -119,7 +119,7 @@ internal fun ScheduleContentWidget(
             }
         } else {
             EmptyScreen(
-                title = "¯\\_(ツ)_/¯",
+                title = stringResource(R.string.schedule_shrug),
                 subtitle = stringResource(R.string.schedule_empty_here),
                 isBoldTitle = false,
                 paddingValues = paddingValues

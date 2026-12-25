@@ -37,7 +37,7 @@ internal fun HiddenEventsScreenWidget(
                     AppInformer(
                         icon = AppTheme.icons.info,
                         style = AppInformerStyle.WARNING,
-                        subtitle = "Будьте внимательны, скрытые пары не отображаются в расписании и виджете",
+                        subtitle = stringResource(R.string.schedule_hidden_events_message),
                     )
                 }
             )
@@ -56,7 +56,7 @@ internal fun HiddenEventsScreenWidget(
                 item {
                     EmptyScreen(
                         modifier = Modifier.fillParentMaxSize(),
-                        title = "¯\\_(ツ)_/¯",
+                        title = stringResource(R.string.schedule_shrug),
                         subtitle = stringResource(R.string.schedule_empty_here),
                         isBoldTitle = false,
                         paddingValues = paddingValues

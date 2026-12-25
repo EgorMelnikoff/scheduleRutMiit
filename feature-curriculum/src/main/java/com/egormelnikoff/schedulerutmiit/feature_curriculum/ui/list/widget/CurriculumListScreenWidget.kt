@@ -12,8 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.common.error.getMessage
-import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
-import com.egormelnikoff.schedulerutmiit.core.ui.components.informer.AppInformer
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -36,14 +34,6 @@ internal fun CurriculumListScreenWidget(
                 titleText = stringResource(R.string.curriculum_list_title),
                 rounded = true,
                 bottomLevel = {
-
-                    AppInformer(
-                        icon = AppTheme.icons.info,
-                        subtitle = "Будьте внимательны, поиск осуществляется по названию или коду специальности, а также названию профиля",
-                    )
-
-                    SpacerHeight(AppTheme.paddings.padding12)
-
                     SearchInputWidget(
                         state = state,
                         onAction = onAction

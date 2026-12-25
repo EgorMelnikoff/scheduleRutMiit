@@ -132,7 +132,7 @@ internal fun ScheduleScreenWidget(
 
             if (timetableVo == null || schedule == null) {
                 EmptyScreen(
-                    title = "¯\\_(ツ)_/¯",
+                    title = stringResource(R.string.schedule_shrug),
                     subtitle = stringResource(R.string.schedule_empty_here),
                     isBoldTitle = false,
                     paddingValues = contentPadding
@@ -160,16 +160,16 @@ internal fun ScheduleScreenWidget(
                 onAction(ScheduleAction.OnDismissImportSheet)
                 importLauncher.launch(arrayOf("application/json"))
             },
-            dialogTitle = stringResource(R.string.schedule_import) + "?",
+            dialogTitle = stringResource(R.string.schedule_import_alert_title),
             dialogText = stringResource(R.string.schedule_import_message)
         )
     }
 
     if (state.returnScheduleSheet) {
         AppAlertBottomSheet(
-            dialogTitle = stringResource(R.string.schedule_return_default_schedule),
-            dialogText = stringResource(R.string.schedule_do_you_want_continue),
-            confirmText = "Вернуть",
+            dialogTitle = stringResource(R.string.schedule_return_default_schedule_alert),
+            dialogText = stringResource(R.string.schedule_return_default_schedule_message),
+            confirmText = stringResource(R.string.schedule_return),
             onDismissRequest = {
                 onAction(ScheduleAction.OnDismissReturnToDefault)
             },

@@ -22,7 +22,7 @@ internal fun ScheduleNotSavedDisclaimerWidget(
             icon = AppTheme.icons.warning,
             style = AppInformerStyle.WARNING,
             title = stringResource(R.string.schedule_is_not_saved),
-            subtitle = "При закрытии приложения расписание не будет сохранено и при сбоях сервера может быть недоступно",
+            subtitle = stringResource(R.string.schedule_not_saved_message),
             firstButton = {
                 AppInformerButton(
                     text = stringResource(R.string.schedule_save),

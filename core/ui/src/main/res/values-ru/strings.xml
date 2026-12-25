@@ -3,6 +3,7 @@
     <string name="ui_auto">Авто</string>
     <string name="ui_back">Назад</string>
     <string name="ui_cancel">Отмена</string>
+    <string name="ui_close">Закрыть</string>
     <string name="ui_confirm">Подтвердить</string>
     <string name="ui_continue">Продолжить</string>
     <string name="ui_dark">Темная</string>

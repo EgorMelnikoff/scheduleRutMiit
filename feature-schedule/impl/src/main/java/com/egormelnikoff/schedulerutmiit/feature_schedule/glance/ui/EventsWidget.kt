@@ -45,6 +45,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.di.ProviderEntryPoint
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.WidgetDataUpdater
 import com.egormelnikoff.schedulerutmiit.feature_schedule.glance.model.WidgetData
 import com.egormelnikoff.schedulerutmiit.feature_schedule.glance.model.WidgetDataEventItem
+import com.egormelnikoff.schedulerutmiit.feature_schedule.glance.model.WidgetDateType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.glance.ui.theme.ScheduleGlanceTheme
 import dagger.hilt.EntryPoints
 import kotlinx.coroutines.launch
@@ -108,6 +109,19 @@ class EventsWidget : GlanceAppWidget() {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             if (widgetData?.scheduleString != null && widgetData.dateString != null) {
+                val dateString = when (widgetData.dateType) {
+                    WidgetDateType.TODAY -> glanceStringResource(
+                        R.string.schedule_widget_date_today,
+                        widgetData.dateString
+                    )
+
+                    WidgetDateType.TOMORROW -> glanceStringResource(
+                        R.string.schedule_widget_date_tomorrow,
+                        widgetData.dateString
+                    )
+
+                    WidgetDateType.OTHER -> widgetData.dateString
+                }
                 Row(
                     modifier = GlanceModifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -120,7 +134,7 @@ class EventsWidget : GlanceAppWidget() {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = widgetData.dateString,
+                                text = dateString,
                                 style = TextStyle(
                                     color = GlanceTheme.colors.onBackground,
                                     fontSize = 12.sp,

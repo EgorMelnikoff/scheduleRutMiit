@@ -66,14 +66,14 @@ internal fun LazyListScope.menuUniversityWidget(
                         },
                         center = {
                             TextBlock(
-                                text = "Структура",
+                                text = stringResource(R.string.schedule_structure),
                                 label = {
                                     Badge(
                                         containerColor = AppTheme.colors.primary,
                                         contentColor = AppTheme.colors.onPrimary
                                     ) {
                                         Text(
-                                            text = "Скоро",
+                                            text = stringResource(R.string.schedule_soon),
                                             style = AppTheme.typography.bodySmall
                                         )
                                     }

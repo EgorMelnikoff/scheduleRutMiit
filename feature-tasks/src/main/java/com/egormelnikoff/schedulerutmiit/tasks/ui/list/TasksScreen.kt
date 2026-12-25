@@ -81,7 +81,7 @@ fun TasksScreen() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = AppTheme.paddings.padding16),
-                buttonTitle = "Создать задание",
+                buttonTitle = stringResource(R.string.tasks_create_task),
                 onClick = {
                     taskViewModel.onAddTaskClicked()
                 }
