@@ -23,6 +23,8 @@ class AppIcons internal constructor() {
         @Composable get() = ImageVector.vectorResource(R.drawable.circle)
     val clear: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.clear)
+    val create: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.create)
     val comment: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.comment)
     val delete: ImageVector
@@ -89,6 +91,8 @@ class AppIcons internal constructor() {
         @Composable get() = ImageVector.vectorResource(R.drawable.room)
     val schedule: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.schedule)
+    val schema: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.schema)
     val scheduleFill: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.schedule_fill)
     val search: ImageVector

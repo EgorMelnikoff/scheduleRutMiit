@@ -32,10 +32,10 @@
     <string name="schedule_event_deleting_alert">Действие удалит пару, комментарии теги</string>
     <string name="schedule_event_visibility_alert">Будьте внимательны, занятие перестанет отображаться в расписании</string>
     <plurals name="schedule_events">
-            <item quantity="few">пары</item>
-            <item quantity="many">пар</item>
-            <item quantity="one" tools:ignore="ImpliedQuantity">пара</item>
-            <item quantity="other">пар</item>
+            <item quantity="few">%d пары</item>
+            <item quantity="many">%d пар</item>
+            <item quantity="one" tools:ignore="ImpliedQuantity">%d пара</item>
+            <item quantity="other">%d пар</item>
         </plurals>
     <string name="schedule_every_week">Каждую неделю</string>
     <string name="schedule_exit">Выход</string>
@@ -65,7 +65,7 @@
     <string name="schedule_name_hint">Имя</string>
     <string name="schedule_news">Новости</string>
     <string name="schedule_no_classes">Занятий больше не планируется</string>
-    <string name="schedule_no_events">Пар нет</string>
+    <string name="schedule_no_events">пар нет</string>
     <string name="schedule_no_saved_schedule">Отсутствует сохраненное расписание</string>
     <string name="schedule_no_timetables">Расписаний нет</string>
     <string name="schedule_not_specified">Не указан</string>

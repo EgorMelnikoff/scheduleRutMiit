@@ -3,7 +3,7 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.obser
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findDefault
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.SummaryState
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.SummaryState
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
@@ -30,6 +30,7 @@ internal class ObserveSummaryUseCase @Inject constructor(
         }
 
         SummaryState(
+            name = schedule.schedule.shortName,
             timetable = timetable,
             periodicEvents = periodicEvents,
             nonPeriodicEvents = nonPeriodicEvents

@@ -24,10 +24,10 @@ fun RenameScheduleScreen(
 
     viewModel.Initialize()
 
-    val renameScheduleState by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     RenameScheduleScreenWidget(
-        renameScheduleState = renameScheduleState,
+        state = state,
         onAction = { action ->
             viewModel.onAction(action)
         }

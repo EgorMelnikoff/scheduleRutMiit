@@ -62,7 +62,7 @@ fun AppScaffold(
                 contentPadding.calculateTopPadding() + padding8
             },
             bottom = if (footer != null || contentPadding == null) {
-                scaffoldPadding.calculateBottomPadding() + padding8
+                scaffoldPadding.calculateBottomPadding()
             } else {
                 contentPadding.calculateBottomPadding() + padding8
             },

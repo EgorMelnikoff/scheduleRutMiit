@@ -1,23 +1,26 @@
-package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review
+package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu
 
 import androidx.lifecycle.viewModelScope
 import com.egormelnikoff.schedulerutmiit.core.common.time_provider.TimeProvider
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
+import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.observer.ObserveSummaryUseCase
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.dayPeriod
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
 @HiltViewModel
-internal class ReviewViewModel @Inject constructor(
+internal class MenuViewModel @Inject constructor(
     private val observeSummaryUseCase: ObserveSummaryUseCase,
     private val timeProvider: TimeProvider,
     private val appRouter: AppRouter,
-) : BaseViewModel<ReviewState, ReviewAction>(ReviewState()) {
+    private val converter: MenuUiStateConverter,
+) : BaseViewModel<MenuState, MenuAction>(MenuState()) {
+
+    val uiState by uiStateDelegate(converter::toUiState)
 
     override fun onScreenInitialized() {
         super.onScreenInitialized()
@@ -25,10 +28,7 @@ internal class ReviewViewModel @Inject constructor(
         timeProvider.currentHour
             .onEach { dateTime ->
                 updateState {
-                    copy(
-                        currentDate = dateTime.toLocalDate(),
-                        dayPeriod = dateTime.dayPeriod()
-                    )
+                    setDate(dateTime)
                 }
             }
             .launchIn(viewModelScope)
@@ -42,21 +42,18 @@ internal class ReviewViewModel @Inject constructor(
             .launchIn(viewModelScope)
     }
 
-    override fun onAction(action: ReviewAction) {
+    override fun onAction(action: MenuAction) {
         when (action) {
-            ReviewAction.OnCreateScheduleClicked -> onCreateScheduleClicked()
-            ReviewAction.OnSavedSchedulesClicked -> onSavedSchedulesClicked()
-            ReviewAction.OnFindScheduleClicked -> onFindScheduleClicked()
-            ReviewAction.OnCurriculumClicked -> onCurriculumClicked()
-            ReviewAction.OnTasksClicked -> onTasksClicked()
-            ReviewAction.OnNewsCLicked -> onNewsCLicked()
-            is ReviewAction.OnRenameScheduleClicked -> onRenameScheduleClicked(action.scheduleId)
+            MenuAction.OnCreateScheduleClicked -> onCreateScheduleClicked()
+            MenuAction.OnSavedSchedulesClicked -> onSavedSchedulesClicked()
+            MenuAction.OnFindScheduleClicked -> onFindScheduleClicked()
+            MenuAction.OnCurriculumClicked -> onCurriculumClicked()
+            MenuAction.OnTasksClicked -> onTasksClicked()
+            MenuAction.OnNewsCLicked -> onNewsCLicked()
+            is MenuAction.OnRenameScheduleClicked -> onRenameScheduleClicked(action.scheduleId)
 
 
-            ReviewAction.OnSettingsClicked -> onSettingsClicked()
-            is ReviewAction.OnShowServices -> updateState {
-                copy(showServices = action.show)
-            }
+            MenuAction.OnSettingsClicked -> onSettingsClicked()
         }
     }
 
@@ -74,7 +71,7 @@ internal class ReviewViewModel @Inject constructor(
     }
 
     private fun onSavedSchedulesClicked() {
-        appRouter.navigateTo(Route.Dialog.ScheduleList)
+        appRouter.navigateTo(Route.Dialog.ScheduleList(false))
     }
 
     private fun onCurriculumClicked() {

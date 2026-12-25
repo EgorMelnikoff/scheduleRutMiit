@@ -125,11 +125,6 @@ fun Theme.isDarkTheme() = when (this) {
 }
 
 @Composable
-fun ThemePreferences.getCurrentColorScheme(
-    isDarkTheme: Boolean
-): ColorScheme = resolveColorTheme(isDarkTheme).toColorScheme(isDarkTheme)
-
-@Composable
 internal fun ThemePreferences.resolveColorTheme(isDarkTheme: Boolean): ColorTheme {
     val currentColorTheme = themes[this.decorColorIndex] ?: defaultTheme
 

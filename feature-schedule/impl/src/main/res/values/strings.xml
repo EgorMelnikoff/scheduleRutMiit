@@ -32,11 +32,11 @@
     <string name="schedule_event_deleting_alert">The action will delete the lesson, comments and tags</string>
     <string name="schedule_event_visibility_alert">Please note, class will no longer appear in the schedule</string>
     <plurals name="schedule_events">
-            <item quantity="few">classes</item>
-            <item quantity="many">classes</item>
-            <item quantity="one">class</item>
-            <item quantity="other">classes</item>
-            <item quantity="two">classes</item>
+            <item quantity="few">%d classes</item>
+            <item quantity="many">%d classes</item>
+            <item quantity="one">%d class</item>
+            <item quantity="other">%d classes</item>
+            <item quantity="two">%d classes</item>
         </plurals>
     <string name="schedule_every_week">Every week</string>
     <string name="schedule_exit">Exit</string>
@@ -66,7 +66,7 @@
     <string name="schedule_name_hint">Name</string>
     <string name="schedule_news">News</string>
     <string name="schedule_no_classes">There are no more classes planned</string>
-    <string name="schedule_no_events">No classes</string>
+    <string name="schedule_no_events">no classes</string>
     <string name="schedule_no_saved_schedule">No saved schedule</string>
     <string name="schedule_no_timetables">No schedules</string>
     <string name="schedule_not_specified">Not specified</string>

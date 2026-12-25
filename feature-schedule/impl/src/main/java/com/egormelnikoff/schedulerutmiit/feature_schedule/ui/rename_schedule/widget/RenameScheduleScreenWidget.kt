@@ -22,10 +22,10 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.renameSchedul
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun RenameScheduleScreenWidget(
-    renameScheduleState: RenameScheduleState,
+    state: RenameScheduleState,
     onAction: (RenameScheduleAction) -> Unit
 ) {
-    when (renameScheduleState) {
+    when (state) {
         is RenameScheduleState.Loading -> LoadingScreen()
 
         is RenameScheduleState.Loaded -> {
@@ -45,7 +45,7 @@ internal fun RenameScheduleScreenWidget(
                             .fillMaxWidth()
                             .padding(horizontal = AppTheme.paddings.padding16),
                         buttonTitle = stringResource(R.string.schedule_save),
-                        enabled = renameScheduleState.renameEnabled,
+                        enabled = state.renameEnabled,
                         onClick = {
                             onAction(RenameScheduleAction.OnSaveClicked)
                         }
@@ -57,7 +57,7 @@ internal fun RenameScheduleScreenWidget(
                 ) {
                     item {
                         RenameScheduleInputWidget(
-                            renameScheduleState = renameScheduleState,
+                            renameScheduleState = state,
                             onAction = onAction
                         )
                     }

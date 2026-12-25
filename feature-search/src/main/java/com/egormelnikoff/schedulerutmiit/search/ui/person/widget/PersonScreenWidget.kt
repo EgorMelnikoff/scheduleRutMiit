@@ -39,7 +39,7 @@ internal fun PersonScreenWidget(
         when (state.mode) {
             is PersonUiState.Mode.Error -> {
                 ErrorScreen(
-                    title = state.mode.appError.getMessage(LocalContext.current)
+                    subtitle = state.mode.appError.getMessage(LocalContext.current)
                 )
             }
 

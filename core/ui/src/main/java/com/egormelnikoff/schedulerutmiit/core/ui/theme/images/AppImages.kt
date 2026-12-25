@@ -9,20 +9,26 @@ import com.egormelnikoff.schedulerutmiit.core.ui.R
 
 @Immutable
 class AppImages internal constructor() {
-    val advice: Painter
-        @Composable get() = painterResource(R.drawable.advice)
     val commentAndTag: Painter
         @Composable get() = painterResource(R.drawable.comment_and_tag)
+
     val day: Painter
         @Composable get() = painterResource(R.drawable.day)
-    val evening: Painter
-        @Composable get() = painterResource(R.drawable.evening)
-    val night: Painter
-        @Composable get() = painterResource(R.drawable.night)
+
     val schedules: Painter
         @Composable get() = painterResource(R.drawable.schedules)
+
     val widget: Painter
         @Composable get() = painterResource(R.drawable.widget)
+
+    val miitDay: Painter
+        @Composable get() = painterResource(R.drawable.miit_day)
+
+    val miitEvening: Painter
+        @Composable get() = painterResource(R.drawable.miit_evening)
+
+    val miitNight: Painter
+        @Composable get() = painterResource(R.drawable.miit_night)
 }
 
 val LocalAppImages = staticCompositionLocalOf { AppImages() }

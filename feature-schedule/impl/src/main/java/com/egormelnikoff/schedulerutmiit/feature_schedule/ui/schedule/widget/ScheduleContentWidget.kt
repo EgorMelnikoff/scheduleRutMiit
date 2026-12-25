@@ -7,33 +7,18 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarState
-import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
-import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
-import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
-import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.pull_to_refresh.AppPullToRefreshBox
-import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AnimatedIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
-import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
@@ -85,65 +70,14 @@ internal fun ScheduleContentWidget(
                 isRefreshing = state.isRefreshing
             ) {
                 Column {
-                    AnimatedIsland(
-                        isHidden = state.isSaved
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .clip(AppTheme.shapes.medium)
-                                .background(
-                                    AppTheme.colors.primary
-                                )
-                        ) {
-                            AppCell(
-                                contentPadding = PaddingValues(
-                                    horizontal = AppTheme.paddings.padding12,
-                                    vertical = AppTheme.paddings.padding4
-                                ),
-                                start = {
-                                    Icon(
-                                        icon = AppTheme.icons.info,
-                                        iconSize = 24.dp,
-                                        iconColor = AppTheme.colors.onPrimary
-                                    )
-                                },
-                                center = {
-                                    TextBlock(
-                                        text = stringResource(R.string.schedule_is_not_saved),
-                                        color = AppTheme.colors.onPrimary,
-                                        typography = AppTheme.typography.titleSmall,
-                                    )
-                                },
-                                end = {
-                                    Custom {
-                                        Button(
-                                            colors = ButtonDefaults.buttonColors()
-                                                .copy(
-                                                    containerColor = AppTheme.colors.primary,
-                                                    contentColor = AppTheme.colors.onPrimary
-                                                ),
-                                            onClick = {
-                                                onAction(ScheduleAction.OnSaveScheduleClicked)
-                                            },
-                                            contentPadding = PaddingValues(
-                                                horizontal = AppTheme.paddings.padding8,
-                                                vertical = AppTheme.paddings.padding2
-                                            )
-                                        ) {
-                                            CompositionLocalProvider(
-                                                LocalMinimumInteractiveComponentSize provides 0.dp
-                                            ) {
-                                                Text(
-                                                    text = stringResource(R.string.schedule_save),
-                                                    style = AppTheme.typography.titleSmall
-                                                )
-                                            }
-                                        }
-                                    }
-                                },
-                            )
-                        }
-                    }
+                    ScheduleNotSavedDisclaimerWidget(
+                        isHidden = state.isSaved,
+                        onAction = onAction
+                    )
+                    ScheduleNotDefaultDisclaimerWidget(
+                        isHidden = state.schedule?.isDefault == true || !state.isSaved,
+                        onAction = onAction
+                    )
                     AnimatedContent(
                         targetState = state.scheduleView,
                         transitionSpec = {

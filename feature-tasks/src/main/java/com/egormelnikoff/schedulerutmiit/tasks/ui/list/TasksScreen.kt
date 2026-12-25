@@ -43,7 +43,6 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.check_box.AppCheckBox
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
-import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBarTitle
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -74,11 +73,7 @@ fun TasksScreen() {
     AppScaffold(
         header = {
             AppTopBar(
-                title = {
-                    AppTopBarTitle(
-                        titleText = stringResource(R.string.tasks_title)
-                    )
-                },
+                titleText = stringResource(R.string.tasks_title)
             )
         },
         footer = {

@@ -1,7 +1,10 @@
 package com.egormelnikoff.schedulerutmiit.ui
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.WindowInsets
@@ -32,14 +35,14 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventS
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_schedule.AddScheduleScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.HiddenEventsScreen
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.MenuScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.rename_schedule.RenameScheduleScreen
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.ReviewScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScreenSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.ScheduleListScreen
 import com.egormelnikoff.schedulerutmiit.news.ui.detail.NewsScreen
 import com.egormelnikoff.schedulerutmiit.news.ui.list.NewsScreen
-import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchScreen
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonScreen
+import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchScreen
 import com.egormelnikoff.schedulerutmiit.tasks.ui.add_task.AddTaskScreen
 import com.egormelnikoff.schedulerutmiit.tasks.ui.edit_task.EditTaskScreen
 import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TasksScreen
@@ -103,8 +106,8 @@ fun PageHost(
                 fadeIn() togetherWith fadeOut()
             },
             entryProvider = entryProvider {
-                entry<Route.Page.Review> {
-                    ReviewScreen(
+                entry<Route.Page.Menu> {
+                    MenuScreen(
                         contentPadding = contentPadding,
                         appSettings = settingsState.appSettings
                     )
@@ -133,6 +136,8 @@ fun PageHost(
     }
 }
 
+const val ANIM_DURATION = 350
+
 @Composable
 fun RootHost(
     pageHost: @Composable () -> Unit,
@@ -140,6 +145,7 @@ fun RootHost(
     settingsViewModel: SettingsViewModel,
     settingsState: SettingsState
 ) {
+
     NavDisplay(
         modifier = Modifier
             .fillMaxSize()
@@ -157,19 +163,43 @@ fun RootHost(
             appRouter.onBack()
         },
         transitionSpec = {
-            fadeIn() togetherWith fadeOut()
+            slideInHorizontally(
+                animationSpec = tween(ANIM_DURATION, easing = FastOutSlowInEasing),
+                initialOffsetX = { fullWidth -> fullWidth }
+            ) togetherWith slideOutHorizontally(
+                animationSpec = tween(ANIM_DURATION, easing = FastOutSlowInEasing),
+                targetOffsetX = { fullWidth -> -(fullWidth * 0.3f).toInt() }
+            )
         },
         popTransitionSpec = {
-            fadeIn() togetherWith fadeOut()
+            slideInHorizontally(
+                animationSpec = tween(ANIM_DURATION, easing = FastOutSlowInEasing),
+                initialOffsetX = { fullWidth -> -(fullWidth * 0.3f).toInt() }
+            ) togetherWith slideOutHorizontally(
+                animationSpec = tween(ANIM_DURATION, easing = FastOutSlowInEasing),
+                targetOffsetX = { fullWidth -> fullWidth }
+            )
         },
-        predictivePopTransitionSpec = {
-            when (it) {
+        predictivePopTransitionSpec = { edge ->
+            when (edge) {
                 0 -> {
-                    fadeIn() togetherWith slideOutHorizontally(targetOffsetX = { fullWidth -> fullWidth })
+                    slideInHorizontally(
+                        animationSpec = tween(ANIM_DURATION, easing = FastOutSlowInEasing),
+                        initialOffsetX = { fullWidth -> -(fullWidth * 0.3f).toInt() }
+                    ) togetherWith slideOutHorizontally(
+                        animationSpec = tween(ANIM_DURATION, easing = FastOutSlowInEasing),
+                        targetOffsetX = { fullWidth -> fullWidth }
+                    )
                 }
 
                 1 -> {
-                    fadeIn() togetherWith slideOutHorizontally(targetOffsetX = { fullWidth -> -fullWidth })
+                    slideInHorizontally(
+                        animationSpec = tween(ANIM_DURATION, easing = FastOutSlowInEasing),
+                        initialOffsetX = { fullWidth -> (fullWidth * 0.3f).toInt() }
+                    ) togetherWith slideOutHorizontally(
+                        animationSpec = tween(ANIM_DURATION, easing = FastOutSlowInEasing),
+                        targetOffsetX = { fullWidth -> -fullWidth }
+                    )
                 }
 
                 else -> {
@@ -177,6 +207,7 @@ fun RootHost(
                 }
             }
         },
+
         entryProvider = entryProvider {
             entry<Route.Dialog.Empty> {
                 pageHost.invoke()
@@ -207,8 +238,8 @@ fun RootHost(
                 TasksScreen()
             }
 
-            entry<Route.Dialog.ScheduleList> {
-                ScheduleListScreen()
+            entry<Route.Dialog.ScheduleList> { screen ->
+                ScheduleListScreen(screen)
             }
 
             entry<Route.Dialog.EventDetail> { screen ->

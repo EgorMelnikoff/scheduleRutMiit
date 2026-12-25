@@ -22,6 +22,7 @@ fun Throwable.toAppError(): AppError = when (this) {
     is HttpException -> AppError.HttpError(code = this.code(), message = this.message())
     is SerializationException -> AppError.SerializationError(this)
     is IllegalArgumentException -> AppError.IllegalArgumentError(this)
+    is NoSuchElementException -> AppError.EmptyBodyError
     is IOException -> {
         if (this.message?.contains("Empty body", ignoreCase = true) == true) {
             AppError.EmptyBodyError

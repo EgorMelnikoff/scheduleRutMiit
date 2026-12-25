@@ -1,12 +1,9 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils
 
-import com.egormelnikoff.schedulerutmiit.core.common.extension.emptyDateTime
-import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Group
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Lecturer
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Recurrence
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Room
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableType
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
@@ -54,16 +51,6 @@ internal val eventMock = EventVo(
     comment = "Комментарий",
     tag = 2,
     dialogDate = LocalDate.of(2026, 9, 1),
-)
-
-internal val scheduleMock = Schedule(
-    id = 0,
-    fullName = "УВП-411",
-    shortName = "УВП-411",
-    apiId = null,
-    type = ScheduleType.GROUP,
-    isDefault = true,
-    lastTimeUpdate = emptyDateTime()
 )
 
 internal val periodicTimetableMock = Timetable(

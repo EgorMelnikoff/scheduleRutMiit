@@ -11,6 +11,9 @@ internal data class ScheduleListState(
     val scheduleSheetId: Long? = null,
     val deleteScheduleId: Long? = null
 ) {
+    val isButtonEnabled
+        get() = selectedScheduleId != defaultScheduleId
+
     fun setItems(items: List<ScheduleWithTimetables>): ScheduleListState{
         val defaultScheduleId = items.firstOrNull { it.schedule.isDefault }?.schedule?.id
 

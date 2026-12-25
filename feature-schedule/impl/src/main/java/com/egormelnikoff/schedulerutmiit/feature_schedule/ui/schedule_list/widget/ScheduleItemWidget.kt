@@ -18,7 +18,6 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
-import com.egormelnikoff.schedulerutmiit.core.ui.components.divider.AppDivider
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.resolve
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
@@ -89,13 +88,13 @@ internal fun ScheduleItemWidget(
                 },
                 contentPadding = PaddingValues(
                     vertical = AppTheme.paddings.padding12,
-                    horizontal = AppTheme.paddings.padding12
+                    horizontal = AppTheme.paddings.padding16
                 )
             )
             SpacerHeight(AppTheme.paddings.padding4)
             Box(
                 modifier = Modifier.padding(
-                    horizontal = AppTheme.paddings.padding16
+                    horizontal = AppTheme.paddings.padding12
                 )
             ) {
                 if (schedule.timetables.isNotEmpty()) {
@@ -160,17 +159,23 @@ private fun TimetablesWidget(
 
 @Composable
 private fun TimetablesEmptyWidget() {
-    AppCell(
-        contentPadding = PaddingValues(
-            horizontal = AppTheme.paddings.padding8,
-            vertical = AppTheme.paddings.padding8
-        ),
-        center = {
-            TextBlock(
-                text = stringResource(R.string.schedule_no_timetables),
-            )
-        },
-    )
+    AppIsland(
+        backgroundColor = AppTheme.colors.primaryContainer
+    ) {
+        AppCell(
+            contentPadding = PaddingValues(
+                horizontal = AppTheme.paddings.padding12,
+                vertical = AppTheme.paddings.padding8
+            ),
+            center = {
+                TextBlock(
+                    text = stringResource(R.string.schedule_no_timetables),
+                    typography = AppTheme.typography.bodyMedium,
+                    color = AppTheme.colors.onPrimaryContainer,
+                )
+            },
+        )
+    }
 }
 
 @Preview

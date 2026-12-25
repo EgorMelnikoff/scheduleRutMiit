@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review
+package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -11,22 +11,22 @@ import com.egormelnikoff.schedulerutmiit.core.settings.api.model.AppSettings
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.Initialize
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.widget.ReviewScreenWidget
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.reviewStateMock
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.widget.MenuScreenWidget
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.menuUiStateMock
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReviewScreen(
+fun MenuScreen(
     contentPadding: PaddingValues,
     appSettings: AppSettings?,
 ) {
-    val viewModel = hiltViewModel<ReviewViewModel>()
+    val viewModel = hiltViewModel<MenuViewModel>()
     viewModel.Initialize()
-    val reviewScreenState by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    ReviewScreenWidget(
+    MenuScreenWidget(
         contentPadding = contentPadding,
-        reviewState = reviewScreenState,
+        state = state,
         appSettings = appSettings,
         onAction = { action ->
             viewModel.onAction(action)
@@ -36,11 +36,11 @@ fun ReviewScreen(
 
 @Preview(locale = "ru")
 @Composable
-internal fun ReviewScreenPreview(){
+internal fun MenuScreenPreview(){
     PreviewLightTheme {
-        ReviewScreenWidget(
+        MenuScreenWidget(
             contentPadding = PaddingValues(AppTheme.paddings.none),
-            reviewState = reviewStateMock,
+            state = menuUiStateMock,
             appSettings = null,
             onAction = {}
         )

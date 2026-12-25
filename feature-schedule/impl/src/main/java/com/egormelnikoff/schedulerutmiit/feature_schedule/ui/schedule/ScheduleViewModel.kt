@@ -6,6 +6,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.common.time_provider.TimeProvider
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
+import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route.Dialog.EditEvent
 import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
 import com.egormelnikoff.schedulerutmiit.core.settings.api.repos.SettingsRepos
@@ -22,6 +23,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.EventRepo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.DeleteScheduleUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.RefreshScheduleUseCase
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.SetDefaultScheduleUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.SetDefaultTimetableUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.export.ExportDataUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.export.ImportDataUseCase
@@ -41,6 +43,7 @@ internal class ScheduleViewModel @Inject constructor(
     private val refreshScheduleUseCase: RefreshScheduleUseCase,
 
     private val deleteScheduleUseCase: DeleteScheduleUseCase,
+    private val setDefaultScheduleUseCase: SetDefaultScheduleUseCase,
     private val setDefaultTimetableUseCase: SetDefaultTimetableUseCase,
     private val eventRepos: EventRepos,
     private val scheduleRepos: ScheduleRepos,
@@ -137,7 +140,7 @@ internal class ScheduleViewModel @Inject constructor(
                 copy(scheduleSheet = false)
             }
 
-            is ScheduleAction.OnSetDefaultTimetable -> onSetDefaultSchedule(
+            is ScheduleAction.OnSetDefaultTimetable -> onSetDefaultTimetable(
                 action.timetableId,
                 action.timetableApiId
             )
@@ -182,7 +185,7 @@ internal class ScheduleViewModel @Inject constructor(
 
             is ScheduleAction.OnEventClicked -> onEventClicked(action.id, action.date)
             is ScheduleAction.OnEditEventClicked -> appRouter.navigateTo(
-                Route.Dialog.EditEvent(
+                EditEvent(
                     eventId = action.eventId,
                     timetableId = action.timetableId
                 )
@@ -195,6 +198,7 @@ internal class ScheduleViewModel @Inject constructor(
             ScheduleAction.OnCancelRefresh -> cancelRefresh()
 
             is ScheduleAction.OnOpenDialog -> appRouter.navigateTo(action.dialog)
+            ScheduleAction.OnSetDefaultCurrentSchedule -> onSetDefaultSchedule()
         }
     }
 
@@ -365,8 +369,16 @@ internal class ScheduleViewModel @Inject constructor(
         fetchScheduleJob = fetchJob
     }
 
+    private fun onSetDefaultSchedule() {
+        viewModelScope.launch {
+            screenState.scheduleWithTimetables?.schedule?.id?.let { scheduleId ->
+                setDefaultScheduleUseCase(scheduleId)
+            }
+        }
+    }
+
     private fun onScheduleTitleClicked() {
-        appRouter.navigateTo(Route.Dialog.ScheduleList)
+        appRouter.navigateTo(Route.Dialog.ScheduleList(true))
     }
 
     private fun onSetSchedule(
@@ -402,7 +414,7 @@ internal class ScheduleViewModel @Inject constructor(
         }
     }
 
-    private fun onSetDefaultSchedule(
+    private fun onSetDefaultTimetable(
         timetableId: Long,
         timetableApiId: String
     ) {

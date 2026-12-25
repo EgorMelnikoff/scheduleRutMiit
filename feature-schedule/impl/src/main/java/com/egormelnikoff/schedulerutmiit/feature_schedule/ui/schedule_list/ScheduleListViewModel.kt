@@ -15,25 +15,33 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.TimetableRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.DeleteScheduleUseCase
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.SetDefaultScheduleUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.export.ExportDataUseCase
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.export.ImportDataUseCase
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-internal class ScheduleListViewModel @Inject constructor(
+@HiltViewModel(
+    assistedFactory = ScheduleListViewModel.Factory::class
+)
+internal class ScheduleListViewModel @AssistedInject constructor(
     private val converter: ScheduleListConverter,
     private val scheduleRepos: ScheduleRepos,
     private val timetableRepos: TimetableRepos,
+    private val setDefaultScheduleUseCase: SetDefaultScheduleUseCase,
     private val deleteScheduleUseCase: DeleteScheduleUseCase,
     private val importDataUseCase: ImportDataUseCase,
     private val exportDataUseCase: ExportDataUseCase,
-    private val appRouter: AppRouter
+    private val appRouter: AppRouter,
+    @Assisted
+    private val isFromSchedule: Boolean
 ) : BaseViewModel<ScheduleListState, ScheduleListAction>(ScheduleListState()) {
     private val _uiEventFlow = MutableSharedFlow<UiEvent>()
     val uiEvent = _uiEventFlow.asSharedFlow()
@@ -129,9 +137,13 @@ internal class ScheduleListViewModel @Inject constructor(
             }
 
             screenState.selectedScheduleId?.let { scheduleId ->
-                scheduleRepos.setDefault(scheduleId)
-
-                appRouter.navigateTo(Route.Page.Schedule, resetGraph = true)
+                setDefaultScheduleUseCase(scheduleId)
+                scheduleRepos.openDefault()
+                if (isFromSchedule) {
+                    appRouter.onBack()
+                } else {
+                    appRouter.navigateTo(Route.Page.Schedule, resetGraph = true)
+                }
             }
         }
     }
@@ -143,7 +155,11 @@ internal class ScheduleListViewModel @Inject constructor(
         viewModelScope.launch {
             timetableRepos.setDefault(scheduleId, timetableId)
             scheduleRepos.getAndOpen(scheduleId)
-            appRouter.navigateTo(Route.Page.Schedule, resetGraph = true)
+            if (isFromSchedule) {
+                appRouter.onBack()
+            } else {
+                appRouter.navigateTo(Route.Page.Schedule, resetGraph = true)
+            }
         }
     }
 
@@ -220,5 +236,10 @@ internal class ScheduleListViewModel @Inject constructor(
                 _uiEventFlow.sendErrorEvent(e.toAppError())
             }
         }
+    }
+
+    @AssistedFactory
+    interface Factory {
+        fun create(isFromSchedule: Boolean): ScheduleListViewModel
     }
 }

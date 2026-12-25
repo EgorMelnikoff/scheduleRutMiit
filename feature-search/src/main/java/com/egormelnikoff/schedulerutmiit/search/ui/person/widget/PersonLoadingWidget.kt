@@ -18,6 +18,7 @@ fun PersonLoadingWidget(
             itemSpacing = AppTheme.paddings.none,
             paddingValues = paddingValues
         ) {
+            SpacerHeight(AppTheme.paddings.padding12)
             AppShimmerCard(
                 brush = brush,
                 height = 100.dp
@@ -42,6 +43,7 @@ fun PersonLoadingWidget(
                 brush = brush,
                 height = 150.dp
             )
+            SpacerHeight(AppTheme.paddings.padding12)
         }
     }
 }

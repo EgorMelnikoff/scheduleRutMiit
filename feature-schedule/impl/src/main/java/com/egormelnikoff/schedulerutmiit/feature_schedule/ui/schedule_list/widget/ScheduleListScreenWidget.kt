@@ -43,6 +43,7 @@ internal fun ScheduleListScreenWidget(
         footer = if (state.schedules.isNotEmpty()) {
             {
                 ScheduleListFooterWidget(
+                    isButtonEnabled = state.isButtonEnabled,
                     onAction = onAction
                 )
             }

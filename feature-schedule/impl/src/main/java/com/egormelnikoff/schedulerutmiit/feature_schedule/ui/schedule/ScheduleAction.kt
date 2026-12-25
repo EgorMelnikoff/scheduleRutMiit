@@ -11,6 +11,7 @@ internal sealed interface ScheduleAction {
         val view: ScheduleView
     ) : ScheduleAction
 
+    data object OnSetDefaultCurrentSchedule : ScheduleAction
     data object OnTitleClicked : ScheduleAction
     data class OnChangeSchedule(
         val id: Long

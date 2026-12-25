@@ -20,7 +20,8 @@ internal class ScheduleListConverter @Inject constructor() {
             isMoreSheetVisible = state.isMoreSheetVisible,
             isImportSheetVisible = state.isImportSheetVisible,
             scheduleSheetId = state.scheduleSheetId,
-            deleteScheduleId = state.deleteScheduleId
+            deleteScheduleId = state.deleteScheduleId,
+            isButtonEnabled = state.isButtonEnabled
         )
     }
 

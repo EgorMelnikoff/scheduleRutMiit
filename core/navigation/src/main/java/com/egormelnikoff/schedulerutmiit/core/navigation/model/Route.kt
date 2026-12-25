@@ -7,7 +7,7 @@ import java.time.LocalDate
 @Serializable
 sealed interface Route : NavKey {
     sealed interface Page : Route {
-        data object Review : Page
+        data object Menu : Page
         data object Schedule : Page
         data object CurriculumList : Page
         data object News : Page
@@ -18,7 +18,9 @@ sealed interface Route : NavKey {
 
         data object Settings : Dialog
 
-        data object ScheduleList : Dialog
+        data class ScheduleList(
+            val isFromSchedule: Boolean
+        ) : Dialog
 
         data class EventDetail(
             val eventId: Long,
@@ -58,6 +60,7 @@ sealed interface Route : NavKey {
         data class CurriculumDetail(
             val curriculumId: Int
         ) : Dialog
+
         data object AddSchedule : Dialog
         data object AddTask : Dialog
     }

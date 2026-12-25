@@ -88,10 +88,10 @@ fun AppBottonNavBarWidget() {
                     )
                 },
                 showBadge = state.updatesAvailable,
-                isSelected = state.currentPage is Route.Page.Review
+                isSelected = state.currentPage is Route.Page.Menu
             ) {
                 viewModel.onAction(
-                    AppNavBarAction.OnNavigatePage(Route.Page.Review)
+                    AppNavBarAction.OnNavigatePage(Route.Page.Menu)
                 )
             }
 

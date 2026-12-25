@@ -9,5 +9,6 @@ internal data class ScheduleListUiState(
     val isMoreSheetVisible: Boolean = false,
     val isImportSheetVisible: Boolean = false,
     val scheduleSheetId: Long? = null,
-    val deleteScheduleId: Long? = null
+    val deleteScheduleId: Long? = null,
+    val isButtonEnabled: Boolean = false
 )

@@ -1,105 +1,138 @@
 package com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppTopBar(
-    scrollBehavior: TopAppBarScrollBehavior? = null,
-    containerColor: Color = AppTheme.colors.background,
-    contentColor: Color = AppTheme.colors.onBackground,
-    title: @Composable () -> Unit,
-    end: @Composable (RowScope.() -> Unit)? = null
+    titleText: String? = null,
+    titleStyle: TextStyle = AppTheme.typography.titleLarge,
+    subtitleText: String? = null,
+    rounded: Boolean = false,
+    backgroundColor: Color =  AppTheme.colors.background,
+    navAction: (() -> Unit)? = null,
+    onTitleClick: (() -> Unit)? = null,
+    bottomLevel: @Composable (() -> Unit)? = null,
+    end: @Composable (() -> Unit)? = null
 ) {
-    Surface(
-        shape = RoundedCornerShape(
-            bottomStart = AppTheme.radius.radius16,
-            bottomEnd = AppTheme.radius.radius16
-        ),
-        color = Color.Unspecified,
-        contentColor = Color.Unspecified
+    Column(
+        modifier = Modifier
+            .background(
+                color = backgroundColor,
+                shape = if (rounded) {
+                    RoundedCornerShape(
+                        bottomStart = AppTheme.radius.radius20,
+                        bottomEnd = AppTheme.radius.radius20
+                    )
+                } else {
+                    RoundedCornerShape(0)
+                },
+            )
     ) {
         TopAppBar(
-            title = title,
+            title = {
+                Column(
+                    modifier = Modifier.clickable(
+                        enabled = onTitleClick != null,
+                        indication = null,
+                        interactionSource = null,
+                    ) {
+                        onTitleClick?.invoke()
+                    },
+                    verticalArrangement = spacedBy(AppTheme.paddings.padding4),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding4)
+                    ) {
+                        titleText?.let {
+                            Text(
+                                text = titleText,
+                                style = titleStyle,
+                                overflow = TextOverflow.Ellipsis,
+                                maxLines = 1
+                            )
+                        }
+
+                        if (onTitleClick != null) {
+                            Icon(
+                                modifier = Modifier.size(20.dp),
+                                imageVector = AppTheme.icons.right,
+                                contentDescription = null
+                            )
+                        }
+                    }
+                    subtitleText?.let {
+                        Text(
+                            text = subtitleText,
+                            style = AppTheme.typography.bodyMedium,
+                            overflow = TextOverflow.Ellipsis,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+            },
+            navigationIcon = {
+                navAction?.let {
+                    IconButton(
+                        onClick = it
+                    ) {
+                        Icon(
+                            imageVector = AppTheme.icons.left,
+                            contentDescription = null
+                        )
+                    }
+                }
+            },
             actions = {
-                end?.invoke(this)
+                end?.invoke()
             },
             colors = TopAppBarDefaults.topAppBarColors().copy(
-                containerColor = if (scrollBehavior != null) Color.Transparent else containerColor,
-                scrolledContainerColor = containerColor,
-                titleContentColor = contentColor,
-                navigationIconContentColor = contentColor,
-                actionIconContentColor = contentColor
+                containerColor = Color.Transparent,
+                scrolledContainerColor = AppTheme.colors.background,
+                titleContentColor = AppTheme.colors.onBackground,
+                navigationIconContentColor = AppTheme.colors.onBackground,
+                actionIconContentColor = AppTheme.colors.onBackground,
             ),
-            scrollBehavior = scrollBehavior
         )
-    }
-}
 
-@Composable
-fun AppTopBarTitle(
-    titleText: String? = null,
-    subtitleText: String? = null,
-    showTitleChevron: Boolean = false,
-    onClick: (() -> Unit)? = null,
-) {
-    titleText?.let {
-        Column(
-            modifier = Modifier.clickable(
-                enabled = onClick != null,
-                indication = null,
-                interactionSource = null,
-            ) {
-                onClick?.invoke()
-            },
-            verticalArrangement = spacedBy(AppTheme.paddings.padding4)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding4)
-            ) {
-                Text(
-                    text = titleText,
-                    style = AppTheme.typography.titleLarge,
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 1
+        bottomLevel?.let {
+            Column(
+                modifier = Modifier.padding(
+                    start = AppTheme.paddings.padding16,
+                    end = AppTheme.paddings.padding16,
+                    bottom = if (rounded) {
+                        AppTheme.paddings.padding12
+                    } else {
+                        AppTheme.paddings.none
+                    }
                 )
-                if (onClick != null && showTitleChevron) {
-                    Icon(
-                        modifier = Modifier.size(24.dp),
-                        imageVector = AppTheme.icons.right,
-                        contentDescription = null
-                    )
-                }
-            }
-            subtitleText?.let {
-                Text(
-                    text = subtitleText,
-                    style = AppTheme.typography.bodyMedium,
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 1
-                )
+            ) {
+                bottomLevel.invoke()
             }
         }
     }

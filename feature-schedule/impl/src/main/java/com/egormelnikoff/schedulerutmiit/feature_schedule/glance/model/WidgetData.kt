@@ -7,7 +7,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.g
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.review.SummaryState
+import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.SummaryState
 import kotlinx.serialization.Serializable
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -42,6 +42,7 @@ internal data class WidgetData(
                 }
 
                 val summaryState = SummaryState(
+                    name = schedule?.shortName.orEmpty(),
                     timetable = s.timetable,
                     periodicEvents = periodicEvents,
                     nonPeriodicEvents = nonPeriodicEvents

@@ -13,6 +13,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.Sched
 
 @Composable
 internal fun ScheduleListFooterWidget(
+    isButtonEnabled: Boolean,
     onAction: (ScheduleListAction) -> Unit
 ) {
     AppButton(
@@ -21,6 +22,7 @@ internal fun ScheduleListFooterWidget(
             .padding(
                 horizontal = AppTheme.paddings.padding16
             ),
+        enabled = isButtonEnabled,
         buttonType = ButtonType.FILLED,
         buttonTitle = stringResource(R.string.schedule_make_default),
         onClick = {
