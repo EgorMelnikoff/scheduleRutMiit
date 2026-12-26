@@ -21,7 +21,9 @@ internal sealed interface AddScheduleAction {
 
     data object OnSaveClicked : AddScheduleAction
 
-    data class OnShowBackDialog(val show: Boolean) : AddScheduleAction
+    data object OnBackSheetDismiss : AddScheduleAction
+
+    data object OnBackConfirm : AddScheduleAction
 
     data class OnShowDialogDate(val show: Boolean) : AddScheduleAction
 }

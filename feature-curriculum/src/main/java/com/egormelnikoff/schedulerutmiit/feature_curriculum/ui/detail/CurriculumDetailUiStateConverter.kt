@@ -58,7 +58,7 @@ internal class CurriculumDetailUiStateConverter @Inject constructor() {
 
     private fun Map<String, List<Lecturer>>.findLecturers(subjectName: String): List<Lecturer> {
         return filterKeys { subject ->
-            subjectName.startsWith(subject, ignoreCase = true)
+            subjectName.substringBeforeLast(" (").equals(subject, ignoreCase = true)
         }
             .values
             .flatten()

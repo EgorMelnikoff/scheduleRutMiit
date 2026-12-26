@@ -35,7 +35,7 @@ internal fun AddScheduleScreenWidget(
                 titleText = stringResource(R.string.schedule_create_schedule),
                 rounded = true,
                 navAction = {
-                    onAction(AddScheduleAction.OnShowBackDialog(true))
+                    onAction(AddScheduleAction.OnBackClicked)
                 }
             )
         },
@@ -45,7 +45,7 @@ internal fun AddScheduleScreenWidget(
                     .fillMaxWidth()
                     .padding(horizontal = AppTheme.paddings.padding16),
                 buttonTitle = stringResource(R.string.schedule_create),
-                enabled = addScheduleState.isButtonEnabled,
+                enabled = addScheduleState.isValidSchedule,
                 onClick = {
                     onAction(AddScheduleAction.OnSaveClicked)
                 }
@@ -90,10 +90,10 @@ internal fun AddScheduleScreenWidget(
             dialogTitle = stringResource(R.string.schedule_exit),
             dialogText = stringResource(R.string.schedule_exit_message),
             onDismissRequest = {
-                onAction(AddScheduleAction.OnShowBackDialog(false))
+                onAction(AddScheduleAction.OnBackSheetDismiss)
             },
             onConfirmation = {
-                onAction(AddScheduleAction.OnBackClicked)
+                onAction(AddScheduleAction.OnBackConfirm)
             }
         )
     }

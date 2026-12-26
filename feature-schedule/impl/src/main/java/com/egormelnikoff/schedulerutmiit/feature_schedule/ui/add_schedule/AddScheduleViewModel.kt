@@ -37,15 +37,10 @@ internal class AddScheduleViewModel @Inject constructor(
                 )
             }
 
-            is AddScheduleAction.OnShowBackDialog -> updateState {
-                if (action.show) {
-                    copy(
-                        showBackDialog = true,
-                        showDialogDate = false
-                    )
-                } else {
-                    copy(showBackDialog = false)
-                }
+            is AddScheduleAction.OnBackConfirm -> onBackConfirm()
+
+            is AddScheduleAction.OnBackSheetDismiss -> updateState {
+                copy(showBackDialog = false)
             }
 
             is AddScheduleAction.OnShowDialogDate -> updateState {
@@ -62,13 +57,26 @@ internal class AddScheduleViewModel @Inject constructor(
     }
 
     private fun onBackClicked() {
+        if (screenState.isNotEmpty) {
+            updateState {
+                copy(
+                    showBackDialog = true,
+                    showDialogDate = false
+                )
+            }
+        } else {
+            onBackConfirm()
+        }
+    }
+
+    private fun onBackConfirm() {
         appRouter.onBack()
     }
 
     private fun onSaveClicked() {
         val state = screenState
 
-        if (!state.isButtonEnabled || state.startDate == null || state.endDate == null) return
+        if (!state.isValidSchedule || state.startDate == null || state.endDate == null) return
 
         viewModelScope.launch {
             val result = addCustomScheduleUseCase(

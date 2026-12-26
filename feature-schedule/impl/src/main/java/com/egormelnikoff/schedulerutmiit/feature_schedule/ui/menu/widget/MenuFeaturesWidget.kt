@@ -76,27 +76,10 @@ internal fun LazyListScope.menuFeaturesWidget(
                 AppActionItem(
                     title = stringResource(R.string.schedule_your_schedules),
                     icon = AppTheme.icons.list,
-                    color = Violet.copy(alpha = 0.5f),
+                    color = Red.copy(alpha = 0.5f),
                     onClick = {
                         onAction(MenuAction.OnSavedSchedulesClicked)
                     }
-                )
-
-                AppActionItem(
-                    title = stringResource(R.string.schedule_tasks),
-                    icon = AppTheme.icons.tasks,
-                    color = Red.copy(alpha = 0.5f),
-                    onClick = {
-                        onAction(MenuAction.OnTasksClicked)
-                    }
-                )
-
-                Box(
-                    modifier = Modifier.weight(1f)
-                )
-
-                Box(
-                    modifier = Modifier.weight(1f)
                 )
             }
         }
@@ -114,7 +97,7 @@ internal fun FlowRowScope.AppActionItem(
     Column(
         modifier = Modifier
             .weight(1f)
-            .width(72.dp)
+            .width(68.dp)
             .clip(
                 AppTheme.shapes.medium
             )
@@ -142,7 +125,7 @@ internal fun FlowRowScope.AppActionItem(
         ) {
             Box(
                 modifier = Modifier
-                    .size(60.dp)
+                    .size(54.dp)
                     .background(
                         color = AppTheme.colors.primaryContainer,
                         shape = AppTheme.shapes.medium

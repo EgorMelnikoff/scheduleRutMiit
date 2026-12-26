@@ -59,6 +59,24 @@ internal fun LazyListScope.menuUniversityWidget(
                     AppCell(
                         start = {
                             Icon(
+                                icon = AppTheme.icons.tasks,
+                                iconSize = 16.dp,
+                                iconColor = AppTheme.colors.onPrimaryContainer
+                            )
+                        },
+                        center = {
+                            TextBlock(
+                                text = stringResource(R.string.schedule_tasks),
+                            )
+                        },
+                        onClick = {
+                            onAction(MenuAction.OnTasksClicked)
+                        }
+                    )
+                }, {
+                    AppCell(
+                        start = {
+                            Icon(
                                 icon = AppTheme.icons.schema,
                                 iconSize = 16.dp,
                                 iconColor = AppTheme.colors.onPrimaryContainer

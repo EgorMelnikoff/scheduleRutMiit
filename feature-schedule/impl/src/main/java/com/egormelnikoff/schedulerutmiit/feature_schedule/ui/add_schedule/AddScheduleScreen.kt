@@ -15,7 +15,7 @@ fun AddScheduleScreen() {
     val addScheduleState = viewModel.state.collectAsStateWithLifecycle().value
 
     BackHandler {
-        viewModel.onAction(AddScheduleAction.OnShowBackDialog(true))
+        viewModel.onAction(AddScheduleAction.OnBackClicked)
     }
 
     AddScheduleScreenWidget(

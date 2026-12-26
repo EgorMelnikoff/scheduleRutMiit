@@ -78,7 +78,8 @@ internal class ScheduleListViewModel @AssistedInject constructor(
             is ScheduleListAction.OnRenameClicked -> onRenameClicked(action.scheduleId)
 
             is ScheduleListAction.OnDeleteClicked -> updateState {
-                setDeleteSheet(action.scheduleId)
+                setScheduleSheet(null)
+                    .setDeleteSheet(action.scheduleId)
             }
 
             ScheduleListAction.OnDismissDeleteSheet -> updateState {

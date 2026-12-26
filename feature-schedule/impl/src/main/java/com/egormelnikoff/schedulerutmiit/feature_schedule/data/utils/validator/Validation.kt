@@ -14,6 +14,14 @@ internal fun isValidSchedule(
     return !(name.isBlank() || start == null || end == null)
 }
 
+internal fun isNotEmptySchedule(
+    name: String,
+    start: LocalDate?,
+    end: LocalDate?
+): Boolean {
+    return name.isNotBlank() || start != null || end != null
+}
+
 internal fun isValidEvent(
     name: String,
     date: LocalDate?,
