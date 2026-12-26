@@ -9,6 +9,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
+import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.resolve
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
@@ -92,7 +93,6 @@ internal fun CurriculumDisciplineItemWidget(
             }
 
             discipline.itemGroups.forEach { itemGroup ->
-                if (itemGroup.displayText.isNotBlank()) {
                     add {
                         AppCell(
                             center = {
@@ -106,7 +106,7 @@ internal fun CurriculumDisciplineItemWidget(
                                     },
                                     subtitle = {
                                         TextBlock(
-                                            text = itemGroup.displayText,
+                                            text = itemGroup.displayText.resolve(),
                                             maxLines = 2
                                         )
                                     }
@@ -114,7 +114,7 @@ internal fun CurriculumDisciplineItemWidget(
                             }
                         )
                     }
-                }
+
             }
         }
     )

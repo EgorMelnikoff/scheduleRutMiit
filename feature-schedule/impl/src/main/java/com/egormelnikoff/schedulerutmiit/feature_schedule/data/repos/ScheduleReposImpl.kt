@@ -116,6 +116,9 @@ internal class ScheduleReposImpl @Inject constructor(
     override suspend fun delete(
         scheduleId: Long,
     ) {
+        if (source.value == ScheduleSource.ById(scheduleId)) {
+            source.value = ScheduleSource.Default
+        }
         scheduleLocal.deleteById(scheduleId)
     }
 

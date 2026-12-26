@@ -1,5 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail
 
+import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
+import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Item
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Lecturer
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Semester
@@ -63,8 +65,29 @@ internal class CurriculumDetailUiStateConverter @Inject constructor() {
             .distinctBy { it.id }
     }
 
-    private fun List<Item>.toDisplayText(): String {
-        return filter { item -> !item.name.isNullOrBlank() }
-            .joinToString(separator = ", ") { item -> item.name.orEmpty() }
+    private fun List<Item>.toDisplayText(): UiText {
+        val items = filter { item -> !item.name.isNullOrBlank() }
+
+
+        return UiText.Multi(
+            buildList {
+                items.forEachIndexed { index, item ->
+                    val name = item.name.orEmpty()
+                    if (item.hours != null) {
+                        add(
+                            UiText.Resource(R.string.curriculum_detail_name_with_hours_format, listOf(name, item.hours))
+                        )
+                    } else {
+                       add(UiText.Simple(name))
+                    }
+
+                    if (index != items.lastIndex) {
+                        add(
+                            UiText.Simple(", ")
+                        )
+                    }
+                }
+            }
+        )
     }
 }

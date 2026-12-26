@@ -22,7 +22,7 @@
     <string name="curriculum_detail_lecturer_search_hint">Search lecturer</string>
     <string name="curriculum_detail_retry">Retry</string>
     <string name="curriculum_detail_plan_saved">Curriculum saved</string>
-    <string name="curriculum_detail_hours_format">%1$d h</string>
+    <string name="curriculum_detail_name_with_hours_format">%1$s (%2$d h)</string>
     <string name="curriculum_plan_specialty">Specialty</string>
     <string name="curriculum_plan_enrollment_year">Enrollment year</string>
 </resources>

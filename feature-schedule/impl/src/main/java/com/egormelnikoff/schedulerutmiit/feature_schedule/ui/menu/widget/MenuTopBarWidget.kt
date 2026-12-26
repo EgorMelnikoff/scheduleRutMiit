@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.widget
 
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -21,16 +22,26 @@ internal fun MenuTopBarWidget(
         titleText = state.titleText?.resolve(),
         subtitleText = state.subtitleText?.resolve(),
         end = {
-            IconButton(
-                onClick = {
-                    onAction(MenuAction.OnSettingsClicked)
-                }
+            BadgedBox(
+                badge = {}
+//                if () {
+//                    Badge(
+//                        containerColor = AppTheme.colors.error,
+//                        contentColor = Color.Unspecified
+//                    )
+//                }
             ) {
-                Icon(
-                    modifier = Modifier.size(20.dp),
-                    imageVector = AppTheme.icons.settingsFill,
-                    contentDescription = null
-                )
+                IconButton(
+                    onClick = {
+                        onAction(MenuAction.OnSettingsClicked)
+                    }
+                ) {
+                    Icon(
+                        modifier = Modifier.size(20.dp),
+                        imageVector = AppTheme.icons.settingsFill,
+                        contentDescription = null
+                    )
+                }
             }
         },
         rounded = true,
