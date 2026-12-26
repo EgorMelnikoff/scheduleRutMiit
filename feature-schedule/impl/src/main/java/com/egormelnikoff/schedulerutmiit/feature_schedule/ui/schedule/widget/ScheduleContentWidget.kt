@@ -30,7 +30,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.Time
 internal fun ScheduleContentWidget(
     state: ScheduleUiState,
     schedule: Schedule,
-    timetableVo: TimetableVo,
+    timetableVo: TimetableVo?,
     scheduleCalendarState: CalendarState?,
     scheduleListState: LazyListState,
     contentPadding: PaddingValues,
@@ -52,13 +52,13 @@ internal fun ScheduleContentWidget(
         header = {
             ScheduleHeaderWidget(
                 schedule = schedule,
-                scheduleTypeName = timetableVo.timetable.timetableType.typeName,
+                scheduleTypeName = timetableVo?.timetable?.timetableType?.typeName,
                 scheduleView = state.scheduleView,
                 onAction = onAction
             )
         }
     ) { paddingValues ->
-        if (scheduleCalendarState != null) {
+        if (scheduleCalendarState != null && timetableVo != null) {
             AppPullToRefreshBox(
                 modifier = Modifier
                     .fillMaxSize()
@@ -130,11 +130,11 @@ internal fun ScheduleContentWidget(
     if (state.scheduleSheet) {
         ScheduleSheetWidget(
             schedule = schedule,
-            currentTimetable = timetableVo.timetable,
+            currentTimetable = timetableVo?.timetable,
             timetables = state.timetables,
             today = state.time.toLocalDate(),
             isSavedSchedule = state.isSaved,
-            haveHiddenEvents = timetableVo.haveHiddenEvents,
+            haveHiddenEvents = timetableVo?.haveHiddenEvents == true,
             haveNotEmptyTimetables = state.timetables.isNotEmpty(),
             onAction = onAction
         )

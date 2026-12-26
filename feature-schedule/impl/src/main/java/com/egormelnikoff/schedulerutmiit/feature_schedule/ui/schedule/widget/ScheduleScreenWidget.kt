@@ -130,7 +130,7 @@ internal fun ScheduleScreenWidget(
             val timetableVo = state.timetableVo
             val schedule = state.schedule
 
-            if (timetableVo == null || schedule == null) {
+            if (schedule == null) {
                 EmptyScreen(
                     title = stringResource(R.string.schedule_shrug),
                     subtitle = stringResource(R.string.schedule_empty_here),

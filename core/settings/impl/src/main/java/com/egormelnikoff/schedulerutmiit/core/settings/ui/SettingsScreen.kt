@@ -238,6 +238,7 @@ fun SettingsScreen(
                                             subtitle = {
                                                 TextBlock(
                                                     text = stringResource(R.string.settings_use_image_subtitle),
+                                                    maxLines = 2,
                                                     typography = AppTheme.typography.bodyMedium,
                                                     color = AppTheme.colors.onPrimaryContainer,
                                                 )

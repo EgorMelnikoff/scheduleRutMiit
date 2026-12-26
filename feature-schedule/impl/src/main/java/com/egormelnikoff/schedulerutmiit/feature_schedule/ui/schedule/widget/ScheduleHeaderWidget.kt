@@ -67,17 +67,19 @@ internal fun ScheduleHeaderWidget(
                     )
                 }
             }
-            IconButton(
-                onClick = {
-                    onAction(ScheduleAction.OnMenuVertClicked)
+            if (scheduleTypeName != null) {
+                IconButton(
+                    onClick = {
+                        onAction(ScheduleAction.OnMenuVertClicked)
+                    }
+                ) {
+                    Icon(
+                        modifier = Modifier.size(24.dp),
+                        imageVector = AppTheme.icons.moreVert,
+                        contentDescription = null,
+                        tint = AppTheme.colors.onBackground
+                    )
                 }
-            ) {
-                Icon(
-                    modifier = Modifier.size(24.dp),
-                    imageVector = AppTheme.icons.moreVert,
-                    contentDescription = null,
-                    tint = AppTheme.colors.onBackground
-                )
             }
         }
     )
