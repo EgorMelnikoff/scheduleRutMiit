@@ -4,17 +4,20 @@ import androidx.lifecycle.viewModelScope
 import com.egormelnikoff.schedulerutmiit.core.common.time_provider.TimeProvider
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
+import com.egormelnikoff.schedulerutmiit.core.settings.api.domain.CheckLatestReleaseUseCase
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.observer.ObserveSummaryUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 internal class MenuViewModel @Inject constructor(
     private val observeSummaryUseCase: ObserveSummaryUseCase,
+    private val checkLatestReleaseUseCase: CheckLatestReleaseUseCase,
     private val timeProvider: TimeProvider,
     private val appRouter: AppRouter,
     private val converter: MenuUiStateConverter,
@@ -36,10 +39,20 @@ internal class MenuViewModel @Inject constructor(
         observeSummaryUseCase()
             .onEach { summary ->
                 updateState {
-                    copy(summaryState = summary)
+                    copy(summary = summary)
                 }
             }
             .launchIn(viewModelScope)
+
+        viewModelScope.launch {
+            val updatesAvailable = checkLatestReleaseUseCase()
+
+            updateState {
+                copy(
+                    updatesAvailable = updatesAvailable
+                )
+            }
+        }
     }
 
     override fun onAction(action: MenuAction) {

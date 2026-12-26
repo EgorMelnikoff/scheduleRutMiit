@@ -1,10 +1,8 @@
-package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu
+package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model
 
 import com.egormelnikoff.schedulerutmiit.core.common.extension.toLocalTimeWithTimeZone
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getCurrentWeek
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getEventsForDate
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -12,7 +10,7 @@ import java.time.LocalTime
 
 internal val eveningTime: LocalTime = LocalTime.of(18, 0)
 
-internal data class SummaryState(
+internal data class Summary(
     val scheduleName: String,
     val timetableName: String,
     val date: LocalDate,
@@ -25,7 +23,7 @@ internal data class SummaryState(
             timetable: Timetable,
             periodicEvents: Map<Int, Map<DayOfWeek, List<Event>>>?,
             nonPeriodicEvents: Map<LocalDate, List<Event>>?
-        ): SummaryState {
+        ): Summary {
             val dateTime = LocalDateTime.now()
             var date = dateTime.toLocalDate()
             var events = timetable.getEventsForDate(
@@ -57,7 +55,7 @@ internal data class SummaryState(
                 )
             }
 
-            return SummaryState(
+            return Summary(
                 scheduleName = name,
                 timetableName = timetable.timetableType.typeName,
                 date = date,

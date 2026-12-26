@@ -3,6 +3,7 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu
 import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.dayMonthYearFormatter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Summary
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.model.ImageVo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.DayPeriod
 import java.time.LocalDate
@@ -11,18 +12,19 @@ import javax.inject.Inject
 internal class MenuUiStateConverter @Inject constructor() {
     fun toUiState(state: MenuState): MenuUiState {
         return MenuUiState(
-            titleText = state.summaryState?.let {
+            titleText = state.summary?.let {
                 UiText.Simple(it.scheduleName)
             },
-            subtitleText = state.summaryState?.let {
+            subtitleText = state.summary?.let {
                 UiText.Simple(it.timetableName)
             },
+            updatesAvailable = state.updatesAvailable,
             image = ImageVo(
                 dayPeriod = state.dayPeriod,
                 title = getTitleText(state.dayPeriod),
                 subtitle = getSubtitleText(
                     state.currentDate,
-                    state.summaryState
+                    state.summary
                 )
             )
         )
@@ -40,15 +42,15 @@ internal class MenuUiStateConverter @Inject constructor() {
 
     private fun getSubtitleText(
         date: LocalDate?,
-        summaryState: SummaryState?
+        summary: Summary?
     ): UiText? {
-        if (date == null || summaryState == null) {
+        if (date == null || summary == null) {
             return null
         }
 
         return UiText.Multi(
             buildList {
-                when (summaryState.date) {
+                when (summary.date) {
                     date -> {
                         add(UiText.Resource(R.string.schedule_today))
                     }
@@ -58,20 +60,20 @@ internal class MenuUiStateConverter @Inject constructor() {
                     }
 
                     else -> {
-                        add(UiText.Simple(summaryState.date.format(dayMonthYearFormatter)))
+                        add(UiText.Simple(summary.date.format(dayMonthYearFormatter)))
                     }
                 }
 
                 add(UiText.Simple(" "))
 
-                if (summaryState.events.isEmpty()) {
+                if (summary.events.isEmpty()) {
                     add(UiText.Resource(R.string.schedule_no_events))
                 } else {
                     add(
                         UiText.Plural(
                             R.plurals.schedule_events,
-                            summaryState.events.size,
-                            listOf(summaryState.events.size)
+                            summary.events.size,
+                            listOf(summary.events.size)
                         )
                     )
                 }

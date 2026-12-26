@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
@@ -65,7 +66,9 @@ internal class CurriculumListViewModel @Inject constructor(
 
                     try {
                         curriculumRepos.fetchEduPlans()
-                    } catch (e: Throwable) {
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
                         _uiEventFlow.sendErrorEvent(e.toAppError())
                         updateState { copy(error = e.toAppError(), isLoading = false) }
                         null

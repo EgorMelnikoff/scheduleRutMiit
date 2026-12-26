@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
+import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendErrorEvent
@@ -201,40 +202,49 @@ internal class ScheduleListViewModel @AssistedInject constructor(
     }
 
     private fun onImportData(uri: Uri?) {
-        viewModelScope.launch {
+        launchToCoroutine(
+            handler = errorHandler(
+                tag = "Import"
+            ) { throwable ->
+                viewModelScope.launch {
+                    _uiEventFlow.sendErrorEvent(throwable.toAppError())
+                }
+            }
+        ) {
             if (uri == null) {
                 _uiEventFlow.sendEvent(
                     UiEvent.WarningMessage(
-                        UiText.Resource(com.egormelnikoff.schedulerutmiit.core.common.R.string.common_no_data)
+                        UiText.Resource(R.string.schedule_no_data)
                     )
                 )
-                return@launch
+                return@launchToCoroutine
             }
-            try {
-                importDataUseCase(uri)
-                _uiEventFlow.sendEvent(
-                    UiEvent.SuccessMessage(
-                        UiText.Resource(R.string.schedule_success)
-                    )
+
+            importDataUseCase(uri)
+            _uiEventFlow.sendEvent(
+                UiEvent.SuccessMessage(
+                    UiText.Resource(R.string.schedule_success)
                 )
-            } catch (e: Exception) {
-                _uiEventFlow.sendErrorEvent(e.toAppError())
-            }
+            )
         }
     }
 
     private fun onExportData(uri: Uri) {
-        viewModelScope.launch {
-            try {
-                exportDataUseCase(uri)
-                _uiEventFlow.sendEvent(
-                    UiEvent.InfoMessage(
-                        UiText.Resource(R.string.schedule_success)
-                    )
-                )
-            } catch (e: Exception) {
-                _uiEventFlow.sendErrorEvent(e.toAppError())
+        launchToCoroutine(
+            handler = errorHandler(
+                tag = "Export"
+            ) { throwable ->
+                viewModelScope.launch {
+                    _uiEventFlow.sendErrorEvent(throwable.toAppError())
+                }
             }
+        ) {
+            exportDataUseCase(uri)
+            _uiEventFlow.sendEvent(
+                UiEvent.InfoMessage(
+                    UiText.Resource(R.string.schedule_success)
+                )
+            )
         }
     }
 

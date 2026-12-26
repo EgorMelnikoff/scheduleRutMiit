@@ -8,5 +8,6 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.model.ImageVo
 internal data class MenuUiState(
     val titleText: UiText?,
     val subtitleText: UiText?,
-    val image: ImageVo
+    val image: ImageVo,
+    val updatesAvailable: Boolean,
 )

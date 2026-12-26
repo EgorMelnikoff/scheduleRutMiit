@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
@@ -66,6 +67,8 @@ internal class SearchViewModel @Inject constructor(
 
                     try {
                         searchUseCase(params)
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         _uiEventFlow.sendErrorEvent(e.toAppError())
                         setDefaultSearchState()

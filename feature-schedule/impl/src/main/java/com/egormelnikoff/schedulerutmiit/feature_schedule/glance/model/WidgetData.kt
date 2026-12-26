@@ -7,7 +7,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.g
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.SummaryState
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Summary
 import kotlinx.serialization.Serializable
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -47,7 +47,7 @@ internal data class WidgetData(
                     }
                 }
 
-                val summaryState = SummaryState(
+                val summary = Summary(
                     name = schedule?.shortName.orEmpty(),
                     timetable = s.timetable,
                     periodicEvents = periodicEvents,
@@ -64,13 +64,13 @@ internal data class WidgetData(
                 }
 
 
-                val dateType = when (summaryState.date) {
+                val dateType = when (summary.date) {
                     today -> WidgetDateType.TODAY
                     today.plusDays(1) -> WidgetDateType.TOMORROW
                     else -> WidgetDateType.OTHER
                 }
 
-                val dateString = summaryState.date.format(dayMonthNameFormatter)
+                val dateString = summary.date.format(dayMonthNameFormatter)
 
                 val eventsExtraData = timetableWithEvents.eventsExtraData.groupBy { it.eventId }
 
@@ -78,12 +78,12 @@ internal data class WidgetData(
                     scheduleString = scheduleString,
                     dateString = dateString,
                     dateType = dateType,
-                    currentWeek = summaryState.currentWeek,
-                    events = summaryState.events.mapValues { entry ->
+                    currentWeek = summary.currentWeek,
+                    events = summary.events.mapValues { entry ->
                         entry.value.map {
                             val eventExtraData = eventsExtraData.findEventExtra(
                                 eventId = it.id,
-                                date = summaryState.date,
+                                date = summary.date,
                                 eventExtraPolicy = eventExtraPolicy
                             )
                             WidgetDataEventItem(

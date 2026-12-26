@@ -228,40 +228,49 @@ internal class ScheduleViewModel @Inject constructor(
     }
 
     private fun onImportData(uri: Uri?) {
-        viewModelScope.launch {
+        launchToCoroutine(
+            handler = errorHandler(
+                tag = "Import"
+            ) { throwable ->
+                viewModelScope.launch {
+                    _uiEventFlow.sendErrorEvent(throwable.toAppError())
+                }
+            }
+        ) {
             if (uri == null) {
                 _uiEventFlow.sendEvent(
                     UiEvent.WarningMessage(
                         UiText.Resource(R.string.schedule_no_data)
                     )
                 )
-                return@launch
+                return@launchToCoroutine
             }
-            try {
-                importDataUseCase(uri)
-                _uiEventFlow.sendEvent(
-                    UiEvent.SuccessMessage(
-                        UiText.Resource(R.string.schedule_success)
-                    )
+
+            importDataUseCase(uri)
+            _uiEventFlow.sendEvent(
+                UiEvent.SuccessMessage(
+                    UiText.Resource(R.string.schedule_success)
                 )
-            } catch (e: Exception) {
-                _uiEventFlow.sendErrorEvent(e.toAppError())
-            }
+            )
         }
     }
 
     private fun onExportData(uri: Uri) {
-        viewModelScope.launch {
-            try {
-                exportDataUseCase(uri)
-                _uiEventFlow.sendEvent(
-                    UiEvent.InfoMessage(
-                        UiText.Resource(R.string.schedule_success)
-                    )
-                )
-            } catch (e: Exception) {
-                _uiEventFlow.sendErrorEvent(e.toAppError())
+        launchToCoroutine(
+            handler = errorHandler(
+                tag = "Export"
+            ) { throwable ->
+                viewModelScope.launch {
+                    _uiEventFlow.sendErrorEvent(throwable.toAppError())
+                }
             }
+        ) {
+            exportDataUseCase(uri)
+            _uiEventFlow.sendEvent(
+                UiEvent.InfoMessage(
+                    UiText.Resource(R.string.schedule_success)
+                )
+            )
         }
     }
 

@@ -7,6 +7,7 @@ import androidx.work.WorkerParameters
 import com.egormelnikoff.schedulerutmiit.core.settings.api.repos.SettingsRepos
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import kotlin.coroutines.cancellation.CancellationException
 
 @HiltWorker
 internal class FetchLatestReleaseWorker @AssistedInject constructor(
@@ -18,6 +19,8 @@ internal class FetchLatestReleaseWorker @AssistedInject constructor(
         return try {
             settingsRepos.updateLatestRelease()
             Result.success()
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             Result.retry()
         }

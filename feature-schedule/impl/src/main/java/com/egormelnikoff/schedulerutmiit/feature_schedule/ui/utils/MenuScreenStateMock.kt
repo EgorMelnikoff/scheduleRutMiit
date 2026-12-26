@@ -7,5 +7,6 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.model.ImageVo
 internal val menuUiStateMock = MenuUiState(
     titleText = UiText.Simple("Добрый день!"),
     subtitleText = UiText.Simple("Сегодня пар нет"),
-    image = ImageVo()
+    image = ImageVo(),
+    updatesAvailable = false
 )
