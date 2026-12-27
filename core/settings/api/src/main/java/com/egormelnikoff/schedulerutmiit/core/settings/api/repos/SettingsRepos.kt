@@ -28,8 +28,10 @@ interface SettingsRepos {
 
     fun observeAppSettings(): Flow<AppSettings>
     fun observeThemePreferences(): Flow<ThemePreferences>
+    fun observeUsedImageInMenu(): Flow<Boolean>
     suspend fun updateLatestRelease(): LatestRelease
     suspend fun getLatestRelease() : LatestRelease?
+
     suspend fun getEventExtraPolicy() : EventExtraPolicy
     suspend fun getTimetablesDeletable(): Boolean
 

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.egormelnikoff.schedulerutmiit.core.settings.api.model.AppSettings
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -17,7 +16,6 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.menuUiStateMo
 @Composable
 internal fun MenuScreenWidget(
     contentPadding: PaddingValues,
-    appSettings: AppSettings?,
     state: MenuUiState,
     onAction: (MenuAction) -> Unit,
 ) {
@@ -34,7 +32,7 @@ internal fun MenuScreenWidget(
             paddingValues = paddingValues,
             itemSpacing = AppTheme.paddings.padding16,
         ) {
-            if (appSettings?.usedImageInReview == true) {
+            if (state.image != null) {
                 menuImageWidget(state.image)
             }
 
@@ -56,7 +54,6 @@ internal fun MenuScreenWidgetWithImagePreview() {
         MenuScreenWidget(
             contentPadding = PaddingValues(AppTheme.paddings.none),
             state = menuUiStateMock,
-            appSettings = null,
             onAction = {}
         )
     }
@@ -69,7 +66,6 @@ internal fun MenuScreenWidgetWithoutImagePreview() {
         MenuScreenWidget(
             contentPadding = PaddingValues(AppTheme.paddings.none),
             state = menuUiStateMock,
-            appSettings = null,
             onAction = {}
         )
     }

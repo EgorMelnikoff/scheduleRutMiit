@@ -18,7 +18,7 @@ fun LocalDateTime.toUtcDateTime(
     .withZoneSameInstant(ZoneOffset.UTC)
     .toLocalDateTime()
 
-fun emptyDateTime(): LocalDateTime = LocalDateTime.of(0, 0, 0, 0, 0)
+fun emptyDateTime(): LocalDateTime = LocalDateTime.of(0, 1, 1, 0, 0)
 
 fun LocalDateTime.replaceDate(
     date: LocalDate

@@ -36,16 +36,14 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_schedule.AddSch
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.hidden_events.HiddenEventsScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.MenuScreen
-import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.rename_schedule.RenameScheduleScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScreenSchedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.ScheduleListScreen
 import com.egormelnikoff.schedulerutmiit.news.ui.detail.NewsScreen
 import com.egormelnikoff.schedulerutmiit.news.ui.list.NewsScreen
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonScreen
 import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchScreen
-import com.egormelnikoff.schedulerutmiit.tasks.ui.add_task.AddTaskScreen
-import com.egormelnikoff.schedulerutmiit.tasks.ui.edit_task.EditTaskScreen
-import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TasksScreen
+import com.egormelnikoff.schedulerutmiit.tasks.ui.detail.TaskDetailScreen
+import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TaskListScreen
 
 @Composable
 fun ScheduleRutMiitApp(
@@ -59,7 +57,6 @@ fun ScheduleRutMiitApp(
         RootHost(
             pageHost = {
                 PageHost(
-                    settingsState = settingsState,
                     appRouter = appRouter,
                 )
             },
@@ -74,7 +71,6 @@ fun ScheduleRutMiitApp(
 @Composable
 fun PageHost(
     appRouter: AppRouter,
-    settingsState: SettingsState,
 ) {
     val newsLazyListState = rememberLazyStaggeredGridState()
 
@@ -109,7 +105,6 @@ fun PageHost(
                 entry<Route.Page.Menu> {
                     MenuScreen(
                         contentPadding = contentPadding,
-                        appSettings = settingsState.appSettings
                     )
                 }
 
@@ -222,12 +217,12 @@ fun RootHost(
                 )
             }
 
-            entry<Route.Dialog.AddTask> {
-                AddTaskScreen()
+            entry<Route.Dialog.TaskDetail> { screen ->
+                TaskDetailScreen(screen)
             }
 
-            entry<Route.Dialog.AddSchedule> {
-                AddScheduleScreen()
+            entry<Route.Dialog.AddSchedule> { screen ->
+                AddScheduleScreen(screen)
             }
 
             entry<Route.Dialog.Search> {
@@ -235,7 +230,7 @@ fun RootHost(
             }
 
             entry<Route.Dialog.TaskList> {
-                TasksScreen()
+                TaskListScreen()
             }
 
             entry<Route.Dialog.ScheduleList> { screen ->
@@ -250,10 +245,6 @@ fun RootHost(
                 NewsScreen(screen)
             }
 
-            entry<Route.Dialog.TaskDetail> { screen ->
-                EditTaskScreen(screen)
-            }
-
             entry<Route.Dialog.EditEvent> { screen ->
                 AddEventScreen(screen)
             }
@@ -264,10 +255,6 @@ fun RootHost(
 
             entry<Route.Dialog.CurriculumDetail> { screen ->
                 CurriculumDetailScreen(screen)
-            }
-
-            entry<Route.Dialog.RenameSchedule> { screen ->
-                RenameScheduleScreen(screen)
             }
 
             entry<Route.Dialog.HiddenEventsList> { screen ->

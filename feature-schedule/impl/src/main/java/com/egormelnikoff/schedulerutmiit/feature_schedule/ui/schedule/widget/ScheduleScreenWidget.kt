@@ -85,7 +85,7 @@ internal fun ScheduleScreenWidget(
                                         imageVector = AppTheme.icons.add,
                                         shape = shape,
                                         onClick = {
-                                            onAction(ScheduleAction.OnOpenDialog(Route.Dialog.AddSchedule))
+                                            onAction(ScheduleAction.OnOpenDialog(Route.Dialog.AddSchedule()))
                                         },
                                     )
                                 }

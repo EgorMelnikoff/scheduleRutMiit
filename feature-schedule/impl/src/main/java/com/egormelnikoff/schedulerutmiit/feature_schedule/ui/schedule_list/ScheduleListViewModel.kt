@@ -120,7 +120,7 @@ internal class ScheduleListViewModel @AssistedInject constructor(
     }
 
     private fun onAddClicked() {
-        appRouter.navigateTo(Route.Dialog.AddSchedule)
+        appRouter.navigateTo(Route.Dialog.AddSchedule())
     }
 
     private fun onSearchClicked() {
@@ -177,7 +177,7 @@ internal class ScheduleListViewModel @AssistedInject constructor(
         }
 
         appRouter.navigateTo(
-            Route.Dialog.RenameSchedule(
+            Route.Dialog.AddSchedule(
                 scheduleId = scheduleId
             )
         )

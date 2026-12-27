@@ -5,8 +5,8 @@ import com.egormelnikoff.schedulerutmiit.tasks.data.local.dao.TaskCompletionDao
 import com.egormelnikoff.schedulerutmiit.tasks.data.local.dao.TaskDao
 import com.egormelnikoff.schedulerutmiit.tasks.data.local.entity.TaskCompletionEntity
 import com.egormelnikoff.schedulerutmiit.tasks.data.local.entity.TaskEntity
+import com.egormelnikoff.schedulerutmiit.tasks.domain.model.CreateTask
 import com.egormelnikoff.schedulerutmiit.tasks.domain.model.Task
-import com.egormelnikoff.schedulerutmiit.tasks.ui.add_task.AddTaskForm
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -17,30 +17,28 @@ internal class TaskLocal @Inject constructor(
     val taskDao: TaskDao,
     val taskCompletionDao: TaskCompletionDao
 ) {
-    suspend fun save(addTaskForm: AddTaskForm) = db.withTransaction {
+    suspend fun save(createTask: CreateTask) = db.withTransaction {
         val taskId = taskDao.insert(
             TaskEntity(
-                text = addTaskForm.text
+                text = createTask.text
             )
         )
 
-        val dates = generateSequence(addTaskForm.startDate) { date ->
-            date.plusDays(1).takeIf { it <= addTaskForm.endDate }
+        val dates = generateSequence(createTask.startDate) { date ->
+            date.plusDays(1).takeIf { it <= createTask.endDate }
         }.toList()
 
-        addTaskForm.time?.let {
-            val completions = dates.map { date ->
-                TaskCompletionEntity(
-                    taskId = taskId,
-                    date = date,
-                    time = addTaskForm.time,
-                    tag = addTaskForm.tag,
-                    isCompleted = false
-                )
-            }
-
-            taskCompletionDao.insertAll(completions)
+        val completions = dates.map { date ->
+            TaskCompletionEntity(
+                taskId = taskId,
+                date = date,
+                time = createTask.time,
+                tag = createTask.tag,
+                isCompleted = false
+            )
         }
+
+        taskCompletionDao.insertAll(completions)
 
         return@withTransaction
     }

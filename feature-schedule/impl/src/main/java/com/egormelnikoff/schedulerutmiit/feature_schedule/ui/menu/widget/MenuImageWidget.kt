@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -30,7 +31,6 @@ internal fun LazyListScope.menuImageWidget(
             shape = AppTheme.shapes.large
         ) {
             Box {
-
                 Image(
                     modifier = Modifier
                         .fillMaxSize()
@@ -47,9 +47,12 @@ internal fun LazyListScope.menuImageWidget(
                 )
 
                 Column(
-                    modifier = Modifier.padding(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(
                         AppTheme.paddings.padding12
-                    )
+                    ),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
                         text = image.title.resolve() + "!",

@@ -10,6 +10,7 @@ internal data class MenuState(
     val currentDate: LocalDate? = null,
     val dayPeriod: DayPeriod = DayPeriod.DAY,
     val summary: Summary? = null,
+    val usedImage: Boolean = false,
     val updatesAvailable: Boolean = false,
 ) {
     fun setDate(dateTime: LocalDateTime) = copy(

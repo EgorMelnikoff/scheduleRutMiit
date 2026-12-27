@@ -7,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.egormelnikoff.schedulerutmiit.core.settings.api.model.AppSettings
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.Initialize
@@ -18,7 +17,6 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.menuUiStateMo
 @Composable
 fun MenuScreen(
     contentPadding: PaddingValues,
-    appSettings: AppSettings?,
 ) {
     val viewModel = hiltViewModel<MenuViewModel>()
     viewModel.Initialize()
@@ -27,7 +25,6 @@ fun MenuScreen(
     MenuScreenWidget(
         contentPadding = contentPadding,
         state = state,
-        appSettings = appSettings,
         onAction = { action ->
             viewModel.onAction(action)
         }
@@ -41,7 +38,6 @@ internal fun MenuScreenPreview(){
         MenuScreenWidget(
             contentPadding = PaddingValues(AppTheme.paddings.none),
             state = menuUiStateMock,
-            appSettings = null,
             onAction = {}
         )
     }

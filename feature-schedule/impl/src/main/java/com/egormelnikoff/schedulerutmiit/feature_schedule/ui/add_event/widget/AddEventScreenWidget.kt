@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.egormelnikoff.schedulerutmiit.core.common.extension.toUtcDateTime
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.bottom_sheet.BottomSheetDatePicker
 import com.egormelnikoff.schedulerutmiit.core.ui.components.pager.AppPagerScreen
@@ -16,7 +15,6 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.time_picker.AppTimeP
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.LoadingScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventState
@@ -33,10 +31,8 @@ internal fun AddEventScreenWidget(
     Scaffold(
         topBar = {
             AppCenteredTopBar(
-                titleText = if (state is AddEventState.Loaded && state.editForm.isEdit) {
-                    stringResource(
-                        R.string.schedule_editing
-                    )
+                titleText = if (state.isEdit) {
+                    stringResource(R.string.schedule_editing)
                 } else {
                     stringResource(R.string.schedule_create_class)
                 },
@@ -47,145 +43,140 @@ internal fun AddEventScreenWidget(
             )
         }
     ) { contentPadding ->
-        when (state) {
-            is AddEventState.Loaded -> {
-                val pagerState = rememberPagerState(
-                    initialPage = 0
-                ) { 3 }
+        val pagerState = rememberPagerState(
+            initialPage = 0
+        ) { 3 }
 
-                AppPagerScreen(
-                    pagerState = pagerState,
-                    isNextEnabled = { page ->
-                        when (page) {
-                            0 -> state.editForm.name.isNotBlank()
-                            1 -> state.editForm.date != null && state.editForm.startTime != null && state.editForm.endTime != null && (state.timetable.recurrence != null && state.editForm.interval != -1 || state.timetable.recurrence == null)
-                            2 -> state.editForm.isValid
-                            else -> true
-                        }
-                    },
-                    onFinish = {
-                        state.editForm.date?.let {
-                            val startDateTime =
-                                state.editForm.startTime?.toUtcDateTime(it)
-                            val endDateTime =
-                                state.editForm.endTime?.toUtcDateTime(it)
-                            if (startDateTime != null && endDateTime != null) {
-                                onAction(AddEventAction.OnSaveClicked)
-                            }
-                        }
-                        onAction(AddEventAction.OnBackClicked)
-                    },
-                    paddingValues = PaddingValues(
-                        start = AppTheme.paddings.padding16,
-                        end = AppTheme.paddings.padding16,
-                        top = contentPadding.calculateTopPadding() + AppTheme.paddings.padding12,
-                        bottom = contentPadding.calculateBottomPadding()
-                    ),
-                    finishTitle = if (state.editForm.isEdit) {
-                        stringResource(R.string.schedule_save)
-                    } else {
-                        stringResource(R.string.schedule_create)
-                    }
-                ) { page ->
-                    when (page) {
-                        0 -> FirstStepAddEventWidget(
-                            focusManager = focusManager,
-                            state = state,
-                            onAction = onAction
-                        )
+        AppPagerScreen(
+            pagerState = pagerState,
+            isNextEnabled = { page ->
+                when (page) {
+                    0 -> state.name.isNotBlank()
 
-                        1 -> SecondStepAddEventWidget(
-                            focusManager = focusManager,
-                            state = state,
-                            onAction = onAction
-                        )
+                    1 -> state.timetable?.let { timetable ->
+                        state.date != null &&
+                                state.startTime != null &&
+                                state.endTime != null &&
+                                (timetable.recurrence != null && state.interval != -1 || timetable.recurrence == null)
+                    } ?: false
 
-                        2 -> ThirdStepAddEventWidget(
-                            focusManager = focusManager,
-                            state = state,
-                            onAction = onAction
-                        )
-                    }
+                    2 -> state.isValid
+                    else -> true
                 }
-
-
-                if (state.showDialogDate) {
-                    BottomSheetDatePicker(
-                        selectedDate = state.editForm.date,
-                        onDateSelect = { date ->
-                            onAction(
-                                AddEventAction.OnDateChanged(
-                                    date
-                                )
-                            )
-                        },
-                        onShowDialog = { show ->
-                            onAction(
-                                AddEventAction.OnShowDialogDate(
-                                    show
-                                )
-                            )
-                        },
-                        startDate = state.timetable.startDate,
-                        endDate = state.timetable.endDate
-                    )
+            },
+            onFinish = {
+                if (state.date != null && state.startTime != null && state.endTime != null) {
+                    onAction(AddEventAction.OnSaveClicked)
                 }
-                if (state.showDialogStartTime) {
-                    AppTimePicker(
-                        selectedTime = state.editForm.startTime,
-                        onTimeSelect = { time ->
-                            onAction(AddEventAction.OnStartTimeChanged(time))
-                            if (state.editForm.startTime == null) {
-                                onAction(
-                                    AddEventAction.OnEndTimeChanged(
-                                        time.plusHours(1)
-                                            .plusMinutes(20)
-                                    )
-                                )
-                            }
-                        },
-                        onShowDialog = { show ->
-                            onAction(
-                                AddEventAction.OnShowDialogStartTime(
-                                    show
-                                )
-                            )
-                        },
-                    )
-                }
-                if (state.showDialogEndTime) {
-                    AppTimePicker(
-                        selectedTime = state.editForm.endTime,
-                        onTimeSelect = { time ->
-                            onAction(
-                                AddEventAction.OnEndTimeChanged(time)
-                            )
-                        },
-                        onShowDialog = { show ->
-                            onAction(
-                                AddEventAction.OnShowDialogEndTime(
-                                    show
-                                )
-                            )
-                        }
-                    )
-                }
-                if (state.showBackDialog) {
-                    AppAlertBottomSheet(
-                        dialogTitle = stringResource(R.string.schedule_exit),
-                        dialogText = stringResource(R.string.schedule_exit_message),
-                        onDismissRequest = {
-                            onAction(AddEventAction.OnShowBackDialog(false))
-                        },
-                        onConfirmation = {
-                            onAction(AddEventAction.OnBackClicked)
-                        }
-                    )
-                }
-
+            },
+            paddingValues = PaddingValues(
+                start = AppTheme.paddings.padding16,
+                end = AppTheme.paddings.padding16,
+                top = contentPadding.calculateTopPadding() + AppTheme.paddings.padding12,
+                bottom = contentPadding.calculateBottomPadding()
+            ),
+            finishTitle = if (state.isEdit) {
+                stringResource(R.string.schedule_save)
+            } else {
+                stringResource(R.string.schedule_create)
             }
+        ) { page ->
+            when (page) {
+                0 -> FirstStepAddEventWidget(
+                    focusManager = focusManager,
+                    state = state,
+                    onAction = onAction
+                )
 
-            is AddEventState.Loading -> LoadingScreen()
+                1 -> SecondStepAddEventWidget(
+                    focusManager = focusManager,
+                    state = state,
+                    onAction = onAction
+                )
+
+                2 -> ThirdStepAddEventWidget(
+                    focusManager = focusManager,
+                    state = state,
+                    onAction = onAction
+                )
+            }
+        }
+
+
+        if (state.showDialogDate) {
+            state.timetable?.let { timetable ->
+                BottomSheetDatePicker(
+                    selectedDate = state.date,
+                    onDateSelect = { date ->
+                        onAction(
+                            AddEventAction.OnDateChanged(
+                                date
+                            )
+                        )
+                    },
+                    onShowDialog = { show ->
+                        onAction(
+                            AddEventAction.OnShowDialogDate(
+                                show
+                            )
+                        )
+                    },
+                    startDate = timetable.startDate,
+                    endDate = timetable.endDate
+                )
+            }
+        }
+        if (state.showDialogStartTime) {
+            AppTimePicker(
+                selectedTime = state.startTime,
+                onTimeSelect = { time ->
+                    onAction(AddEventAction.OnStartTimeChanged(time))
+                    if (state.startTime == null) {
+                        onAction(
+                            AddEventAction.OnEndTimeChanged(
+                                time.plusHours(1)
+                                    .plusMinutes(20)
+                            )
+                        )
+                    }
+                },
+                onShowDialog = { show ->
+                    onAction(
+                        AddEventAction.OnShowDialogStartTime(
+                            show
+                        )
+                    )
+                },
+            )
+        }
+        if (state.showDialogEndTime) {
+            AppTimePicker(
+                selectedTime = state.endTime,
+                onTimeSelect = { time ->
+                    onAction(
+                        AddEventAction.OnEndTimeChanged(time)
+                    )
+                },
+                onShowDialog = { show ->
+                    onAction(
+                        AddEventAction.OnShowDialogEndTime(
+                            show
+                        )
+                    )
+                }
+            )
+        }
+        if (state.showBackDialog) {
+            AppAlertBottomSheet(
+                dialogTitle = stringResource(R.string.schedule_exit),
+                dialogText = stringResource(R.string.schedule_exit_message),
+                onDismissRequest = {
+                    onAction(AddEventAction.OnShowBackDialog(false))
+                },
+                onConfirmation = {
+                    onAction(AddEventAction.OnBackClicked)
+                }
+            )
         }
     }
 }

@@ -31,7 +31,6 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.Blue
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.Green
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.Red
-import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.Violet
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.MenuAction
 

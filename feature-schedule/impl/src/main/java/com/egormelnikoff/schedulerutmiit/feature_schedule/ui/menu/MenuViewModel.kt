@@ -5,6 +5,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.time_provider.TimeProvider
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.settings.api.domain.CheckLatestReleaseUseCase
+import com.egormelnikoff.schedulerutmiit.core.settings.api.repos.SettingsRepos
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.observer.ObserveSummaryUseCase
@@ -18,6 +19,7 @@ import javax.inject.Inject
 internal class MenuViewModel @Inject constructor(
     private val observeSummaryUseCase: ObserveSummaryUseCase,
     private val checkLatestReleaseUseCase: CheckLatestReleaseUseCase,
+    private val settingsRepos: SettingsRepos,
     private val timeProvider: TimeProvider,
     private val appRouter: AppRouter,
     private val converter: MenuUiStateConverter,
@@ -43,6 +45,14 @@ internal class MenuViewModel @Inject constructor(
                 }
             }
             .launchIn(viewModelScope)
+
+        settingsRepos.observeUsedImageInMenu().onEach { used ->
+            updateState {
+                copy(
+                    usedImage = used
+                )
+            }
+        }.launchIn(viewModelScope)
 
         viewModelScope.launch {
             val updatesAvailable = checkLatestReleaseUseCase()
@@ -76,7 +86,7 @@ internal class MenuViewModel @Inject constructor(
 
 
     private fun onCreateScheduleClicked() {
-        appRouter.navigateTo(Route.Dialog.AddSchedule)
+        appRouter.navigateTo(Route.Dialog.AddSchedule())
     }
 
     private fun onFindScheduleClicked() {
@@ -100,6 +110,6 @@ internal class MenuViewModel @Inject constructor(
     }
 
     private fun onRenameScheduleClicked(scheduleId: Long) {
-        appRouter.navigateTo(Route.Dialog.RenameSchedule(scheduleId))
+        appRouter.navigateTo(Route.Dialog.AddSchedule(scheduleId))
     }
 }

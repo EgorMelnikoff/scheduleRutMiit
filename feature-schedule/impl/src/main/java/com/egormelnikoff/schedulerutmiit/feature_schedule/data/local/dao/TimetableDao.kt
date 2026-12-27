@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy.Companion.REPLACE
 import androidx.room.Query
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.local.entity.TimetableEntity
+import java.time.LocalDate
 
 @Dao
 internal interface TimetableDao {
@@ -37,5 +38,12 @@ internal interface TimetableDao {
 
     @Query("UPDATE Schedules SET isDefaultSchedule = 0 WHERE ScheduleId != :timetableId AND namedScheduleId = :scheduleId")
     suspend fun setNonDefault(timetableId: Long, scheduleId: Long)
+
+    @Query("UPDATE Schedules SET startDate = :startDate, endDate = :endDate WHERE namedScheduleId = :scheduleId")
+    suspend fun updateDates(
+        scheduleId: Long,
+        startDate: LocalDate,
+        endDate: LocalDate
+    )
 
 }

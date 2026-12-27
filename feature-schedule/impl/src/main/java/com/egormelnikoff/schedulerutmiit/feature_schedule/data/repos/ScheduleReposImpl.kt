@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -137,11 +138,25 @@ internal class ScheduleReposImpl @Inject constructor(
 
     override suspend fun updateName(
         scheduleId: Long,
-        newName: String
+        newName: String,
+        newShortName: String
     ) {
         scheduleLocal.updateName(
             scheduleId = scheduleId,
-            newName = newName
+            newName = newName,
+            newShortName = newShortName
+        )
+    }
+
+    override suspend fun updateDates(
+        scheduleId: Long,
+        startDate: LocalDate,
+        endDate: LocalDate
+    ) {
+        scheduleLocal.updateDates(
+            scheduleId = scheduleId,
+            startDate = startDate,
+            endDate = endDate
         )
     }
 

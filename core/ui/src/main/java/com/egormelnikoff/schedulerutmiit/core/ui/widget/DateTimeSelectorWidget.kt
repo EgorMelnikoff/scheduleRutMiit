@@ -27,6 +27,7 @@ fun DateTimeSelectorWidget(
 ) {
     AppGridIslands(
         title = stringResource(R.string.ui_date_and_time),
+        backgroundColor = AppTheme.colors.primaryContainer,
         items = listOf(
             listOf {
                 AppCell(

@@ -4,6 +4,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.FetchSchedul
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
 
 internal interface ScheduleRepos {
     val currentSchedule: Flow<ScheduleWithTimetables?>
@@ -39,7 +40,14 @@ internal interface ScheduleRepos {
     suspend fun setDefault(scheduleId: Long)
     suspend fun updateName(
         scheduleId: Long,
-        newName: String
+        newName: String,
+        newShortName: String
+    )
+
+    suspend fun updateDates(
+        scheduleId: Long,
+        startDate: LocalDate,
+        endDate: LocalDate
     )
 
     suspend fun updateLastTimeUpdate(scheduleId: Long)

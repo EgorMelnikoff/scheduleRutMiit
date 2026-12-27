@@ -147,6 +147,10 @@ internal class SettingsLocal @Inject constructor(
         preferences.getLatestRelease()
     }
 
+    fun observeUsedImageInMenu() = context.dataStore.data.map { preferences ->
+        preferences[PreferencesKeys.USED_IMAGE_IN_REVIEW] ?: false
+    }
+
     fun Preferences.getEventView() = EventView(
         groupsVisible = this[PreferencesKeys.EVENT_GROUPS_VISIBILITY] ?: true,
         roomsVisible = this[PreferencesKeys.EVENT_ROOMS_VISIBILITY] ?: true,

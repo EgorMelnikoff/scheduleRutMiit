@@ -10,6 +10,7 @@ import com.egormelnikoff.schedulerutmiit.core.settings.data.local.AppInfoProvide
 import com.egormelnikoff.schedulerutmiit.core.settings.data.local.SettingsLocal
 import com.egormelnikoff.schedulerutmiit.core.settings.data.local.mapper.parseVersionCode
 import com.egormelnikoff.schedulerutmiit.core.settings.data.remote.LatestReleaseRemote
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -97,6 +98,10 @@ internal class SettingsReposImpl @Inject constructor(
         } else {
             latestRelease
         }
+    }
+
+    override fun observeUsedImageInMenu(): Flow<Boolean> {
+        return settingsLocal.observeUsedImageInMenu()
     }
 
     override suspend fun getEventExtraPolicy(): EventExtraPolicy {

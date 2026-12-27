@@ -37,15 +37,9 @@ internal fun EventScreenWidget(
                 ScaffoldLazyColumn(
                     paddingValues = paddingValues,
                 ) {
-                    eventGroupsWidget(state.event, onAction)
+                    eventDataWidget(state.event, onAction)
 
-                    eventRoomsWidget(state.event, onAction)
-
-                    eventLecturersWidget(state.event, onAction)
-
-                    eventCommentWidget(state.event, onAction)
-
-                    eventTagWidget(state.event, onAction)
+                    eventExtraWidget(state.event, onAction)
                 }
             }
 

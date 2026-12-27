@@ -78,7 +78,7 @@ internal fun ScheduleSheetWidget(
             onOpenRenameDialog = {
                 onAction(
                     ScheduleAction.OnOpenDialog(
-                        Route.Dialog.RenameSchedule(
+                        Route.Dialog.AddSchedule(
                             schedule.id
                         )
                     )

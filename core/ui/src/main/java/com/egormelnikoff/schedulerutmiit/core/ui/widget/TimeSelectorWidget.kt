@@ -24,6 +24,7 @@ fun TimeSelector(
 ) {
     AppRowIslands(
         title = stringResource(R.string.ui_time),
+        backgroundColor = AppTheme.colors.primaryContainer,
         items = listOf(
             {
                 AppCell(

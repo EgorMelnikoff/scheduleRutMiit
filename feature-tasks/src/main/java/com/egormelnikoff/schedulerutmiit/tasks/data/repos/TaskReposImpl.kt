@@ -1,9 +1,9 @@
 package com.egormelnikoff.schedulerutmiit.tasks.data.repos
 
 import com.egormelnikoff.schedulerutmiit.tasks.data.local.TaskLocal
+import com.egormelnikoff.schedulerutmiit.tasks.domain.model.CreateTask
 import com.egormelnikoff.schedulerutmiit.tasks.domain.model.Task
 import com.egormelnikoff.schedulerutmiit.tasks.domain.repos.TaskRepos
-import com.egormelnikoff.schedulerutmiit.tasks.ui.add_task.AddTaskForm
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 import javax.inject.Inject
@@ -11,8 +11,8 @@ import javax.inject.Inject
 internal class TaskReposImpl @Inject constructor(
     private val taskLocal: TaskLocal
 ): TaskRepos {
-    override suspend fun save(addTaskForm: AddTaskForm) {
-        taskLocal.save(addTaskForm)
+    override suspend fun save(createTask: CreateTask) {
+        taskLocal.save(createTask)
     }
 
     override suspend fun getByIdAndDate(

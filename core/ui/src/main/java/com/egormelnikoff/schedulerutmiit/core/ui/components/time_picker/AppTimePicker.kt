@@ -45,17 +45,17 @@ fun AppTimePicker(
         TimePicker(
             state = timePickerState,
             colors = TimePickerDefaults.colors(
-                clockDialColor = AppTheme.colors.primaryContainer,
+                clockDialColor = AppTheme.colors.secondaryContainer,
                 clockDialSelectedContentColor = AppTheme.colors.onPrimary,
-                clockDialUnselectedContentColor = AppTheme.colors.onPrimaryContainer,
+                clockDialUnselectedContentColor = AppTheme.colors.onSecondaryContainer,
                 selectorColor = AppTheme.colors.primary,
                 containerColor = AppTheme.colors.background,
 
                 timeSelectorSelectedContainerColor = AppTheme.colors.primary,
                 timeSelectorSelectedContentColor = AppTheme.colors.onPrimary,
 
-                timeSelectorUnselectedContainerColor = AppTheme.colors.primaryContainer,
-                timeSelectorUnselectedContentColor = AppTheme.colors.onPrimaryContainer
+                timeSelectorUnselectedContainerColor = AppTheme.colors.secondaryContainer,
+                timeSelectorUnselectedContentColor = AppTheme.colors.onSecondaryContainer
             )
         )
 

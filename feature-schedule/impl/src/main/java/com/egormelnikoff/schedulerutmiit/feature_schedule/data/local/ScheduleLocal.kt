@@ -11,6 +11,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.ScheduleWithTimetables
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.time.LocalDate
 import javax.inject.Inject
 
 internal class ScheduleLocal @Inject constructor(
@@ -67,15 +68,26 @@ internal class ScheduleLocal @Inject constructor(
 
     suspend fun updateName(
         scheduleId: Long,
-        newName: String
+        newName: String,
+        newShortName: String
     ) = scheduleDao.updateName(
         scheduleId = scheduleId,
         fullName = newName,
-        shortName = newName
+        shortName = newShortName
     )
 
     suspend fun updateLastTimeUpdate(scheduleId: Long) =
         scheduleDao.updateLastTimeUpdate(scheduleId)
+
+    suspend fun updateDates(
+        scheduleId: Long,
+        startDate: LocalDate,
+        endDate: LocalDate
+    ) = timetableDao.updateDates(
+        scheduleId = scheduleId,
+        startDate = startDate,
+        endDate = endDate
+    )
 
 
     suspend fun deleteById(

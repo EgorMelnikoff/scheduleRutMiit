@@ -26,4 +26,7 @@ internal data class EventVo(
     val comment: String,
     val tag: Int,
     val dialogDate: LocalDate?
-)
+) {
+    val isBaseWidgetVisible
+        get() = !rooms.isNullOrEmpty() || !groups.isNullOrEmpty() || !lecturers.isNullOrEmpty()
+}

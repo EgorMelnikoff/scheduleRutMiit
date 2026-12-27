@@ -13,6 +13,8 @@
     <string name="schedule_current_on">Current on</string>
     <string name="schedule_curriculum_list">Curriculums</string>
     <string name="schedule_dates">Dates</string>
+    <string name="schedule_start_date">Start date</string>
+    <string name="schedule_end_date">End date</string>
     <string name="schedule_day_off">Day off</string>
     <string name="schedule_day_with_week">%1$s, week %2$s</string>
     <string name="schedule_default">Default</string>
@@ -68,7 +70,6 @@
     <string name="schedule_lecturers">Lecturers</string>
     <string name="schedule_make_default">Make default</string>
     <string name="schedule_name">Schedule name</string>
-    <string name="schedule_name_hint">Name</string>
     <string name="schedule_news">News</string>
     <string name="schedule_no_classes">There are no more classes planned</string>
     <string name="schedule_no_data">No data</string>

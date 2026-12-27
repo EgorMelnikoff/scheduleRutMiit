@@ -1,12 +1,12 @@
 package com.egormelnikoff.schedulerutmiit.tasks.domain.repos
 
+import com.egormelnikoff.schedulerutmiit.tasks.domain.model.CreateTask
 import com.egormelnikoff.schedulerutmiit.tasks.domain.model.Task
-import com.egormelnikoff.schedulerutmiit.tasks.ui.add_task.AddTaskForm
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
 internal interface TaskRepos {
-    suspend fun save(addTaskForm: AddTaskForm)
+    suspend fun save(createTask: CreateTask)
 
     suspend fun getByIdAndDate(taskId: Long, date: LocalDate): Task
 

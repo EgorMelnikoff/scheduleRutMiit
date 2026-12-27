@@ -36,17 +36,21 @@ internal class ScheduleListConverter @Inject constructor() {
         return ScheduleItemVo(
             id = this.schedule.id,
             name = this.schedule.shortName,
-            description = UiText.Multi(
-                listOf(
-                    UiText.Resource(
-                        R.string.schedule_current_on
-                    ),
-                    UiText.Simple(" "),
-                    UiText.Simple(
-                        "${schedule.lastTimeUpdate.format(dayMonthNameFormatter.withLocale(Locale.getDefault()))}"
+            description = if (this.schedule.type != ScheduleType.MY) {
+                UiText.Multi(
+                    listOf(
+                        UiText.Resource(
+                            R.string.schedule_current_on
+                        ),
+                        UiText.Simple(" "),
+                        UiText.Simple(
+                            "${schedule.lastTimeUpdate.format(dayMonthNameFormatter.withLocale(Locale.getDefault()))}"
+                        )
                     )
                 )
-            ),
+            } else {
+                null
+            },
             type = when(this.schedule.type) {
                 ScheduleType.GROUP -> UiText.Resource(R.string.schedule_group)
                 ScheduleType.PERSON -> UiText.Resource(R.string.schedule_lecturer)

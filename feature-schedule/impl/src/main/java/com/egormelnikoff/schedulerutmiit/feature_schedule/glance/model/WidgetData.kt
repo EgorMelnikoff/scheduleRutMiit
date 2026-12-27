@@ -6,8 +6,8 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.f
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Event
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Summary
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.TimetableWithEvents
 import kotlinx.serialization.Serializable
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -91,7 +91,7 @@ internal data class WidgetData(
                                 type = it.typeName,
                                 startDateTime = it.startDatetime,
                                 endDateTime = it.endDatetime,
-                                rooms = it.rooms?.joinToString { it.name },
+                                rooms = it.rooms?.joinToString { room -> room.name },
                                 comment = eventExtraData?.comment,
                                 tag = eventExtraData?.tag
                             )

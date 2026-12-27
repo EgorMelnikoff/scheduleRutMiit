@@ -2,8 +2,8 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.domain.use_case.obser
 
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findDefault
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents
-import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Summary
+import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.repos.ScheduleRepos
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 

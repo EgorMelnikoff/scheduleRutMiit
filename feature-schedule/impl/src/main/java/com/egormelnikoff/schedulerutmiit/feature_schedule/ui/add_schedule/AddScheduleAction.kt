@@ -12,8 +12,11 @@ internal sealed interface AddScheduleAction {
         val timetableType: TimetableType
     ) : AddScheduleAction
 
-    data class OnUpdateDates(
-        val startDate: LocalDate,
+    data class OnUpdateStartDate(
+        val startDate: LocalDate
+    ) : AddScheduleAction
+
+    data class OnUpdateEndDate(
         val endDate: LocalDate
     ) : AddScheduleAction
 
@@ -25,5 +28,7 @@ internal sealed interface AddScheduleAction {
 
     data object OnBackConfirm : AddScheduleAction
 
-    data class OnShowDialogDate(val show: Boolean) : AddScheduleAction
+    data class OnShowDialogStartDate(val show: Boolean) : AddScheduleAction
+
+    data class OnShowDialogEndDate(val show: Boolean) : AddScheduleAction
 }

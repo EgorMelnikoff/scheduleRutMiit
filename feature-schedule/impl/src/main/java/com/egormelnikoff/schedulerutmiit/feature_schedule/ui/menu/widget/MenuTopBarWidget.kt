@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
+import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.resolve
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.MenuAction
@@ -20,9 +20,10 @@ internal fun MenuTopBarWidget(
     state: MenuUiState,
     onAction: (MenuAction) -> Unit
 ) {
-    AppCenteredTopBar(
+    AppTopBar(
         titleText = state.titleText?.resolve(),
         subtitleText = state.subtitleText?.resolve(),
+        backgroundColor = AppTheme.colors.surface,
         end = {
             BadgedBox(
                 badge = {

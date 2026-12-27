@@ -27,11 +27,6 @@ sealed interface Route : NavKey {
             val date: LocalDate?
         ) : Dialog
 
-        data class TaskDetail(
-            val taskId: Long,
-            val date: LocalDate
-        ) : Dialog
-
         data class EditEvent(
             val eventId: Long?,
             val timetableId: Long
@@ -39,10 +34,6 @@ sealed interface Route : NavKey {
 
         data class HiddenEventsList(
             val timetableId: Long
-        ) : Dialog
-
-        data class RenameSchedule(
-            val scheduleId: Long
         ) : Dialog
 
         data class NewsDetail(
@@ -61,7 +52,13 @@ sealed interface Route : NavKey {
             val curriculumId: Int
         ) : Dialog
 
-        data object AddSchedule : Dialog
-        data object AddTask : Dialog
+        data class AddSchedule(
+            val scheduleId: Long? = null
+        ) : Dialog
+
+        data class TaskDetail(
+            val taskId: Long? = null,
+            val date: LocalDate? = null
+        ) : Dialog
     }
 }

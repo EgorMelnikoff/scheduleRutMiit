@@ -19,14 +19,18 @@ internal class MenuUiStateConverter @Inject constructor() {
                 UiText.Simple(it.timetableName)
             },
             updatesAvailable = state.updatesAvailable,
-            image = ImageVo(
-                dayPeriod = state.dayPeriod,
-                title = getTitleText(state.dayPeriod),
-                subtitle = getSubtitleText(
-                    state.currentDate,
-                    state.summary
+            image = if (state.usedImage) {
+                ImageVo(
+                    dayPeriod = state.dayPeriod,
+                    title = getTitleText(state.dayPeriod),
+                    subtitle = getSubtitleText(
+                        state.currentDate,
+                        state.summary
+                    )
                 )
-            )
+            } else {
+                null
+            }
         )
     }
 
