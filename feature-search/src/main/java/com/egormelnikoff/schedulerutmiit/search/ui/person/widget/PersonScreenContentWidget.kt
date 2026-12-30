@@ -25,6 +25,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.search.R
+import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonAction
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonUiState
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.AboutVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PositionListVo
@@ -34,7 +35,8 @@ import com.egormelnikoff.schedulerutmiit.search.ui.person.model.ScientificVo
 @Composable
 internal fun PersonScreenContentWidget(
     paddingValues: PaddingValues,
-    state: PersonUiState
+    state: PersonUiState,
+    onAction: (PersonAction) -> Unit,
 ) {
     ScaffoldLazyColumn(
         paddingValues = paddingValues
@@ -50,7 +52,8 @@ internal fun PersonScreenContentWidget(
         state.positionList?.let { positionList ->
             item {
                 PositionsWidget(
-                    positionList = positionList
+                    positionList = positionList,
+                    onAction = onAction
                 )
             }
         }
@@ -85,7 +88,8 @@ internal fun PersonScreenContentWidget(
 
 @Composable
 internal fun PositionsWidget(
-    positionList: PositionListVo
+    positionList: PositionListVo,
+    onAction: (PersonAction) -> Unit
 ) {
     AppColumnIslands(
         items = positionList.items.map { position ->
@@ -156,9 +160,9 @@ internal fun AboutPersonWidget(
                     color = AppTheme.colors.onBackground,
                 )
 
-                SpacerHeight(AppTheme.paddings.padding8)
-
                 aboutVo.birthday?.let {
+                    SpacerHeight(AppTheme.paddings.padding8)
+
                     AboutPersonItemWidget(
                         icon = AppTheme.icons.birthday,
                         description = aboutVo.birthday

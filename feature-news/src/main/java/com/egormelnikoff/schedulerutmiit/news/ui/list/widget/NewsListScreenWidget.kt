@@ -33,7 +33,10 @@ internal fun NewsListScreenWidget(
                 paddingValues = paddingValues
             )
 
-            is LoadState.Error -> NewsListErrorWidget(newsList)
+            is LoadState.Error -> NewsListErrorWidget(
+                newsList = newsList,
+                paddingValues = paddingValues
+            )
 
             is LoadState.NotLoading -> NewsListContentWidget(
                 paddingValues = paddingValues,

@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
-import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.SheetHeaderWidget
+import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppHeader
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
@@ -38,7 +38,7 @@ internal fun ScheduleListMoreSheetWidget(
                 horizontal = AppTheme.paddings.padding12
             )
         ) {
-            SheetHeaderWidget(
+            AppHeader(
                 title = null,
                 onDismiss = {
                     onAction(ScheduleListAction.OnMoreSheetDismiss)

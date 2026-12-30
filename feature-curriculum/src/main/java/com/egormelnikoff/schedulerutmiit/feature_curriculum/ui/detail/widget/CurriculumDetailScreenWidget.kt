@@ -1,24 +1,16 @@
 package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.widget
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import com.egormelnikoff.schedulerutmiit.core.common.error.getMessage
-import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.snackbar_host.AppSnackbarHost
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailAction
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailUiState
@@ -43,25 +35,15 @@ internal fun CurriculumDetailScreenWidget(
                     state.plan?.let { plan ->
                         val isSaved = plan.idEduPlan in state.savedPlanIds
 
-                        IconButton(
-                            onClick = {
-                                onAction(CurriculumDetailAction.OnSaveClick)
-                            }
+
+                        AppIconButton(
+                            icon = if (isSaved) {
+                                AppTheme.icons.starFill
+                            } else {
+                                AppTheme.icons.star
+                            },
                         ) {
-                            Icon(
-                                modifier = Modifier.size(24.dp),
-                                imageVector = if (isSaved) {
-                                    AppTheme.icons.starFill
-                                } else {
-                                    AppTheme.icons.star
-                                },
-                                contentDescription = null,
-                                tint = if (isSaved) {
-                                    AppTheme.semanticColors.warning
-                                } else {
-                                    AppTheme.colors.onPrimaryContainer
-                                },
-                            )
+                            onAction(CurriculumDetailAction.OnSaveClick)
                         }
                     }
                 }
@@ -82,16 +64,12 @@ internal fun CurriculumDetailScreenWidget(
 
             state.error != null -> {
                 ErrorScreen(
-                    subtitle = state.error.getMessage(LocalContext.current),
+                    appError = state.error,
+                    retryText = stringResource(R.string.curriculum_detail_retry),
                     paddingValues = paddingValues,
-                    button = {
-                        AppButton(
-                            modifier = Modifier.fillMaxWidth(),
-                            buttonTitle = stringResource(R.string.curriculum_detail_retry)
-                        ) {
-                            onAction(CurriculumDetailAction.OnRetryClick)
-                        }
-                    }
+                    onRetry = {
+                        onAction(CurriculumDetailAction.OnRetryClick)
+                    },
                 )
             }
 

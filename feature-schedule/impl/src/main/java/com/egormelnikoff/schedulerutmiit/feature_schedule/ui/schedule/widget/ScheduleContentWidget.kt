@@ -19,7 +19,8 @@ import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarState
 import com.egormelnikoff.schedulerutmiit.core.ui.components.pull_to_refresh.AppPullToRefreshBox
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
@@ -119,9 +120,8 @@ internal fun ScheduleContentWidget(
             }
         } else {
             EmptyScreen(
-                title = stringResource(R.string.schedule_shrug),
                 subtitle = stringResource(R.string.schedule_empty_here),
-                isBoldTitle = false,
+                background = AppTheme.colors.background,
                 paddingValues = paddingValues
             )
         }

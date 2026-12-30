@@ -102,7 +102,7 @@ object HtmlParser {
     private fun AnnotatedString.Builder.appendNode(node: Node) {
         when (node) {
             is TextNode -> {
-                append(node.wholeText.trim())
+                append(node.text())
             }
 
             is Element -> {

@@ -13,7 +13,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.d
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventView
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.EventTimeGroupVo
@@ -90,9 +90,8 @@ internal fun ScheduleListWidget(
         }
     } else {
         EmptyScreen(
-            title = stringResource(R.string.schedule_shrug),
+            background = AppTheme.colors.background,
             subtitle = stringResource(R.string.schedule_no_classes),
-            isBoldTitle = false,
             paddingValues = PaddingValues(
                 bottom = paddingBottom
             )

@@ -32,7 +32,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.CalendarBar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.bottom_sheet.BottomSheetDatePicker
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarState
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.TimetableVo
@@ -155,6 +155,7 @@ internal fun ScheduleCalendarWidget(
                 item {
                     EmptyScreen(
                         modifier = Modifier.fillParentMaxSize(),
+                        background = AppTheme.colors.background,
                         title = stringResource(R.string.schedule_day_off),
                         subtitle = stringResource(R.string.schedule_empty_day)
                     )

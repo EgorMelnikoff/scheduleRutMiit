@@ -1,10 +1,10 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person
 
+import com.egormelnikoff.schedulerutmiit.core.common.domain.AppRepos
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
-import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.cache.FetchScheduleCache
@@ -15,8 +15,6 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 
 @HiltViewModel(
     assistedFactory = PersonViewModel.Factory::class
@@ -24,14 +22,12 @@ import kotlinx.coroutines.flow.asSharedFlow
 internal class PersonViewModel @AssistedInject constructor(
     private val converter: PersonScreenConverter,
     private val searchRepos: SearchRepos,
+    private val appRepos: AppRepos,
     private val fetchScheduleCache: FetchScheduleCache,
     private val appRouter: AppRouter,
     @Assisted
     private val personId: Int
 ) : BaseViewModel<PersonState, PersonAction>(PersonState()) {
-
-    private val _uiEventFlow = MutableSharedFlow<UiEvent>()
-    val uiEvent = _uiEventFlow.asSharedFlow()
 
     val uiState by uiStateDelegate(converter::toUiState)
 
@@ -40,6 +36,7 @@ internal class PersonViewModel @AssistedInject constructor(
             is PersonAction.OnBack -> onBackClicked()
             is PersonAction.OnP2R -> onP2R()
             is PersonAction.OnScheduleClicked -> onScheduleClicked(personId)
+            is PersonAction.OnUrlClicked -> onUrlClicked(action.url)
         }
     }
 
@@ -55,6 +52,10 @@ internal class PersonViewModel @AssistedInject constructor(
 
     private fun onP2R() {
         getPersonById(personId)
+    }
+
+    private fun onUrlClicked(url: String) {
+        appRepos.launchUrl(url)
     }
 
     private fun onScheduleClicked(personId: Int) {

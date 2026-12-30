@@ -1,9 +1,5 @@
 package com.egormelnikoff.schedulerutmiit.core.settings.ui.widget
 
-import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.Intent
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,28 +15,27 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.pm.PackageInfoCompat.getLongVersionCode
-import androidx.core.net.toUri
 import com.egormelnikoff.schedulerutmiit.core.common.consts.AppConst.DEVELOPER
 import com.egormelnikoff.schedulerutmiit.core.common.consts.AppConst.DEVELOPER_EMAIL
 import com.egormelnikoff.schedulerutmiit.core.common.consts.Links
 import com.egormelnikoff.schedulerutmiit.core.settings.R
+import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsAction
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
@@ -48,18 +43,15 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppAssistChip
 import com.egormelnikoff.schedulerutmiit.core.ui.components.chip.AppChipStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InfoModalDialog(
     updatesAvailable: Boolean,
-    onDismiss: () -> Unit
+    onAction: (SettingsAction) -> Unit
 ) {
     val context = LocalContext.current
     val packageInfo = context.packageManager.getPackageInfo(LocalContext.current.packageName, 0)
-    val uriHandler = LocalUriHandler.current
-    val clipboard = LocalClipboard.current
 
     AppBottomSheet(
         modifier = Modifier.padding(
@@ -67,7 +59,11 @@ fun InfoModalDialog(
         ),
         showHandle = false,
         verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.none),
-        onDismiss = onDismiss
+        onDismiss = {
+            onAction(
+                SettingsAction.OnSetActiveDialog(null)
+            )
+        }
     ) {
         Row(
             modifier = Modifier.height(IntrinsicSize.Min),
@@ -141,20 +137,16 @@ fun InfoModalDialog(
                 }
             }
 
-            IconButton(
-                modifier = Modifier.size(40.dp),
-                onClick = onDismiss,
-                colors = IconButtonDefaults.iconButtonColors().copy(
-                    containerColor = AppTheme.colors.secondaryContainer,
-                    contentColor = AppTheme.colors.onSecondaryContainer
-                ),
-            ) {
-                Icon(
-                    modifier = Modifier.size(20.dp),
-                    imageVector = AppTheme.icons.clear,
-                    contentDescription = stringResource(UiR.string.ui_close)
-                )
-            }
+            AppIconButton(
+                icon = AppTheme.icons.clear,
+                style = AppIconButtonStyle.SECONDARY_CONTAINER,
+                size = AppIconButtonSize.MEDIUM,
+                onClick = {
+                    onAction(
+                        SettingsAction.OnSetActiveDialog(null)
+                    )
+                },
+            )
         }
 
         SpacerHeight(AppTheme.paddings.padding24)
@@ -175,7 +167,9 @@ fun InfoModalDialog(
                         hasBorder = true,
                         title = stringResource(R.string.settings_github),
                         onClick = {
-                            uriHandler.openUri(Links.GITHUB_APP_LATEST_RELEASE)
+                            onAction(
+                                SettingsAction.OnUrlClicked(Links.GITHUB_APP_LATEST_RELEASE)
+                            )
                         }
                     )
                 }
@@ -188,7 +182,9 @@ fun InfoModalDialog(
                         hasBorder = true,
                         title = stringResource(R.string.settings_google_play),
                         onClick = {
-                            uriHandler.openUri(Links.GOOGLE_PLAY)
+                            onAction(
+                                SettingsAction.OnUrlClicked(Links.GOOGLE_PLAY)
+                            )
                         }
                     )
                 }
@@ -201,7 +197,9 @@ fun InfoModalDialog(
                         hasBorder = true,
                         title = stringResource(R.string.settings_rustore),
                         onClick = {
-                            uriHandler.openUri(Links.RU_STORE)
+                            onAction(
+                                SettingsAction.OnUrlClicked(Links.RU_STORE)
+                            )
                         }
                     )
                 }
@@ -227,33 +225,27 @@ fun InfoModalDialog(
                         hasBorder = true,
                         title = stringResource(R.string.settings_telegram),
                         onClick = {
-                            uriHandler.openUri(Links.TG_APP_CHANNEL_URL)
+                            onAction(
+                                SettingsAction.OnUrlClicked(Links.TG_APP_CHANNEL_URL)
+                            )
                         }
                     )
                 }
 
                 item {
+                    val emailString = stringResource(R.string.settings_email_subject)
                     AppAssistChip(
                         imageVector = AppTheme.icons.email,
                         style = AppChipStyle.TRANSPARENT,
                         hasBorder = true,
                         title = stringResource(R.string.settings_email),
                         onClick = {
-                            val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                data = "mailto:".toUri()
-                                putExtra(Intent.EXTRA_EMAIL, arrayOf(DEVELOPER_EMAIL))
-                                putExtra(Intent.EXTRA_SUBJECT, "Сообщение о проблеме")
-                            }
-
-                            try {
-                                context.startActivity(intent)
-                            } catch (e: ActivityNotFoundException) {
-                                Toast.makeText(
-                                    context,
-                                    "Приложение почты не найдено" + e.message,
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
+                            onAction(
+                                SettingsAction.OnEmailClicked(
+                                    email = DEVELOPER_EMAIL,
+                                    subject = emailString
+                                )
+                            )
                         }
                     )
                 }
@@ -283,12 +275,16 @@ fun InfoModalDialog(
                     )
                 },
                 onLongClick = {
-                    clipboard.nativeClipboard.setPrimaryClip(
-                        ClipData.newPlainText(null, Links.TG_AUTHOR_CHANNEL_URL)
+                    onAction(
+                        SettingsAction.OnCopyClicked(
+                            text = Links.TG_AUTHOR_CHANNEL_URL
+                        )
                     )
                 },
                 onClick = {
-                    uriHandler.openUri(Links.TG_AUTHOR_CHANNEL_URL)
+                    onAction(
+                        SettingsAction.OnUrlClicked(Links.TG_AUTHOR_CHANNEL_URL)
+                    )
                 }
             )
         }
@@ -305,12 +301,14 @@ fun InfoModalDialog(
                     )
                 },
                 onLongClick = {
-                    clipboard.nativeClipboard.setPrimaryClip(
-                        ClipData.newPlainText(null, Links.PRIVACY_POLICY)
+                    onAction(
+                        SettingsAction.OnCopyClicked(Links.PRIVACY_POLICY)
                     )
                 },
                 onClick = {
-                    uriHandler.openUri(Links.PRIVACY_POLICY)
+                    onAction(
+                        SettingsAction.OnUrlClicked(Links.PRIVACY_POLICY)
+                    )
                 }
             )
         }

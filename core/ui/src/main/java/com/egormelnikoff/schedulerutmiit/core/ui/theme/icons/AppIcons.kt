@@ -17,8 +17,18 @@ class AppIcons internal constructor() {
         @Composable get() = ImageVector.vectorResource(R.drawable.birthday)
     val calendar: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.calendar)
+    val filter: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.filter)
+    val dataAlert: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.data_alert)
+    val phone: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.phone)
     val check: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.check)
+    val checkFill: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.check_fill)
+    val copy: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.copy)
     val circle: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.circle)
     val clear: ImageVector

@@ -2,12 +2,10 @@ package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.widget
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
-import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.resolve
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
@@ -18,7 +16,6 @@ import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.model.Disc
 
 @Composable
 internal fun CurriculumDisciplineItemWidget(
-    uriHandler: UriHandler,
     discipline: DisciplineVo,
     modifier: Modifier = Modifier,
     onAction: (CurriculumDetailAction) -> Unit
@@ -57,16 +54,15 @@ internal fun CurriculumDisciplineItemWidget(
                                 }
                             )
                         },
-                        end = {
-                            Icon(
-                                icon = AppTheme.icons.openInNew,
-                                iconColor = AppTheme.colors.onPrimaryContainer
-                            )
-                        },
                         onClick = {
-                            uriHandler.openUri(cathedra.url)
+                            if (cathedra.deptId != null) {
+                                onAction(CurriculumDetailAction.OnDeptClicked(cathedra.deptId))
+                            } else {
+                                onAction(CurriculumDetailAction.OnUrlClicked(cathedra.url))
+                            }
+
                         },
-                        showChevron = false
+                        showChevron = true
                     )
                 }
             }
@@ -93,27 +89,27 @@ internal fun CurriculumDisciplineItemWidget(
             }
 
             discipline.itemGroups.forEach { itemGroup ->
-                    add {
-                        AppCell(
-                            center = {
-                                CenterContent(
-                                    title = {
-                                        TextBlock(
-                                            text = itemGroup.name,
-                                            typography = AppTheme.typography.bodyMedium,
-                                            color = AppTheme.colors.onPrimaryContainer,
-                                        )
-                                    },
-                                    subtitle = {
-                                        TextBlock(
-                                            text = itemGroup.displayText.resolve(),
-                                            maxLines = 2
-                                        )
-                                    }
-                                )
-                            }
-                        )
-                    }
+                add {
+                    AppCell(
+                        center = {
+                            CenterContent(
+                                title = {
+                                    TextBlock(
+                                        text = itemGroup.name,
+                                        typography = AppTheme.typography.bodyMedium,
+                                        color = AppTheme.colors.onPrimaryContainer,
+                                    )
+                                },
+                                subtitle = {
+                                    TextBlock(
+                                        text = itemGroup.displayText.resolve(),
+                                        maxLines = 2
+                                    )
+                                }
+                            )
+                        }
+                    )
+                }
 
             }
         }

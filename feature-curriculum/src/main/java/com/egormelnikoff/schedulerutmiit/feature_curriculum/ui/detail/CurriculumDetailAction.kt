@@ -18,6 +18,14 @@ internal sealed interface CurriculumDetailAction {
         val disciplineName: String
     ) : CurriculumDetailAction
 
+    data class OnUrlClicked(
+        val url: String
+    ) : CurriculumDetailAction
+
+    data class OnDeptClicked(
+        val deptId: Int
+    ) : CurriculumDetailAction
+
     data object OnDismissLecturersSheet : CurriculumDetailAction
 
     data object OnRetryClick : CurriculumDetailAction

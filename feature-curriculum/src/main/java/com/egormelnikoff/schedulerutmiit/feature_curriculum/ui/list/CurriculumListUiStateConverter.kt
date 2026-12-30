@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list
 
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
 import javax.inject.Inject
 
@@ -24,7 +25,7 @@ internal class CurriculumListUiStateConverter @Inject constructor() {
             selectedYear = selectedYear,
             isEmptyQuery = state.isEmptyQuery,
             isLoading = state.isLoading,
-            error = state.error
+            error = state.error?.toVo()
         )
     }
 

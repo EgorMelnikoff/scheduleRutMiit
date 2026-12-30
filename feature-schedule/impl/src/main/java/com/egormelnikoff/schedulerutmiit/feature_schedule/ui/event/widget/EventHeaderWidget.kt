@@ -1,14 +1,10 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.widget
 
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.resolve
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -31,7 +27,8 @@ internal fun EventHeaderWidget(
         },
         rounded = true,
         end = {
-            IconButton(
+            AppIconButton(
+                icon = AppTheme.icons.share,
                 onClick = {
                     shareText?.let {
                         onAction(
@@ -39,27 +36,14 @@ internal fun EventHeaderWidget(
                         )
                     }
                 }
-            ) {
-                Icon(
-                    modifier = Modifier.size(24.dp),
-                    imageVector = AppTheme.icons.share,
-                    contentDescription = null,
-                    tint = AppTheme.colors.onBackground
-                )
-            }
+            )
 
-            IconButton(
+            AppIconButton(
+                icon = AppTheme.icons.moreVert,
                 onClick = {
                     onAction(EventAction.OnShowMoreDialog(true))
                 }
-            ) {
-                Icon(
-                    modifier = Modifier.size(24.dp),
-                    imageVector = AppTheme.icons.moreVert,
-                    contentDescription = null,
-                    tint = AppTheme.colors.onBackground
-                )
-            }
+            )
         },
         bottomLevel = {
             EventNameWidget(eventState = state)

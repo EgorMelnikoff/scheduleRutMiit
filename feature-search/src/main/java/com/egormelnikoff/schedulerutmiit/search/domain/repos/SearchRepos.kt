@@ -11,7 +11,13 @@ internal interface SearchRepos {
     fun observeHistory(): Flow<List<SearchQuery>>
     suspend fun clearHistory()
     suspend fun deleteQueryById(queryId: Long)
-    suspend fun getGroupsV2(): List<Group>
-    suspend fun getPeopleV2(query: String): List<PeopleItem>
+    suspend fun getGroupsV2(needDataFromApi: Boolean = false): List<Group>
+    suspend fun getPeopleV2(
+        query: String = "",
+        profOnly: Boolean = true,
+        deptId: Int = 37,
+        page: Int = 0,
+        size: Int = 20
+    ): List<PeopleItem>
     suspend fun getPersonV2(id: Int): Person
 }

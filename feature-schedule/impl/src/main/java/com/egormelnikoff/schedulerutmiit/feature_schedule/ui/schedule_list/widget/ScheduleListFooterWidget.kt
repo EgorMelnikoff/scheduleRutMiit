@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
-import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.ButtonType
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.ButtonType
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.ScheduleListAction

@@ -8,4 +8,8 @@
     <string name="common_server_error">Server error</string>
     <string name="common_timeout_expired">Timeout expired</string>
     <string name="common_unknown_error">Unknown error</string>
+    <string name="common_no_phone_app">No phone app found</string>
+    <string name="common_no_email_app">No email app found</string>
+    <string name="common_no_map_app">No map app found</string>
+    <string name="common_no_browser_app">No browser found</string>
 </resources>

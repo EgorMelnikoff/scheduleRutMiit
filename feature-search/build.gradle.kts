@@ -44,6 +44,7 @@ dependencies {
     implementation(libs.hilt.android)
     implementation(libs.bundles.compose)
     implementation(libs.bundles.navigation)
+    implementation(libs.androidx.paging.compose)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.bundles.androidx.ui.test)

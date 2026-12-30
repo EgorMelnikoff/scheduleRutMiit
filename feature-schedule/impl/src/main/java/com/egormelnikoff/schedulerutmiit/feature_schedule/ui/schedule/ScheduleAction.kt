@@ -62,6 +62,10 @@ internal sealed interface ScheduleAction {
     data object OnCancelLoading : ScheduleAction
     data object OnCancelRefresh : ScheduleAction
 
+    data class OnUrlClicked(
+        val url: String
+    ) : ScheduleAction
+
     data class OnOpenDialog(
         val dialog: Route.Dialog
     ) : ScheduleAction

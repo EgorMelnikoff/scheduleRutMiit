@@ -6,20 +6,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppBadge
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
+import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.IconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.resolve
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
@@ -74,20 +71,12 @@ internal fun ScheduleItemWidget(
                     )
                 },
                 end = {
-                    Custom {
-                        IconButton(
-                            onClick = {
-                                onAction(ScheduleListAction.OnScheduleMoreClicked(schedule.id))
-                            }
-                        ) {
-                            Icon(
-                                modifier = Modifier.size(24.dp),
-                                imageVector = AppTheme.icons.moreHoriz,
-                                contentDescription = null,
-                                tint = AppTheme.colors.onPrimaryContainer,
-                            )
+                    IconButton(
+                        icon = AppTheme.icons.moreHoriz,
+                        onClick = {
+                            onAction(ScheduleListAction.OnScheduleMoreClicked(schedule.id))
                         }
-                    }
+                    )
                 },
                 contentPadding = PaddingValues(
                     vertical = AppTheme.paddings.padding12,

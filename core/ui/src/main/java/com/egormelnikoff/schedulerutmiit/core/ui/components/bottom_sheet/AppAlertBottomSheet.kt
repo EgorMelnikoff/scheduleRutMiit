@@ -14,8 +14,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
-import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
-import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.ButtonType
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.ButtonType
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
 

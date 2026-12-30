@@ -42,11 +42,12 @@ internal fun PersonDtoV2.toDomain() = Person(
     levelEducation = levelEducation,
     postNames = postNames.map { it.toDomain() },
     birthday = aboutPerson?.birthday,
-    isProf = isProf
+    isProf = isProf == true
 )
 
 internal fun PostNameDtoV2.toDomain() = PostName(
     postName = postName,
     deptName = deptName,
+    deptId = deptId,
     deptUrl = deptUrl
 )

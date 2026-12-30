@@ -2,8 +2,7 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event
 
 import android.util.Log
 import androidx.lifecycle.viewModelScope
-import com.egormelnikoff.schedulerutmiit.core.common.helper.ClipboardHelper
-import com.egormelnikoff.schedulerutmiit.core.common.helper.ShareHelper
+import com.egormelnikoff.schedulerutmiit.core.common.domain.AppRepos
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
@@ -44,8 +43,7 @@ internal class EventViewModel @AssistedInject constructor(
 
     private val appRouter: AppRouter,
     private val fetchScheduleCache: FetchScheduleCache,
-    private val clipboardHelper: ClipboardHelper,
-    private val shareHelper: ShareHelper,
+    private val appRepos: AppRepos,
     @Assisted
     private val eventId: Long,
     @Assisted
@@ -221,11 +219,13 @@ internal class EventViewModel @AssistedInject constructor(
     }
 
     private fun onCopyText(text: String) {
-        clipboardHelper.copyText(text)
+        viewModelScope.launch {
+            appRepos.copyText(text)
+        }
     }
 
     private fun onSendClicked(text: String) {
-        shareHelper.shareText(text)
+        appRepos.shareText(text)
     }
 
     private fun saveComment(

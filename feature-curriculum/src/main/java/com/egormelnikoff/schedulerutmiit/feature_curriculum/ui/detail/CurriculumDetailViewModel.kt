@@ -1,13 +1,13 @@
 package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail
 
 import androidx.lifecycle.viewModelScope
+import com.egormelnikoff.schedulerutmiit.core.common.domain.AppRepos
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
-import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendErrorEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 )
 internal class CurriculumDetailViewModel @AssistedInject constructor(
     private val curriculumRepos: CurriculumRepos,
+    private val appRepos: AppRepos,
     private val loadCurriculumDetailUseCase: LoadCurriculumDetailUseCase,
     private val converter: CurriculumDetailUiStateConverter,
     private val appRouter: AppRouter,
@@ -66,6 +67,9 @@ internal class CurriculumDetailViewModel @AssistedInject constructor(
             CurriculumDetailAction.OnDismissLecturersSheet -> updateState {
                 copy(disciplineSheet = null)
             }
+
+            is CurriculumDetailAction.OnUrlClicked -> onUrlClicked(action.url)
+            is CurriculumDetailAction.OnDeptClicked -> onDeptClicked(action.deptId)
         }
     }
 
@@ -111,6 +115,14 @@ internal class CurriculumDetailViewModel @AssistedInject constructor(
         }
     }
 
+    private fun onUrlClicked(url: String) {
+        appRepos.launchUrl(url)
+    }
+
+    private fun onDeptClicked(deptId: Int) {
+        appRouter.navigateTo(Route.Dialog.DeptDetail(deptId))
+    }
+
     private fun loadDetail() {
         updateState { copy(isLoading = true, error = null) }
         launchToCoroutine(
@@ -118,9 +130,6 @@ internal class CurriculumDetailViewModel @AssistedInject constructor(
                 tag = "loadCurriculumDetail"
             ) { e ->
                 val appError = e.toAppError()
-                viewModelScope.launch {
-                    _uiEventFlow.sendErrorEvent(appError)
-                }
                 updateState { copy(error = appError, isLoading = false) }
             }
         ) {

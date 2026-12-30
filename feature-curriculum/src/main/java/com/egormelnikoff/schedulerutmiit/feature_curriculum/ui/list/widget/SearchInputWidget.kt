@@ -5,9 +5,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.curriculum.R
@@ -36,17 +38,14 @@ internal fun SearchInputWidget(
                 enter = scaleIn(animationSpec = tween(300)),
                 exit = fadeOut(animationSpec = tween(500))
             ) {
-                IconButton(
+                AppIconButton(
+                    icon = AppTheme.icons.clear,
+                    size = AppIconButtonSize.SMALL,
+                    style = AppIconButtonStyle.ACTION_PRIMARY,
                     onClick = {
                         onAction(CurriculumListAction.OnClearState)
                     }
-                ) {
-                    Icon(
-                        imageVector = AppTheme.icons.clear,
-                        contentDescription = null,
-                        tint = AppTheme.colors.primary
-                    )
-                }
+                )
             }
         }
     ) { newValue ->

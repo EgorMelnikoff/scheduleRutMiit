@@ -21,6 +21,7 @@
     <string name="settings_dont_show">Don`t show</string>
     <string name="settings_download_latest_release">Download latest release</string>
     <string name="settings_email">Email</string>
+    <string name="settings_email_subject">Message about a problem</string>
     <string name="settings_event_view">Class view</string>
     <string name="settings_full_list">Full list</string>
     <string name="settings_full_list_message">All classes until the end of the schedule</string>

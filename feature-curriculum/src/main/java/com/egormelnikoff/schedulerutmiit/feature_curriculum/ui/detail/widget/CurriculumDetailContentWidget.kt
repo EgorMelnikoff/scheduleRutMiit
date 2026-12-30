@@ -7,7 +7,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailAction
@@ -19,8 +18,6 @@ internal fun CurriculumDetailContentWidget(
     paddingValues: PaddingValues,
     onAction: (CurriculumDetailAction) -> Unit
 ) {
-    val uriHandler = LocalUriHandler.current
-
     ScaffoldLazyColumn(
         paddingValues = paddingValues,
     ) {
@@ -60,7 +57,6 @@ internal fun CurriculumDetailContentWidget(
                     CurriculumDisciplineItemWidget(
                         modifier = Modifier.animateItem(),
                         discipline = discipline,
-                        uriHandler = uriHandler,
                         onAction = onAction
                     )
                 }

@@ -1,8 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.menu.widget
 
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material3.Badge
-import androidx.compose.material3.Text
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
@@ -85,19 +83,11 @@ internal fun LazyListScope.menuUniversityWidget(
                         center = {
                             TextBlock(
                                 text = stringResource(R.string.schedule_structure),
-                                label = {
-                                    Badge(
-                                        containerColor = AppTheme.colors.primary,
-                                        contentColor = AppTheme.colors.onPrimary
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.schedule_soon),
-                                            style = AppTheme.typography.bodySmall
-                                        )
-                                    }
-                                }
                             )
                         },
+                        onClick = {
+                            onAction(MenuAction.OnDeptListClicked)
+                        }
                     )
                 }
             )

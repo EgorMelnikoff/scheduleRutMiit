@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person
 
 import androidx.compose.runtime.Immutable
-import com.egormelnikoff.schedulerutmiit.core.common.error.AppError
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.AppErrorVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.AboutVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PositionListVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PracticeVo
@@ -22,7 +22,7 @@ internal data class PersonUiState(
     sealed interface Mode {
         data object Loading : Mode
         data class Error(
-            val appError: AppError
+            val appError: AppErrorVo
         ) : Mode
 
         data object Content : Mode

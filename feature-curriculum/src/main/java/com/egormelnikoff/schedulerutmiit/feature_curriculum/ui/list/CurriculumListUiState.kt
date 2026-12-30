@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list
 
 import androidx.compose.runtime.Immutable
-import com.egormelnikoff.schedulerutmiit.core.common.error.AppError
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.AppErrorVo
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
 
 @Immutable
@@ -13,5 +13,5 @@ internal data class CurriculumListUiState(
     val selectedYear: Int? = null,
     val isEmptyQuery: Boolean = true,
     val isLoading: Boolean = false,
-    val error: AppError? = null
+    val error: AppErrorVo? = null
 )

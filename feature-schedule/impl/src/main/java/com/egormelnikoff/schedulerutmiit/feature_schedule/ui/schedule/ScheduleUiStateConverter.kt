@@ -4,6 +4,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.extension.getFirstDayOfWeek
 import com.egormelnikoff.schedulerutmiit.core.common.extension.toLocalTimeWithTimeZone
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventExtraPolicy
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarData
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findDefault
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findEventExtra
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents
@@ -36,7 +37,7 @@ internal class ScheduleUiStateConverter @Inject constructor() {
         val today = state.time.toLocalDate()
 
         return ScheduleUiState(
-            mode = state.mode.toUi(),
+            mode = state.mode.toVo(),
             isSaved = state.isSaved,
             isRefreshing = state.isRefreshing,
             time = state.time,
@@ -57,11 +58,11 @@ internal class ScheduleUiStateConverter @Inject constructor() {
         )
     }
 
-    private fun ScheduleState.Mode.toUi(): ScheduleUiState.Mode {
+    private fun ScheduleState.Mode.toVo(): ScheduleUiState.Mode {
         return when (this) {
             ScheduleState.Mode.Content -> ScheduleUiState.Mode.Content
             ScheduleState.Mode.Empty -> ScheduleUiState.Mode.Empty
-            is ScheduleState.Mode.Error -> ScheduleUiState.Mode.Error(this.appError)
+            is ScheduleState.Mode.Error -> ScheduleUiState.Mode.Error(this.appError.toVo())
             ScheduleState.Mode.Loading -> ScheduleUiState.Mode.Loading
         }
     }

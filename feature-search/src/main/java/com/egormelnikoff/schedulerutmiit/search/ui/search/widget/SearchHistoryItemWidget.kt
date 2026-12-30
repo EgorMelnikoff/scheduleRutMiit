@@ -22,8 +22,10 @@ internal fun SearchHistoryItemWidget(
     AppIsland {
         AppCell(
             contentPadding = PaddingValues(
-                horizontal = AppTheme.paddings.padding8,
-                vertical = AppTheme.paddings.padding2
+                start = AppTheme.paddings.padding8,
+                end = AppTheme.paddings.padding2,
+                top = AppTheme.paddings.padding4,
+                bottom = AppTheme.paddings.padding4
             ),
             start = {
                 Icon(

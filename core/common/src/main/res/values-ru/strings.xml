@@ -8,4 +8,8 @@
     <string name="common_server_error">Ошибка сервера</string>
     <string name="common_timeout_expired">Вышел таймаут</string>
     <string name="common_unknown_error">Неизвестная ошибка</string>
+    <string name="common_no_phone_app">Приложение для звонков не найдено</string>
+    <string name="common_no_email_app">Приложение почты не найдено</string>
+    <string name="common_no_map_app">Приложение карт не найдено</string>
+    <string name="common_no_browser_app">Браузер не найден</string>
 </resources>

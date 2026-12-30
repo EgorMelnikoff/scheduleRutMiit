@@ -20,6 +20,7 @@
             <option value="$PROJECT_DIR$/core/settings/impl" />
             <option value="$PROJECT_DIR$/core/ui" />
             <option value="$PROJECT_DIR$/feature-curriculum" />
+            <option value="$PROJECT_DIR$/feature-depts" />
             <option value="$PROJECT_DIR$/feature-news" />
             <option value="$PROJECT_DIR$/feature-schedule" />
             <option value="$PROJECT_DIR$/feature-schedule/api" />

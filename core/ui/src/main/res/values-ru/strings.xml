@@ -6,6 +6,8 @@
     <string name="ui_close">Закрыть</string>
     <string name="ui_confirm">Подтвердить</string>
     <string name="ui_continue">Продолжить</string>
+    <string name="ui_copy">Копировать</string>
+    <string name="ui_copied">Скопировано</string>
     <string name="ui_dark">Темная</string>
     <string name="ui_date">Дата</string>
     <string name="ui_date_and_time">Дата и время</string>

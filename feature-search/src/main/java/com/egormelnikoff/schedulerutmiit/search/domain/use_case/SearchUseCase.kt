@@ -11,17 +11,11 @@ import javax.inject.Inject
 internal class SearchUseCase @Inject constructor(
     private val searchRepos: SearchRepos
 ) {
-    // Унести в SearchRamCache
-    private var cachedGroups: List<Group> = listOf()
-
     suspend operator fun invoke(
-        searchParams: Pair<String, SearchType>
+        searchParams: Pair<String, SearchType>,
+        needGroupsFromApi: Boolean = false
     ): SearchResult = withContext(Dispatchers.IO) {
-        if (cachedGroups.isEmpty()) {
-            searchRepos.getGroupsV2().let { groups ->
-                cachedGroups = groups
-            }
-        }
+        val cachedGroups = searchRepos.getGroupsV2(needGroupsFromApi)
 
         var groups: List<Group>? = null
         var people: List<PeopleItem>? = null

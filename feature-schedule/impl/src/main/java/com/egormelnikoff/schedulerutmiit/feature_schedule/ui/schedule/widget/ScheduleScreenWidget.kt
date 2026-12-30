@@ -12,14 +12,14 @@ import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
-import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarData
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarState
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.rememberCalendarState
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppGridIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleUiState
@@ -60,10 +60,11 @@ internal fun ScheduleScreenWidget(
         }
 
         is ScheduleUiState.Mode.Empty -> {
-            ErrorScreen(
+            EmptyScreen(
                 title = stringResource(R.string.schedule_no_saved_schedule),
                 subtitle = stringResource(R.string.schedule_empty_base),
-                button = {
+                paddingValues = contentPadding,
+                content = {
                     AppGridIslands(
                         items = listOf(
                             listOf(
@@ -103,26 +104,18 @@ internal fun ScheduleScreenWidget(
                             }
                         )
                     )
-                },
-                paddingValues = contentPadding
+                }
             )
         }
 
         is ScheduleUiState.Mode.Error -> {
             ErrorScreen(
-                title = stringResource(R.string.schedule_error),
-                subtitle = stringResource(R.string.schedule_error_load_schedule),
+                appError = state.mode.appError,
                 paddingValues = contentPadding,
-                button = {
-                    AppButton(
-                        modifier = Modifier.fillMaxWidth(),
-                        buttonTitle = stringResource(R.string.schedule_back),
-                        imageVector = AppTheme.icons.back,
-                        onClick = {
-                            onAction(ScheduleAction.OnReturnToDefault)
-                        },
-                    )
-                }
+                retryText = stringResource(R.string.schedule_back),
+                onRetry = {
+                    onAction(ScheduleAction.OnReturnToDefault)
+                },
             )
         }
 
@@ -132,9 +125,8 @@ internal fun ScheduleScreenWidget(
 
             if (schedule == null) {
                 EmptyScreen(
-                    title = stringResource(R.string.schedule_shrug),
                     subtitle = stringResource(R.string.schedule_empty_here),
-                    isBoldTitle = false,
+                    background = AppTheme.colors.background,
                     paddingValues = contentPadding
                 )
             } else {

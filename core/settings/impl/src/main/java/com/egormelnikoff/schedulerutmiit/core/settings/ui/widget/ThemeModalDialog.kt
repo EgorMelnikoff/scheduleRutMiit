@@ -13,7 +13,7 @@ import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsAction
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components._switch.AppSwitch
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
-import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.SheetHeaderWidget
+import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppHeader
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
@@ -37,7 +37,7 @@ internal fun ThemeModalDialog(
         verticalArrangement = Arrangement.spacedBy(AppTheme.paddings.none),
         onDismiss = onDismiss
     ) {
-        SheetHeaderWidget(
+        AppHeader(
             title = stringResource(R.string.settings_theme),
             onDismiss = onDismiss
         )

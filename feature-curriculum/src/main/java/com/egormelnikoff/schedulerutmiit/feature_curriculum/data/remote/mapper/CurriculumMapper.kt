@@ -53,7 +53,8 @@ internal fun DisciplineDto.toDomain(): Discipline = Discipline(
 
 internal fun CathedraDto.toDomain(): Cathedra = Cathedra(
     text = text,
-    url = url
+    url = url,
+    deptId = url.substringAfterLast("/").toIntOrNull()
 )
 
 internal fun ItemGroupDto.toDomain(): ItemGroup = ItemGroup(

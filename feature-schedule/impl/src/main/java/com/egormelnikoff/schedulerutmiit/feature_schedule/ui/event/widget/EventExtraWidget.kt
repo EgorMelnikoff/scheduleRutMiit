@@ -11,12 +11,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
@@ -63,17 +64,14 @@ internal fun LazyListScope.eventExtraWidget(
                                     enter = scaleIn(animationSpec = tween(300)),
                                     exit = fadeOut(animationSpec = tween(500))
                                 ) {
-                                    IconButton(
+                                    AppIconButton(
+                                        icon = AppTheme.icons.clear,
+                                        size = AppIconButtonSize.SMALL,
+                                        style = AppIconButtonStyle.ACTION_PRIMARY,
                                         onClick = {
                                             onAction(EventAction.OnCommentChanged(""))
                                         }
-                                    ) {
-                                        Icon(
-                                            imageVector = AppTheme.icons.clear,
-                                            contentDescription = null,
-                                            tint = AppTheme.colors.primary
-                                        )
-                                    }
+                                    )
                                 }
                             }
                         ) { comment ->

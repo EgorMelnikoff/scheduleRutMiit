@@ -1,10 +1,10 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule
 
 import androidx.compose.runtime.Immutable
-import com.egormelnikoff.schedulerutmiit.core.common.error.AppError
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventView
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventsCountView
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.AppErrorVo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.TimetableVo
@@ -33,7 +33,7 @@ internal data class ScheduleUiState(
     sealed interface Mode {
         data object Empty : Mode
         data class Error(
-            val appError: AppError
+            val appError: AppErrorVo
         ) : Mode
 
         data object Loading : Mode

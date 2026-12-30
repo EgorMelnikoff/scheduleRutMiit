@@ -14,14 +14,24 @@ internal class SearchRemote @Inject constructor(
         return groups.map { it.toDomain() }
     }
 
-    suspend fun getPeopleV2(query: String): List<PeopleItem> {
+    suspend fun getPeopleV2(
+        query: String,
+        profOnly: Boolean,
+        deptId: Int,
+        page: Int,
+        size: Int,
+    ): List<PeopleItem> {
         val people = searchApi.getPeople(
-            name = query
+            name = query,
+            profOnly = profOnly,
+            dept = deptId,
+            num = page,
+            chunk = size
         )
         return people.simplePersons.map { it.toDomain() }
     }
 
-    suspend fun getPersonV2(id: Int): Person{
+    suspend fun getPersonV2(id: Int): Person {
         val people = searchApi.getPerson(
             id = id
         )

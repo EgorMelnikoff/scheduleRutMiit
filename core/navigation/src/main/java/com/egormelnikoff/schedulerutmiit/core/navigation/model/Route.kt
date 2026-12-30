@@ -48,6 +48,8 @@ sealed interface Route : NavKey {
 
         data object TaskList : Dialog
 
+        data object DeptList : Dialog
+
         data class CurriculumDetail(
             val curriculumId: Int
         ) : Dialog
@@ -59,6 +61,15 @@ sealed interface Route : NavKey {
         data class TaskDetail(
             val taskId: Long? = null,
             val date: LocalDate? = null
+        ) : Dialog
+
+        data class DeptDetail(
+            val deptId: Int
+        ) : Dialog
+
+        data class PersonList(
+            val deptId: Int,
+            val deptName: String?
         ) : Dialog
     }
 }

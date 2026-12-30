@@ -43,8 +43,6 @@ fun AppError.isRetryable(): Boolean =
         else -> false
     }
 
-
-
 fun AppError.getMessage(context: Context): String {
     return when (this) {
         is AppError.NetworkError -> context.getString(R.string.common_network_error)

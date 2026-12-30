@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person
 
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Person
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.AboutVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PositionListVo
@@ -78,6 +79,7 @@ internal class PersonScreenConverter @Inject constructor() {
             items = person.postNames.map {
                 PositionVo(
                     dept = it.deptName,
+                    deptId = it.deptId,
                     position = it.postName
                 )
             },
@@ -87,7 +89,7 @@ internal class PersonScreenConverter @Inject constructor() {
     private fun PersonState.Mode.toVo(): PersonUiState.Mode {
         return when (this) {
             PersonState.Mode.Content -> PersonUiState.Mode.Content
-            is PersonState.Mode.Error -> PersonUiState.Mode.Error(this.error)
+            is PersonState.Mode.Error -> PersonUiState.Mode.Error(this.error.toVo())
             PersonState.Mode.Loading -> PersonUiState.Mode.Loading
         }
     }

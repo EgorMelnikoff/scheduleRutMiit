@@ -481,11 +481,7 @@ fun SettingsScreen(
                 is SettingsDialog.Info -> {
                     InfoModalDialog(
                         updatesAvailable = state.updatesAvailable,
-                        onDismiss = {
-                            onAction(
-                                SettingsAction.OnSetActiveDialog(null)
-                            )
-                        }
+                        onAction = onAction,
                     )
                 }
 

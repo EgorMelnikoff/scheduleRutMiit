@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,6 +17,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.dayMonthNameFormatter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.alert_dialog.AppAlertDialog
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.api.model.ScheduleType
@@ -82,26 +84,24 @@ internal fun ModalDialogScheduleHeader(
             }
         }
         if (isSavedSchedule) {
-            LargeIconButton(
+            AppIconButton(
+                icon =  AppTheme.icons.edit,
+                size = AppIconButtonSize.LARGE,
+                style = AppIconButtonStyle.SECONDARY_CONTAINER,
                 onClick = {
                     onDismiss()
                     onOpenRenameDialog()
-                },
-                icon = AppTheme.icons.edit,
-                contentDescription = stringResource(R.string.schedule_rename)
+                }
             )
         }
         if (isSavedSchedule) {
-            LargeIconButton(
+            AppIconButton(
+                icon =  AppTheme.icons.delete,
+                size = AppIconButtonSize.LARGE,
+                style = AppIconButtonStyle.ERROR,
                 onClick = {
                     showDeleteDialog = true
-                },
-                colors = IconButtonDefaults.iconButtonColors().copy(
-                    containerColor = AppTheme.colors.error,
-                    contentColor = AppTheme.semanticColors.onError
-                ),
-                icon = AppTheme.icons.delete,
-                contentDescription = stringResource(R.string.schedule_delete)
+                }
             )
         }
     }

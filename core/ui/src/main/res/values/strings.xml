@@ -6,6 +6,8 @@
     <string name="ui_close">Close</string>
     <string name="ui_confirm">Confirm</string>
     <string name="ui_continue">Continue</string>
+    <string name="ui_copy">Copy</string>
+    <string name="ui_copied">Copied</string>
     <string name="ui_dark">Dark</string>
     <string name="ui_date">Date</string>
     <string name="ui_date_and_time">Date and time</string>

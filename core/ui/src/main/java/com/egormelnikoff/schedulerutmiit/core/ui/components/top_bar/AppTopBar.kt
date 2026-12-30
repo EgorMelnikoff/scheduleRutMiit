@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -22,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 
@@ -98,14 +98,10 @@ fun AppTopBar(
             },
             navigationIcon = {
                 navAction?.let {
-                    IconButton(
+                    AppIconButton(
+                        icon = AppTheme.icons.left,
                         onClick = it
-                    ) {
-                        Icon(
-                            imageVector = AppTheme.icons.left,
-                            contentDescription = null
-                        )
-                    }
+                    )
                 }
             },
             actions = {

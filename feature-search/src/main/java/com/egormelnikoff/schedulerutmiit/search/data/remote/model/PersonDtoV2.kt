@@ -30,5 +30,5 @@ internal data class PersonDtoV2(
     @SerialName("postNames")
     val postNames: List<PostNameDtoV2>,
     @SerialName("isProf")
-    val isProf: Boolean
+    val isProf: Boolean?
 )

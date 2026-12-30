@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.core.settings.ui
 
 import androidx.lifecycle.viewModelScope
+import com.egormelnikoff.schedulerutmiit.core.common.domain.AppRepos
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
 import com.egormelnikoff.schedulerutmiit.core.settings.api.domain.CheckLatestReleaseUseCase
@@ -19,6 +20,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settingsRepos: SettingsRepos,
+    private val appRepos: AppRepos,
     private val checkLatestReleaseUseCase: CheckLatestReleaseUseCase,
     private val appRouter: AppRouter
 ) : BaseViewModel<SettingsState, SettingsAction>(SettingsState()) {
@@ -65,6 +67,10 @@ class SettingsViewModel @Inject constructor(
             SettingsAction.OnBackClicked -> {
                 appRouter.onBack()
             }
+
+            is SettingsAction.OnEmailClicked -> onEmailClicked(action.email, action.subject)
+            is SettingsAction.OnCopyClicked -> onCopyClicked(action.text)
+            is SettingsAction.OnUrlClicked -> onUrlClicked(action.url)
         }
     }
 
@@ -84,6 +90,20 @@ class SettingsViewModel @Inject constructor(
                 copy(updatesAvailable = result)
             }
         }
+    }
+
+    private fun onEmailClicked(email: String, subject: String) {
+        appRepos.sendEmail(email, subject)
+    }
+
+    private fun onCopyClicked(text: String) {
+        viewModelScope.launch {
+            appRepos.copyText(text)
+        }
+    }
+
+    private fun onUrlClicked(url: String) {
+        appRepos.launchUrl(url)
     }
 
     private fun onSetEventGroupVisibility(visible: Boolean) {

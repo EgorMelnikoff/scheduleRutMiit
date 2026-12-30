@@ -5,8 +5,6 @@ import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.network.handler.errorHandler
-import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiEvent
-import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.sendErrorEvent
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.uiStateDelegate
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
@@ -14,8 +12,6 @@ import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.repos.Curricu
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
@@ -36,9 +32,6 @@ internal class CurriculumListViewModel @Inject constructor(
 ) : BaseViewModel<CurriculumListState, CurriculumListAction>(
     CurriculumListState()
 ) {
-    private val _uiEventFlow = MutableSharedFlow<UiEvent>()
-    val uiEvent = _uiEventFlow.asSharedFlow()
-
     val uiState by uiStateDelegate(converter::toUiState)
 
     override fun onScreenInitialized() {
@@ -69,7 +62,6 @@ internal class CurriculumListViewModel @Inject constructor(
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        _uiEventFlow.sendErrorEvent(e.toAppError())
                         updateState { copy(error = e.toAppError(), isLoading = false) }
                         null
                     }

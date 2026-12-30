@@ -23,4 +23,16 @@ sealed interface SettingsAction {
     data object OnBackClicked : SettingsAction
     data class OnSetActiveDialog(val activeDialog: SettingsDialog?) : SettingsAction
     data class OnShowImportDialog(val show: Boolean) : SettingsAction
+    data class OnEmailClicked(
+        val email: String,
+        val subject: String
+    ) : SettingsAction
+
+    data class OnCopyClicked(
+        val text: String
+    ) : SettingsAction
+
+    data class OnUrlClicked(
+        val url: String
+    ) : SettingsAction
 }

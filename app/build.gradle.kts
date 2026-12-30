@@ -57,6 +57,7 @@ dependencies {
     implementation(projects.featureCurriculum)
     implementation(projects.featureNews)
     implementation(projects.featureTasks)
+    implementation(projects.featureDepts)
 
     implementation(platform(libs.firebase.bom))
     implementation(platform(libs.androidx.compose.bom))

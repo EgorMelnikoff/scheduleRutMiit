@@ -1,13 +1,10 @@
 package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.widget
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
@@ -29,18 +26,12 @@ internal fun ScheduleListHeaderWidget(
             onAction(ScheduleListAction.OnBackClicked)
         },
         end = {
-            IconButton(
+            AppIconButton(
+                icon = AppTheme.icons.moreVert,
                 onClick = {
                     onAction(ScheduleListAction.OnMoreClicked)
                 }
-            ) {
-                Icon(
-                    modifier = Modifier.size(20.dp),
-                    imageVector = AppTheme.icons.moreVert,
-                    contentDescription = null,
-                    tint = AppTheme.colors.onBackground
-                )
-            }
+            )
         },
         bottomLevel = {
             AppIsland(
@@ -68,17 +59,12 @@ internal fun ScheduleListHeaderWidget(
                     },
                     end = {
                         Custom {
-                            IconButton(
+                            AppIconButton(
+                                icon = AppTheme.icons.add,
                                 onClick = {
                                     onAction(ScheduleListAction.OnAddClicked)
                                 }
-                            ) {
-                                Icon(
-                                    icon = AppTheme.icons.add,
-                                    iconSize = 20.dp,
-                                    iconColor = AppTheme.colors.onPrimaryContainer,
-                                )
-                            }
+                            )
                         }
                     },
                     showChevron = false,

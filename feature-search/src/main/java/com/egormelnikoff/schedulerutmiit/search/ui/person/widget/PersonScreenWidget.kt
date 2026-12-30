@@ -1,27 +1,17 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person.widget
 
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-import com.egormelnikoff.schedulerutmiit.core.common.error.getMessage
-import com.egormelnikoff.schedulerutmiit.core.ui.components.snackbar_host.AppSnackbarHost
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonAction
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonUiState
 
 @Composable
 internal fun PersonScreenWidget(
     state: PersonUiState,
-    snackbarHostState: SnackbarHostState,
     onAction: (PersonAction) -> Unit
 ) {
     AppScaffold(
-        snackbar = {
-            AppSnackbarHost(
-                snackBarHostState = snackbarHostState
-            )
-        },
         footer = {
             if (state.mode is PersonUiState.Mode.Content && state.url.isNotEmpty() && state.isProf) {
                 PersonFooterWidget(
@@ -31,7 +21,7 @@ internal fun PersonScreenWidget(
         },
         header = {
             PersonHeaderWidget(
-                profileUrl = state.url,
+                state = state,
                 onAction = onAction
             )
         }
@@ -39,7 +29,7 @@ internal fun PersonScreenWidget(
         when (state.mode) {
             is PersonUiState.Mode.Error -> {
                 ErrorScreen(
-                    subtitle = state.mode.appError.getMessage(LocalContext.current)
+                    appError = state.mode.appError,
                 )
             }
 
@@ -50,7 +40,8 @@ internal fun PersonScreenWidget(
             is PersonUiState.Mode.Content -> {
                 PersonScreenContentWidget(
                     paddingValues = paddingValues,
-                    state = state
+                    state = state,
+                    onAction = onAction
                 )
             }
         }

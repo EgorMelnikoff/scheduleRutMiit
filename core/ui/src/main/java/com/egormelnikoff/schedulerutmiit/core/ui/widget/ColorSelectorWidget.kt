@@ -48,7 +48,7 @@ fun ColorSelectorWidget(
                     icon = {},
                     label = {
                         Icon(
-                            imageVector = AppTheme.icons.check,
+                            imageVector = AppTheme.icons.checkFill,
                             contentDescription = null
                         )
                     }

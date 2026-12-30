@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail
 
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Item
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Lecturer
@@ -29,7 +30,7 @@ internal class CurriculumDetailUiStateConverter @Inject constructor() {
             )
         },
         isLoading = state.isLoading,
-        error = state.error
+        error = state.error?.toVo()
     )
 
     private fun List<Semester>.toSemestersVo(

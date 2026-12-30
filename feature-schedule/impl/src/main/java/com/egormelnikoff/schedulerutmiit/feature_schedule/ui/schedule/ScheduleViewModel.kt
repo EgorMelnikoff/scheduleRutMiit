@@ -2,6 +2,7 @@ package com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule
 
 import android.net.Uri
 import androidx.lifecycle.viewModelScope
+import com.egormelnikoff.schedulerutmiit.core.common.domain.AppRepos
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.common.time_provider.TimeProvider
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
@@ -46,6 +47,7 @@ internal class ScheduleViewModel @Inject constructor(
     private val setDefaultScheduleUseCase: SetDefaultScheduleUseCase,
     private val setDefaultTimetableUseCase: SetDefaultTimetableUseCase,
     private val eventRepos: EventRepos,
+    private val appRepos: AppRepos,
     private val scheduleRepos: ScheduleRepos,
     private val settingsRepos: SettingsRepos,
     private val fetchScheduleCache: FetchScheduleCache,
@@ -199,6 +201,7 @@ internal class ScheduleViewModel @Inject constructor(
 
             is ScheduleAction.OnOpenDialog -> appRouter.navigateTo(action.dialog)
             ScheduleAction.OnSetDefaultCurrentSchedule -> onSetDefaultSchedule()
+            is ScheduleAction.OnUrlClicked -> onUrlClicked(action.url)
         }
     }
 
@@ -216,6 +219,10 @@ internal class ScheduleViewModel @Inject constructor(
         viewModelScope.launch {
             settingsRepos.setScheduleView(view.next())
         }
+    }
+
+    private fun onUrlClicked(url: String) {
+        appRepos.launchUrl(url)
     }
 
     private fun onEventClicked(eventId: Long, date: LocalDate?) {

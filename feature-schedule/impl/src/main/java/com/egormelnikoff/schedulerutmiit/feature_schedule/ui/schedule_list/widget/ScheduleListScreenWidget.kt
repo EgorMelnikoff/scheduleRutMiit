@@ -5,13 +5,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppAlertBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.snackbar_host.AppSnackbarHost
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.ScheduleListAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.ScheduleListUiState
@@ -56,27 +55,22 @@ internal fun ScheduleListScreenWidget(
             )
         }
     ) { paddingValues ->
-        ScaffoldLazyColumn(
-            paddingValues = paddingValues
-        ) {
-            if (state.schedules.isNotEmpty()) {
+        if (state.schedules.isNotEmpty()) {
+            ScaffoldLazyColumn(
+                paddingValues = paddingValues
+            ) {
                 items(state.schedules) { schedule ->
                     ScheduleItemWidget(
                         schedule = schedule,
                         onAction = onAction
                     )
                 }
-            } else {
-                item {
-                    EmptyScreen(
-                        modifier = Modifier.fillParentMaxSize(),
-                        title = stringResource(R.string.schedule_shrug),
-                        subtitle = stringResource(R.string.schedule_no_timetables),
-                        isBoldTitle = false,
-                        paddingValues = paddingValues
-                    )
-                }
             }
+        } else {
+            EmptyScreen(
+                subtitle = stringResource(R.string.schedule_no_timetables),
+                paddingValues = paddingValues
+            )
         }
     }
 

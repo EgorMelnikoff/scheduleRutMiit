@@ -18,14 +18,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppCountBadge
-import com.egormelnikoff.schedulerutmiit.core.ui.components.buttom.AppButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.Calendar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.CalendarBarItem
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.rememberCalendarState
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.tasks.R
 import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TaskListAction
 import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TaskListUiState
@@ -146,6 +146,7 @@ internal fun TaskListScreenWidget(
                     item {
                         EmptyScreen(
                             modifier = Modifier.fillParentMaxSize(),
+                            background = AppTheme.colors.background,
                             title = stringResource(R.string.tasks_no_tasks),
                             subtitle = stringResource(R.string.tasks_no_tasks_at_day)
                         )

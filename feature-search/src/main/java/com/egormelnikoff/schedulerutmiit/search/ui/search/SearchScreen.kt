@@ -15,8 +15,7 @@ fun SearchScreen() {
     val viewModel = hiltViewModel<SearchViewModel>()
     viewModel.Initialize()
 
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    val history by viewModel.history.collectAsStateWithLifecycle()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     val snackBarHostState = remember { SnackbarHostState() }
 
@@ -26,7 +25,6 @@ fun SearchScreen() {
 
     SearchScreenContentWidget(
         state = state,
-        history = history,
         snackBarHostState = snackBarHostState,
         onAction = { action ->
             viewModel.onAction(action)

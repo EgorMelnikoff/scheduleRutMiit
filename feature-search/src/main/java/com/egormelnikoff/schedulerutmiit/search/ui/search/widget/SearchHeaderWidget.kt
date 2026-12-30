@@ -9,21 +9,23 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.search.R
 import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchAction
-import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchState
+import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchUiState
 import com.egormelnikoff.schedulerutmiit.search.utils.SearchType
 
 @Composable
 internal fun SearchHeaderWidget(
-    state: SearchState,
+    state: SearchUiState,
     onAction: (SearchAction) -> Unit
 ) {
     Column(
@@ -53,20 +55,16 @@ internal fun SearchHeaderWidget(
             },
             trailingIcon = {
                 AnimatedVisibility(
-                    visible = !state.isEmptyQuery || state.query.isNotEmpty(),
+                    visible = state.mode !is SearchUiState.Mode.EmptyQuery || state.query.isNotEmpty(),
                     enter = scaleIn(animationSpec = tween(300)),
                     exit = fadeOut(animationSpec = tween(500))
                 ) {
-                    IconButton(
-                        onClick = {
-                            onAction(SearchAction.OnClearParams)
-                        }
+                    AppIconButton(
+                        icon = AppTheme.icons.clear,
+                        size = AppIconButtonSize.SMALL,
+                        style = AppIconButtonStyle.ACTION_PRIMARY
                     ) {
-                        Icon(
-                            imageVector = AppTheme.icons.clear,
-                            contentDescription = null,
-                            tint = AppTheme.colors.primary
-                        )
+                        onAction(SearchAction.OnClearParams)
                     }
                 }
             },

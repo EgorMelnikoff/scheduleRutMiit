@@ -29,6 +29,8 @@ import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsState
 import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.bottom_nav.AppBottonNavBarWidget
+import com.egormelnikoff.schedulerutmiit.depts.ui.detail.DeptDetailScreen
+import com.egormelnikoff.schedulerutmiit.depts.ui.list.DeptListScreen
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailScreen
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventScreen
@@ -41,6 +43,7 @@ import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule_list.Sched
 import com.egormelnikoff.schedulerutmiit.news.ui.detail.NewsScreen
 import com.egormelnikoff.schedulerutmiit.news.ui.list.NewsScreen
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonScreen
+import com.egormelnikoff.schedulerutmiit.search.ui.person_list.PersonListScreen
 import com.egormelnikoff.schedulerutmiit.search.ui.search.SearchScreen
 import com.egormelnikoff.schedulerutmiit.tasks.ui.detail.TaskDetailScreen
 import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TaskListScreen
@@ -227,6 +230,18 @@ fun RootHost(
 
             entry<Route.Dialog.Search> {
                 SearchScreen()
+            }
+
+            entry<Route.Dialog.DeptList> {
+                DeptListScreen()
+            }
+
+            entry<Route.Dialog.DeptDetail> { screen ->
+                DeptDetailScreen(screen)
+            }
+
+            entry<Route.Dialog.PersonList> { screen ->
+                PersonListScreen(screen)
             }
 
             entry<Route.Dialog.TaskList> {

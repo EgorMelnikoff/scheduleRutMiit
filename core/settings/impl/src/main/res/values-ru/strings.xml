@@ -21,6 +21,7 @@
     <string name="settings_dont_show">Не показывать</string>
     <string name="settings_download_latest_release">Скачать последнюю версию</string>
     <string name="settings_email">Почта</string>
+    <string name="settings_email_subject">Сообщение о проблеме</string>
     <string name="settings_event_view">Вид пары</string>
     <string name="settings_full_list">Полный список</string>
     <string name="settings_full_list_message">Все пары до конца расписания</string>

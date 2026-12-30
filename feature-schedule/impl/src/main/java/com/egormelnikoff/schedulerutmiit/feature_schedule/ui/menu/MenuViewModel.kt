@@ -73,6 +73,7 @@ internal class MenuViewModel @Inject constructor(
             MenuAction.OnCurriculumClicked -> onCurriculumClicked()
             MenuAction.OnTasksClicked -> onTasksClicked()
             MenuAction.OnNewsCLicked -> onNewsCLicked()
+            is MenuAction.OnDeptListClicked -> onDeptListClicked()
             is MenuAction.OnRenameScheduleClicked -> onRenameScheduleClicked(action.scheduleId)
 
 
@@ -82,6 +83,10 @@ internal class MenuViewModel @Inject constructor(
 
     private fun onSettingsClicked() {
         appRouter.navigateTo(Route.Dialog.Settings)
+    }
+
+    private fun onDeptListClicked() {
+        appRouter.navigateTo(Route.Dialog.DeptList)
     }
 
 

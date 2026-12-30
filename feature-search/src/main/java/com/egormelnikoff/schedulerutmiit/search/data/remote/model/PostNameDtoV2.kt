@@ -10,5 +10,7 @@ internal data class PostNameDtoV2(
     @SerialName("deptName")
     val deptName: String? = null,
     @SerialName("deptUrl")
-    val deptUrl: String? = null
+    val deptUrl: String? = null,
+    @SerialName("deptId")
+    val deptId: Int? = null,
 )

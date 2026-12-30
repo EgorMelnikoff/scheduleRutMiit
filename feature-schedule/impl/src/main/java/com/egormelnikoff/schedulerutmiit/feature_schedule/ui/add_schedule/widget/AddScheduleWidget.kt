@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -23,6 +21,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.common.consts.DateTimeFormatters.dayMonthYearFormatter
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button_row.AppButtonRow
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
@@ -76,17 +77,14 @@ internal fun AddScheduleWidget(
                                         enter = scaleIn(animationSpec = tween(300)),
                                         exit = fadeOut(animationSpec = tween(500))
                                     ) {
-                                        IconButton(
+                                        AppIconButton(
+                                            icon = AppTheme.icons.clear,
+                                            style = AppIconButtonStyle.ACTION_PRIMARY,
+                                            size = AppIconButtonSize.SMALL,
                                             onClick = {
                                                 onAction(AddScheduleAction.OnUpdateName(""))
                                             }
-                                        ) {
-                                            Icon(
-                                                imageVector = AppTheme.icons.clear,
-                                                contentDescription = null,
-                                                tint = AppTheme.colors.primary
-                                            )
-                                        }
+                                        )
                                     }
                                 }
                             ) { name ->
