@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.depts.ui.detail.widget
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
@@ -20,6 +21,7 @@ internal fun DeptDetailPeopleWidget(
                 start = {
                     Icon(
                         icon = AppTheme.icons.person,
+                        iconSize = 20.dp,
                         iconColor = AppTheme.colors.onPrimaryContainer
                     )
                 },

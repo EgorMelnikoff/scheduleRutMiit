@@ -32,8 +32,8 @@ internal fun DeptDetailHeaderWidget(
                 )
             }
         },
-        bottomLevel = if (state.mode is DeptDetailUiState.Mode.Content){
-            {
+        bottomLevel = {
+            if (state.mode is DeptDetailUiState.Mode.Content) {
                 SpacerHeight(AppTheme.paddings.padding8)
                 Text(
                     text = state.info.name,
@@ -44,8 +44,6 @@ internal fun DeptDetailHeaderWidget(
                 )
                 SpacerHeight(AppTheme.paddings.padding8)
             }
-        } else {
-            null
         }
     )
 }

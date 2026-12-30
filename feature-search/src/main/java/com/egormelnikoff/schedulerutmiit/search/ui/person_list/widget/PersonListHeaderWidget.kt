@@ -28,7 +28,7 @@ internal fun PersonListHeaderWidget(
     AppCenteredTopBar(
         titleText = "Сотрудники",
         subtitleText = state.deptName,
-        rounded = hasContent,
+        rounded = true,
         navAction = {
             onAction(PersonListAction.OnBackClicked)
         },
@@ -44,46 +44,42 @@ internal fun PersonListHeaderWidget(
         } else {
             null
         },
-        bottomLevel = if (hasContent) {
-            {
-                AppTextField(
-                    modifier = Modifier.fillMaxWidth(),
-                    maxLines = 1,
-                    value = state.query,
-                    placeholderText = "ФИО сотрудника",
-                    leadingIcon = {
-                        Icon(
-                            imageVector = AppTheme.icons.search,
-                            contentDescription = null,
-                            tint = AppTheme.colors.onPrimaryContainer
-                        )
-                    },
-                    trailingIcon = {
-                        AnimatedVisibility(
-                            visible = state.query.isNotEmpty(),
-                            enter = scaleIn(animationSpec = tween(300)),
-                            exit = fadeOut(animationSpec = tween(500))
-                        ) {
-                            AppIconButton(
-                                icon = AppTheme.icons.clear,
-                                size = AppIconButtonSize.SMALL,
-                                style = AppIconButtonStyle.ACTION_PRIMARY
-                            ) {
-                                onAction(PersonListAction.OnQueryChanged(""))
-                            }
-                        }
-                    },
-                    keyboardOptions = KeyboardOptions(
-                        autoCorrectEnabled = false,
-                        imeAction = ImeAction.Search
+        bottomLevel = {
+            AppTextField(
+                modifier = Modifier.fillMaxWidth(),
+                maxLines = 1,
+                value = state.query,
+                enabled = true,
+                placeholderText = "ФИО сотрудника",
+                leadingIcon = {
+                    Icon(
+                        imageVector = AppTheme.icons.search,
+                        contentDescription = null,
+                        tint = AppTheme.colors.onPrimaryContainer
                     )
-                ) { newValue ->
-                    onAction(PersonListAction.OnQueryChanged(query = newValue))
-                }
+                },
+                trailingIcon = {
+                    AnimatedVisibility(
+                        visible = state.query.isNotEmpty(),
+                        enter = scaleIn(animationSpec = tween(300)),
+                        exit = fadeOut(animationSpec = tween(500))
+                    ) {
+                        AppIconButton(
+                            icon = AppTheme.icons.clear,
+                            size = AppIconButtonSize.SMALL,
+                            style = AppIconButtonStyle.ACTION_PRIMARY
+                        ) {
+                            onAction(PersonListAction.OnQueryChanged(""))
+                        }
+                    }
+                },
+                keyboardOptions = KeyboardOptions(
+                    autoCorrectEnabled = false,
+                    imeAction = ImeAction.Search
+                )
+            ) { newValue ->
+                onAction(PersonListAction.OnQueryChanged(query = newValue))
             }
-
-        } else {
-            null
         }
     )
 }

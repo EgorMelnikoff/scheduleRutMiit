@@ -17,6 +17,7 @@ fun AppTextField(
     modifier: Modifier = Modifier,
     value: String,
     maxSymbols: Int = 200,
+    enabled: Boolean = true,
     keyboardOptions: KeyboardOptions? = null,
     maxLines: Int? = null,
     action: (() -> Unit)? = null,
@@ -49,6 +50,7 @@ fun AppTextField(
             disabledIndicatorColor = AppTheme.colors.outline,
             disabledTextColor = AppTheme.colors.outline
         ),
+        enabled = enabled,
         textStyle = AppTheme.typography.bodyLarge,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,

@@ -42,10 +42,10 @@ internal fun DeptDetailContactsWidget(
             Column {
                 AppHeader(
                     modifier = Modifier.padding(
-                        top = AppTheme.paddings.padding12,
+                        top = AppTheme.paddings.padding16,
                         start = AppTheme.paddings.padding12,
                         end = AppTheme.paddings.padding8,
-                        bottom = AppTheme.paddings.padding8
+                        bottom = AppTheme.paddings.padding4
                     ),
                     end = {
                         if (contacts.phones.size > 1 || contacts.emails.size > 1) {
