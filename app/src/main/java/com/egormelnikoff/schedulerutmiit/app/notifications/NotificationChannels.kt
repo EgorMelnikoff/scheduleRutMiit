@@ -4,6 +4,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
+import com.egormelnikoff.schedulerutmiit.R
 
 object NotificationChannels {
     const val ONE_TIME = "one_time"
@@ -15,14 +16,14 @@ fun createChannels(context: Context) {
 
     val oneTimeChannel = NotificationChannel(
         NotificationChannels.ONE_TIME,
-        "Уведомления о занятиях",
+        context.getString(R.string.app_channel_one_time_name),
         NotificationManager.IMPORTANCE_HIGH
     )
 
 
     val liveChannel = NotificationChannel(
         NotificationChannels.LIVE,
-        "Прогресс пар на день",
+        context.getString(R.string.app_channel_live_name),
         NotificationManager.IMPORTANCE_DEFAULT
     )
 

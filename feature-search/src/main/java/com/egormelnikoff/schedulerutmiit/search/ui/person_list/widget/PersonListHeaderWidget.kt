@@ -9,6 +9,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
@@ -16,6 +17,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextField
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.search.R
 import com.egormelnikoff.schedulerutmiit.search.ui.person_list.PersonListAction
 import com.egormelnikoff.schedulerutmiit.search.ui.person_list.PersonListUiState
 
@@ -26,7 +28,7 @@ internal fun PersonListHeaderWidget(
     onAction: (PersonListAction) -> Unit
 ) {
     AppCenteredTopBar(
-        titleText = "Сотрудники",
+        titleText = stringResource(R.string.search_employees),
         subtitleText = state.deptName,
         rounded = true,
         navAction = {
@@ -50,7 +52,7 @@ internal fun PersonListHeaderWidget(
                 maxLines = 1,
                 value = state.query,
                 enabled = true,
-                placeholderText = "ФИО сотрудника",
+                placeholderText = stringResource(R.string.search_employee_full_name),
                 leadingIcon = {
                     Icon(
                         imageVector = AppTheme.icons.search,

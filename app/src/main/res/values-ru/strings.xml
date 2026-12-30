@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_channel_live_name">Прогресс пар на день</string>
+    <string name="app_channel_one_time_name">Уведомления о занятиях</string>
     <string name="app_features_subtitle">К парам можно добавлять текстовые комментарии и цветовые теги</string>
     <string name="app_features_title">Комментарии и теги</string>
     <string name="app_name">Расписание МИИТ</string>

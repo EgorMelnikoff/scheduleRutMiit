@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_channel_live_name">Daily class progress</string>
+    <string name="app_channel_one_time_name">Class notifications</string>
     <string name="app_features_subtitle">Add text notes and color tags to your classes</string>
     <string name="app_features_title">Comments and Tags</string>
     <string name="app_name">Schedule MIIT</string>

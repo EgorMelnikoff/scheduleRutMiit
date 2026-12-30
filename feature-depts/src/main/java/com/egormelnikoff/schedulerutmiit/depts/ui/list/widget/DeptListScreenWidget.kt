@@ -2,10 +2,12 @@ package com.egormelnikoff.schedulerutmiit.depts.ui.list.widget
 
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.depts.R
 import com.egormelnikoff.schedulerutmiit.depts.ui.list.DeptListAction
 import com.egormelnikoff.schedulerutmiit.depts.ui.list.DeptListUiState
 
@@ -21,7 +23,7 @@ internal fun DeptListScreenWidget(
                     onAction(DeptListAction.OnBackCLicked)
                 },
                 rounded = true,
-                titleText = "Структура"
+                titleText = stringResource(R.string.depts_structure)
             )
         }
     ) { paddingValues ->
@@ -42,7 +44,7 @@ internal fun DeptListScreenWidget(
                 ErrorScreen(
                     appError = state.mode.error,
                     paddingValues = paddingValues,
-                    retryText = "Повторить",
+                    retryText = stringResource(R.string.depts_retry),
                     onRetry = {
                         onAction(DeptListAction.OnRetryClicked)
                     }

@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.ButtonType
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.depts.R
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.DeptDetailAction
 @Composable
 internal fun DeptDetailFooterWidget(
@@ -25,7 +27,7 @@ internal fun DeptDetailFooterWidget(
         AppButton(
             modifier = Modifier.fillMaxWidth(),
             buttonType = ButtonType.OUTLINED,
-            buttonTitle = "Подробнее",
+            buttonTitle = stringResource(R.string.depts_more),
             onClick = {
                 onAction(DeptDetailAction.OnMoreClicked)
             }

@@ -64,8 +64,10 @@
     <string name="schedule_hide_event">Hide class</string>
     <string name="schedule_import">Import</string>
     <string name="schedule_export">Export</string>
+    <string name="schedule_export_subtitle">Write a copy to file</string>
     <string name="schedule_import_alert_title">Import?</string>
     <string name="schedule_import_message">Be careful, this will clear the current state</string>
+    <string name="schedule_import_subtitle">Restore from file</string>
     <string name="schedule_is_not_saved">Schedule is not saved</string>
     <string name="schedule_lecturers">Lecturers</string>
     <string name="schedule_make_default">Make default</string>
@@ -94,7 +96,6 @@
     <string name="schedule_save">Save</string>
     <string name="schedule_saved_schedules">Saved schedules</string>
     <string name="schedule_services">Services</string>
-    <string name="schedule_shrug">¯\\_(ツ)_/¯</string>
     <string name="schedule_soon">Coming soon</string>
     <string name="schedule_structure">Structure</string>
     <string name="schedule_success">Success</string>

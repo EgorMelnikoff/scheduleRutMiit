@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="depts_address">Адрес</string>
+    <string name="depts_all">Все</string>
+    <string name="depts_call">Позвонить</string>
+    <string name="depts_contacts">Контакты</string>
+    <string name="depts_email">Email</string>
+    <string name="depts_employees">Сотрудники</string>
+    <string name="depts_leader">Руководитель</string>
+    <string name="depts_more">Подробнее</string>
+    <string name="depts_phone">Телефон</string>
+    <string name="depts_retry">Повторить</string>
+    <string name="depts_structure">Структура</string>
+    <string name="depts_write_email">Написать по email</string>
+</resources>

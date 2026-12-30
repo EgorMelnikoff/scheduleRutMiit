@@ -63,8 +63,10 @@
     <string name="schedule_hide_event">Скрыть пару</string>
     <string name="schedule_import">Импортировать</string>
     <string name="schedule_export">Экспортировать</string>
+    <string name="schedule_export_subtitle">Записать копию в файл</string>
     <string name="schedule_import_alert_title">Импортировать?</string>
     <string name="schedule_import_message">Будьте внимательны, это очистит текущее состояние</string>
+    <string name="schedule_import_subtitle">Восстановить из файла</string>
     <string name="schedule_is_not_saved">Расписание не сохранено</string>
     <string name="schedule_lecturers">Преподаватели</string>
     <string name="schedule_make_default">Сделать основным</string>
@@ -93,7 +95,6 @@
     <string name="schedule_save">Сохранить</string>
     <string name="schedule_saved_schedules">Сохранённые расписания</string>
     <string name="schedule_services">Сервисы</string>
-    <string name="schedule_shrug">¯\\_(ツ)_/¯</string>
     <string name="schedule_soon">Скоро</string>
     <string name="schedule_structure">Структура</string>
     <string name="schedule_success">Успешно</string>

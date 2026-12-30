@@ -10,6 +10,17 @@
     <string name="ui_copied">Copied</string>
     <string name="ui_dark">Dark</string>
     <string name="ui_date">Date</string>
+    <string name="ui_error_no_data_subtitle">The loading was successful, but the server returned no data</string>
+    <string name="ui_error_no_data_title">No data</string>
+    <string name="ui_error_no_internet_subtitle">Sorry, the connection was lost while loading</string>
+    <string name="ui_error_no_internet_title">No internet</string>
+    <string name="ui_error_processing_subtitle">Oops… This looks like a serious error. Please report it to the developer</string>
+    <string name="ui_error_processing_title">Processing error</string>
+    <string name="ui_error_server_subtitle">Sorry, the server returned an error %1$d</string>
+    <string name="ui_error_server_title">Server error</string>
+    <string name="ui_error_timeout_subtitle">The wait for a response exceeded the timeout</string>
+    <string name="ui_error_timeout_title">Timeout</string>
+    <string name="ui_error_unknown_title">Unknown error</string>
     <string name="ui_date_and_time">Date and time</string>
     <string name="ui_day_of_week">Day of week</string>
     <string name="ui_end_time">End time</string>

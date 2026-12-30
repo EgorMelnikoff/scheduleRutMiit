@@ -62,7 +62,7 @@ internal fun ScheduleListMoreSheetWidget(
                     },
                     subtitle = {
                         TextBlock(
-                            text = "Восстановить из файла",
+                            text = stringResource(R.string.schedule_import_subtitle),
                             typography = AppTheme.typography.bodyMedium,
                             color = AppTheme.colors.onPrimaryContainer,
                         )
@@ -91,7 +91,7 @@ internal fun ScheduleListMoreSheetWidget(
                     },
                     subtitle = {
                         TextBlock(
-                            text = "Записать копию в файл",
+                            text = stringResource(R.string.schedule_export_subtitle),
                             typography = AppTheme.typography.bodyMedium,
                             color = AppTheme.colors.onPrimaryContainer,
                         )

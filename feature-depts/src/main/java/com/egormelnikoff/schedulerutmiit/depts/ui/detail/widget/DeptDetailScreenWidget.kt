@@ -1,8 +1,10 @@
 package com.egormelnikoff.schedulerutmiit.depts.ui.detail.widget
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.depts.R
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.DeptDetailAction
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.DeptDetailUiState
 
@@ -41,7 +43,7 @@ internal fun DeptDetailScreenWidget(
                 ErrorScreen(
                     paddingValues = paddingValues,
                     appError = state.mode.appError,
-                    retryText = "Повторить",
+                    retryText = stringResource(R.string.depts_retry),
                     onRetry = {
                         onAction(DeptDetailAction.OnReloadClicked)
                     },

@@ -11,6 +11,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.egormelnikoff.schedulerutmiit.core.network.parser.model.HtmlBlock
 import com.egormelnikoff.schedulerutmiit.core.network.parser.model.TextType
@@ -18,6 +19,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppHeader
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.depts.R
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.model.AboutSheetVo
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,7 +38,7 @@ internal fun DeptDetailAboutSheet(
         onDismiss = onDismiss
     ) {
         AppHeader(
-            title = "Подробнее",
+            title = stringResource(R.string.depts_more),
             onDismiss = onDismiss
         )
 

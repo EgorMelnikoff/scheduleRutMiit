@@ -4,6 +4,9 @@
     <string name="search_academic_rank">Academic rank</string>
     <string name="search_all">All</string>
     <string name="search_disciplines">Taught disciplines</string>
+    <string name="search_employee">Employee</string>
+    <string name="search_employee_full_name">Employee full name</string>
+    <string name="search_employees">Employees</string>
     <string name="search_enter_your_query">Enter your query</string>
     <string name="search_example_group" translatable="false">УВВ-311</string>
     <string name="search_example_lecturer" translatable="false">Иванов Иван</string>
@@ -12,7 +15,9 @@
     <string name="search_nothing_found">Nothing found</string>
     <string name="search_on_site">To site</string>
     <string name="search_or">or</string>
+    <string name="search_only_lecturers">Only lecturers</string>
     <string name="search_people">People</string>
+    <string name="search_ready">Ready</string>
     <string name="search_more">More</string>
     <string name="search_person">Lecturer</string>
     <string name="search_schedule">Schedule</string>

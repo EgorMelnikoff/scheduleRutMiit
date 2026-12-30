@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.core.ui.widget.error
 
 import com.egormelnikoff.schedulerutmiit.core.common.error.AppError
+import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
 
 sealed class AppErrorVo(
@@ -26,37 +27,40 @@ sealed class AppErrorVo(
 fun AppError.toVo(): AppErrorVo {
     return when (this) {
         AppError.EmptyBodyError -> AppErrorVo.Info(
-            title = UiText.Simple("Нет данных"),
-            subtitle = UiText.Simple("Загрузка прошла успешно, но сервер не вернул никаких данных"),
+            title = UiText.Resource(R.string.ui_error_no_data_title),
+            subtitle = UiText.Resource(R.string.ui_error_no_data_subtitle),
         )
 
         is AppError.HttpError -> AppErrorVo.Error(
-            title = UiText.Simple("Ошибка сервера"),
-            subtitle = UiText.Simple("К сожалению, сервер вернул ошибку ${this.code}")
+            title = UiText.Resource(R.string.ui_error_server_title),
+            subtitle = UiText.Resource(
+                resId = R.string.ui_error_server_subtitle,
+                args = listOf(this.code)
+            )
         )
 
         is AppError.IllegalArgumentError -> AppErrorVo.Error(
-            title = UiText.Simple("Ошибка обработки"),
-            subtitle = UiText.Simple("Упс... Кажется, это серьёзная ошибка. Пожалуйста, сообщите о ней разработчику")
+            title = UiText.Resource(R.string.ui_error_processing_title),
+            subtitle = UiText.Resource(R.string.ui_error_processing_subtitle)
         )
 
         is AppError.SerializationError -> AppErrorVo.Error(
-            title = UiText.Simple("Ошибка обработки"),
-            subtitle = UiText.Simple("Упс... Кажется, это серьёзная ошибка. Пожалуйста, сообщите о ней разработчику")
+            title = UiText.Resource(R.string.ui_error_processing_title),
+            subtitle = UiText.Resource(R.string.ui_error_processing_subtitle)
         )
 
         is AppError.NetworkError -> AppErrorVo.Warning(
-            title = UiText.Simple("Нет интернета"),
-            subtitle = UiText.Simple("К сожалению, при загрузке соединение оборвалось")
+            title = UiText.Resource(R.string.ui_error_no_internet_title),
+            subtitle = UiText.Resource(R.string.ui_error_no_internet_subtitle)
         )
 
         is AppError.TimeoutError -> AppErrorVo.Warning(
-            title = UiText.Simple("Вышел таймаут"),
-            subtitle = UiText.Simple("При загрузке ожидание ответа превысило время таймаута")
+            title = UiText.Resource(R.string.ui_error_timeout_title),
+            subtitle = UiText.Resource(R.string.ui_error_timeout_subtitle)
         )
 
         is AppError.UnexpectedError -> AppErrorVo.Error(
-            title = UiText.Simple("Неизвестная ошибка"),
+            title = UiText.Resource(R.string.ui_error_unknown_title),
             subtitle = UiText.Simple("${this.exception.localizedMessage}")
         )
     }

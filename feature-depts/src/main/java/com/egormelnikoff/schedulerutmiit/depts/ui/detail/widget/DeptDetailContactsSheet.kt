@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppHeader
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.depts.R
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.DeptDetailAction
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.model.ContactsVo
 
@@ -34,7 +36,7 @@ internal fun DeptDetailContactsSheet(
             )
         ) {
             AppHeader(
-                title = "Контакты",
+                title = stringResource(R.string.depts_contacts),
                 onDismiss = {
                     onAction(DeptDetailAction.OnSheetDismiss)
                 }
@@ -49,7 +51,7 @@ internal fun DeptDetailContactsSheet(
             SpacerHeight(AppTheme.paddings.padding16)
             contacts.phones.forEach { phone ->
                 DeptContactCell(
-                    description = "Телефон",
+                    description = stringResource(R.string.depts_phone),
                     title = phone.phoneDisplay,
                     onCopy = {
                         onAction(DeptDetailAction.OnCopyClicked(phone.phone))
@@ -59,7 +61,7 @@ internal fun DeptDetailContactsSheet(
 
             contacts.emails.forEach { email ->
                 DeptContactCell(
-                    description = "Email",
+                    description = stringResource(R.string.depts_email),
                     title = email,
                     onCopy = {
                         onAction(DeptDetailAction.OnCopyClicked(email))

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppButton
@@ -14,6 +15,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Custom
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.components.check_box.AppCheckBox
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.search.R
 import com.egormelnikoff.schedulerutmiit.search.ui.person_list.PersonListAction
 import com.egormelnikoff.schedulerutmiit.search.ui.person_list.PersonListUiState
 
@@ -42,7 +44,7 @@ internal fun PersonListSheetWidget(
             ),
             center = {
                 TextBlock(
-                    text = "Только преподаватели",
+                    text = stringResource(R.string.search_only_lecturers),
                 )
             },
             end = {
@@ -63,7 +65,7 @@ internal fun PersonListSheetWidget(
 
         AppButton(
             modifier = Modifier.fillMaxWidth(),
-            buttonTitle = "Готово",
+            buttonTitle = stringResource(R.string.search_ready),
             onClick = {
                 onAction(PersonListAction.OnFilterSheetDismiss)
             }

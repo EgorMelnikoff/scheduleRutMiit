@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppHeader
@@ -23,6 +24,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonStyle
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.depts.R
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.DeptDetailAction
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.model.ContactsVo
 
@@ -61,18 +63,18 @@ internal fun DeptDetailContactsWidget(
                                         horizontal = AppTheme.paddings.padding8,
                                         vertical = AppTheme.paddings.padding4
                                     ),
-                                text = "Все",
+                                text = stringResource(R.string.depts_all),
                                 style = AppTheme.typography.titleMedium,
                                 color = AppTheme.colors.primary
                             )
                         }
                     },
-                    title = "Контакты"
+                    title = stringResource(R.string.depts_contacts)
                 )
 
                 phone?.let {
                     DeptContactCell(
-                        description = "Телефон",
+                        description = stringResource(R.string.depts_phone),
                         title = phone.phoneDisplay,
                         onCopy = {
                             haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
@@ -83,7 +85,7 @@ internal fun DeptDetailContactsWidget(
 
                 email?.let {
                     DeptContactCell(
-                        description = "Email",
+                        description = stringResource(R.string.depts_email),
                         title = email,
                         onCopy = {
                             haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
@@ -107,9 +109,9 @@ internal fun DeptDetailContactsWidget(
                         titleStyle = AppTheme.typography.titleSmall,
                         shape = AppTheme.shapes.medium,
                         buttonTitle = if (email == null && phone != null) {
-                            "Позвонить"
+                            stringResource(R.string.depts_call)
                         } else {
-                            "Написать по email"
+                            stringResource(R.string.depts_write_email)
                         }
                     ) {
                         if (email == null && phone != null) {

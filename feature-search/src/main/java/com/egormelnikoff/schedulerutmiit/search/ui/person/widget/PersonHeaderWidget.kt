@@ -19,7 +19,7 @@ internal fun PersonHeaderWidget(
             stringResource(R.string.search_person)
 
         } else {
-            "Сотрудник"
+            stringResource(R.string.search_employee)
         },
         rounded = true,
         navAction = {
