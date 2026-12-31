@@ -148,7 +148,7 @@ internal class SettingsLocal @Inject constructor(
     }
 
     fun observeUsedImageInMenu() = context.dataStore.data.map { preferences ->
-        preferences[PreferencesKeys.USED_IMAGE_IN_REVIEW] ?: false
+        preferences[PreferencesKeys.USED_IMAGE_IN_REVIEW] ?: true
     }
 
     fun Preferences.getEventView() = EventView(

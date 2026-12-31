@@ -10,7 +10,5 @@ internal data class PersonListUiState(
     val deptId: Int,
     val deptName: String?,
     val query: String,
-    val profOnly: Boolean,
-    val isFilterSheetVisible: Boolean,
     val people: Flow<PagingData<SearchItemVo>>?
 )

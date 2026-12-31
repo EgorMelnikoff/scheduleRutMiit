@@ -23,7 +23,7 @@ internal fun ScheduleListFooterWidget(
                 horizontal = AppTheme.paddings.padding16
             ),
         enabled = isButtonEnabled,
-        buttonType = ButtonType.FILLED,
+        buttonType = ButtonType.PRIMARY,
         buttonTitle = stringResource(R.string.schedule_make_default),
         onClick = {
             onAction(ScheduleListAction.OnMakeDefaultClicked)

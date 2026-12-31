@@ -1,6 +1,5 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person
 
-import com.egormelnikoff.schedulerutmiit.core.common.domain.AppRepos
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
@@ -22,7 +21,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 internal class PersonViewModel @AssistedInject constructor(
     private val converter: PersonScreenConverter,
     private val searchRepos: SearchRepos,
-    private val appRepos: AppRepos,
     private val fetchScheduleCache: FetchScheduleCache,
     private val appRouter: AppRouter,
     @Assisted
@@ -55,7 +53,7 @@ internal class PersonViewModel @AssistedInject constructor(
     }
 
     private fun onUrlClicked(url: String) {
-        appRepos.launchUrl(url)
+        appRouter.launchUrl(url)
     }
 
     private fun onScheduleClicked(personId: Int) {

@@ -118,7 +118,7 @@ internal class DeptDetailViewModel @AssistedInject constructor(
     }
 
     private fun onUrlClicked(url: String) {
-        appRepos.launchUrl(url)
+        appRouter.launchUrl(url)
     }
 
     private fun onCopyText(text: String) {

@@ -1,7 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail
 
 import androidx.lifecycle.viewModelScope
-import com.egormelnikoff.schedulerutmiit.core.common.domain.AppRepos
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
@@ -27,7 +26,6 @@ import kotlinx.coroutines.launch
 )
 internal class CurriculumDetailViewModel @AssistedInject constructor(
     private val curriculumRepos: CurriculumRepos,
-    private val appRepos: AppRepos,
     private val loadCurriculumDetailUseCase: LoadCurriculumDetailUseCase,
     private val converter: CurriculumDetailUiStateConverter,
     private val appRouter: AppRouter,
@@ -116,7 +114,7 @@ internal class CurriculumDetailViewModel @AssistedInject constructor(
     }
 
     private fun onUrlClicked(url: String) {
-        appRepos.launchUrl(url)
+        appRouter.launchUrl(url)
     }
 
     private fun onDeptClicked(deptId: Int) {

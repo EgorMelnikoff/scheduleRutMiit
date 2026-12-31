@@ -20,7 +20,6 @@ internal fun PersonListScreenWidget(
     AppScaffold(
         header = {
             PersonListHeaderWidget(
-                hasContent = people?.loadState?.refresh is LoadState.NotLoading,
                 state = state,
                 onAction = onAction
             )
@@ -53,12 +52,5 @@ internal fun PersonListScreenWidget(
 
             else -> {}
         }
-    }
-
-    if (state.isFilterSheetVisible) {
-        PersonListSheetWidget(
-            state = state,
-            onAction = onAction
-        )
     }
 }

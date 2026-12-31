@@ -72,7 +72,7 @@ fun AppAlertBottomSheet(
             buttonTitle = dismissText,
             titleStyle = AppTheme.typography.titleMedium,
             shape = AppTheme.shapes.medium,
-            buttonType = ButtonType.ELEVATED,
+            buttonType = ButtonType.SECONDARY_CONTAINER,
         ) {
             onDismissRequest()
         }

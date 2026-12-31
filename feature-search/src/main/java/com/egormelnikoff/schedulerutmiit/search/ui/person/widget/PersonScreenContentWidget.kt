@@ -109,7 +109,7 @@ internal fun PositionsWidget(
                                 subtitle = {
                                     TextBlock(
                                         text = position.position,
-                                        maxLines = 1,
+                                        maxLines = 2,
                                     )
                                 },
                             )

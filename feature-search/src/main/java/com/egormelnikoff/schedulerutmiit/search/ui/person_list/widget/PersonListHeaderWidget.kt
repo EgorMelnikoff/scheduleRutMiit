@@ -23,7 +23,6 @@ import com.egormelnikoff.schedulerutmiit.search.ui.person_list.PersonListUiState
 
 @Composable
 internal fun PersonListHeaderWidget(
-    hasContent: Boolean,
     state: PersonListUiState,
     onAction: (PersonListAction) -> Unit
 ) {
@@ -33,18 +32,6 @@ internal fun PersonListHeaderWidget(
         rounded = true,
         navAction = {
             onAction(PersonListAction.OnBackClicked)
-        },
-        end = if (hasContent) {
-            {
-                AppIconButton(
-                    icon = AppTheme.icons.filter,
-                    onClick = {
-                        onAction(PersonListAction.OnFilterClicked)
-                    }
-                )
-            }
-        } else {
-            null
         },
         bottomLevel = {
             AppTextField(

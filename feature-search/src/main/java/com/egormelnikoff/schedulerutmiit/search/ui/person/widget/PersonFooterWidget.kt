@@ -27,7 +27,7 @@ internal fun PersonFooterWidget(
     ) {
         AppButton(
             modifier = Modifier.fillMaxWidth(),
-            buttonType = ButtonType.FILLED,
+            buttonType = ButtonType.PRIMARY,
             buttonTitle = stringResource(R.string.search_schedule),
             onClick = {
                 onAction(PersonAction.OnScheduleClicked)

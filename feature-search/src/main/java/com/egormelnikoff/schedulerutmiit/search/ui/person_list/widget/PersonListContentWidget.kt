@@ -1,7 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person_list.widget
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.paging.compose.LazyPagingItems
@@ -19,15 +18,17 @@ internal fun PersonListContentWidget(
     people: LazyPagingItems<SearchItemVo>?,
     onAction: (PersonListAction) -> Unit
 ) {
-    if (!people?.itemSnapshotList.isNullOrEmpty()) {
+    if (people != null && people.itemCount > 0) {
         ScaffoldLazyColumn(
             paddingValues = paddingValues
         ) {
-            items(people.itemSnapshotList) { person ->
+            items(count = people.itemCount) { index ->
+                val person = people[index]
+
                 if (person != null) {
                     PersonItemWidget(
                         item = person,
-                        onBadgeClick = {
+                        onCLick = {
                             onAction(PersonListAction.OnPersonClicked(person.apiId))
                         }
                     )

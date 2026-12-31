@@ -26,7 +26,7 @@ fun AppButton(
     imageVector: ImageVector? = null,
     enabled: Boolean = true,
     titleStyle: TextStyle = AppTheme.typography.titleSmall,
-    buttonType: ButtonType = ButtonType.FILLED,
+    buttonType: ButtonType = ButtonType.PRIMARY,
     shape: Shape? = null,
     onClick: () -> Unit
 ) {
@@ -42,7 +42,7 @@ fun AppButton(
         } else null,
         shape = shape ?: AppTheme.shapes.large,
         colors = when (buttonType) {
-            ButtonType.FILLED -> ButtonColors(
+            ButtonType.PRIMARY -> ButtonColors(
                 containerColor = AppTheme.colors.primary,
                 contentColor = AppTheme.colors.onPrimary,
                 disabledContainerColor = AppTheme.colors.surface,
@@ -56,19 +56,29 @@ fun AppButton(
                 disabledContentColor = AppTheme.colors.outline
             )
 
-            ButtonType.ELEVATED -> ButtonColors(
+            ButtonType.SECONDARY_CONTAINER -> ButtonColors(
                 containerColor = AppTheme.colors.secondaryContainer,
+                contentColor = AppTheme.colors.onBackground,
+                disabledContainerColor = AppTheme.colors.surface,
+                disabledContentColor = AppTheme.colors.outline
+            )
+
+            ButtonType.PRIMARY_CONTAINER -> ButtonColors(
+                containerColor = AppTheme.colors.primaryContainer,
                 contentColor = AppTheme.colors.onBackground,
                 disabledContainerColor = AppTheme.colors.surface,
                 disabledContentColor = AppTheme.colors.outline
             )
         }
     ) {
-        Row (
-            horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding4, Alignment.CenterHorizontally),
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(
+                AppTheme.paddings.padding4,
+                Alignment.CenterHorizontally
+            ),
             verticalAlignment = Alignment.CenterVertically
-        ){
-            if (imageVector != null){
+        ) {
+            if (imageVector != null) {
                 Icon(
                     modifier = Modifier.size(16.dp),
                     imageVector = imageVector,
@@ -95,5 +105,5 @@ fun AppButtonPreview() {
 }
 
 enum class ButtonType {
-    OUTLINED, FILLED, ELEVATED
+    OUTLINED, PRIMARY, SECONDARY_CONTAINER, PRIMARY_CONTAINER
 }

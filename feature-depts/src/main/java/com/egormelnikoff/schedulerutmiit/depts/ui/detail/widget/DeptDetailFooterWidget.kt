@@ -26,7 +26,7 @@ internal fun DeptDetailFooterWidget(
     ) {
         AppButton(
             modifier = Modifier.fillMaxWidth(),
-            buttonType = ButtonType.OUTLINED,
+            buttonType = ButtonType.PRIMARY_CONTAINER,
             buttonTitle = stringResource(R.string.depts_more),
             onClick = {
                 onAction(DeptDetailAction.OnMoreClicked)

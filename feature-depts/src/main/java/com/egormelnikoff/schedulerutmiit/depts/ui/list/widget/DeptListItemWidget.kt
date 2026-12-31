@@ -27,10 +27,11 @@ internal fun DeptListItemWidget(
     )
 
     AppIsland(
-        modifier = Modifier.animateContentSize(),
         backgroundColor = AppTheme.colors.surface
     ) {
-        Column {
+        Column(
+            modifier = Modifier.animateContentSize(),
+        ) {
             AppCell(
                 showChevron = false,
                 onClick = {
@@ -49,6 +50,7 @@ internal fun DeptListItemWidget(
                 center = {
                     TextBlock(
                         text = deptGroup.name,
+                        maxLines = 2,
                         typography = AppTheme.typography.titleMedium,
                         color = AppTheme.colors.onBackground,
                     )

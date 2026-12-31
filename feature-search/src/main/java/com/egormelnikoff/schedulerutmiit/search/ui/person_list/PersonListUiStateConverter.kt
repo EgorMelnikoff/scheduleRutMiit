@@ -19,8 +19,6 @@ internal class PersonListUiStateConverter @Inject constructor() {
             deptId = state.deptId,
             deptName = state.deptName,
             query = state.query,
-            profOnly = state.profOnly,
-            isFilterSheetVisible = state.isFilterSheetVisible,
             people = state.people?.mapToVo(),
         )
     }

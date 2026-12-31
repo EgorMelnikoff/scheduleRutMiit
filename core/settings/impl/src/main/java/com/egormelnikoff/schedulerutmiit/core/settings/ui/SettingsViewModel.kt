@@ -103,7 +103,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun onUrlClicked(url: String) {
-        appRepos.launchUrl(url)
+        appRouter.launchUrl(url)
     }
 
     private fun onSetEventGroupVisibility(visible: Boolean) {

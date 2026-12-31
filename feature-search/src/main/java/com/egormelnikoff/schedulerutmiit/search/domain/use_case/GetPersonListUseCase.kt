@@ -14,7 +14,6 @@ internal class GetPersonListUseCase @Inject constructor(
     operator fun invoke(
         deptId: Int,
         query: String,
-        profOnly: Boolean
     ): Flow<PagingData<PeopleItem>> {
         return Pager(
             config = PagingConfig(
@@ -26,7 +25,6 @@ internal class GetPersonListUseCase @Inject constructor(
                 pagingSourceFactory.create(
                     deptId = deptId,
                     query = query,
-                    profOnly = profOnly
                 )
             }
         ).flow

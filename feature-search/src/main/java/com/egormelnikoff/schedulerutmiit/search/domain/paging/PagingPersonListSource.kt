@@ -11,7 +11,6 @@ internal class PagingPersonListSource(
     private val searchRepos: SearchRepos,
     private val deptId: Int,
     private val query: String,
-    private val profOnly: Boolean
 ) : PagingSource<Int, PeopleItem>() {
 
     override fun getRefreshKey(state: PagingState<Int, PeopleItem>): Int? {
@@ -29,7 +28,7 @@ internal class PagingPersonListSource(
 
             val people = searchRepos.getPeopleV2(
                 query = query,
-                profOnly = profOnly,
+                profOnly = false,
                 deptId = deptId,
                 page = currentPage,
                 size = params.loadSize

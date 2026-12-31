@@ -71,5 +71,9 @@ sealed interface Route : NavKey {
             val deptId: Int,
             val deptName: String?
         ) : Dialog
+
+        data class Web(
+            val url: String
+        ) : Dialog
     }
 }

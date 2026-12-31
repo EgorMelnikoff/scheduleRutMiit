@@ -8,8 +8,6 @@ internal data class PersonListState(
     val deptId: Int = 0,
     val deptName: String? = null,
     val query: String = "",
-    val profOnly: Boolean = false,
-    val isFilterSheetVisible: Boolean = false,
     val people: Flow<PagingData<PeopleItem>>? = null,
 ) {
     fun initState(
@@ -18,16 +16,6 @@ internal data class PersonListState(
     ) = copy(
         deptId = deptId,
         deptName = deptName
-    )
-
-    fun setFilterSheet(show: Boolean) = copy(
-        isFilterSheetVisible = show
-    )
-
-    fun setFilter(
-        profOnly: Boolean
-    ) = copy(
-        profOnly = profOnly
     )
 
     fun toContent(

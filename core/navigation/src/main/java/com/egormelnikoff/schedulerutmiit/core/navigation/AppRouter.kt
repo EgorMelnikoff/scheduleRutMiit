@@ -9,6 +9,8 @@ interface AppRouter {
 
     fun navigateTo(route: Route, resetGraph: Boolean = false)
 
+    fun launchUrl(url: String) = navigateTo(Route.Dialog.Web(url))
+
     fun onBack()
     fun lastPage(): Route.Page
 }

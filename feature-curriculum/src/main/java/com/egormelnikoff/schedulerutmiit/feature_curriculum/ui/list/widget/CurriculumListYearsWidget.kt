@@ -44,6 +44,7 @@ internal fun CurriculumListYearsWidget(
         visible = state.years.size > 1
     ) {
         AppIsland(
+            modifier = Modifier.fillMaxWidth(),
             shape = AppTheme.shapes.large,
             backgroundColor = AppTheme.colors.surface
         ) {

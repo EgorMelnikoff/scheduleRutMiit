@@ -9,13 +9,11 @@ internal class PagingPersonListSourceFactory @Inject constructor(
     fun create(
         deptId: Int,
         query: String,
-        profOnly: Boolean
     ): PagingPersonListSource {
         return PagingPersonListSource(
             searchRepos = searchRepos,
             deptId = deptId,
             query = query,
-            profOnly = profOnly
         )
     }
 }

@@ -21,7 +21,7 @@ import com.egormelnikoff.schedulerutmiit.search.ui.common.model.SearchItemVo
 internal fun PersonItemWidget(
     item: SearchItemVo,
     onCLick: (() -> Unit)? = null,
-    onBadgeClick: () -> Unit
+    onBadgeClick: (() -> Unit)? = null
 ) {
     AppIsland(
         backgroundColor = AppTheme.colors.surface,
@@ -37,10 +37,12 @@ internal fun PersonItemWidget(
                 )
             },
             end = {
-                AppBadge(
-                    title = stringResource(R.string.search_more),
-                    onClick = onBadgeClick
-                )
+                if (onBadgeClick != null) {
+                    AppBadge(
+                        title = stringResource(R.string.search_more),
+                        onClick = onBadgeClick
+                    )
+                }
             },
             center = {
                 TextBlock(

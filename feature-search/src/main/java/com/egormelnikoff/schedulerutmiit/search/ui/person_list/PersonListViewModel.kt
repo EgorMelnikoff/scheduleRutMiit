@@ -39,10 +39,7 @@ internal class PersonListViewModel @AssistedInject constructor(
         when (action) {
             is PersonListAction.OnBackClicked -> onBackClicked()
             is PersonListAction.OnQueryChanged -> onQueryChanged(action.query)
-            is PersonListAction.OnProfOnlyChanged -> onProfOnlyChanged(action.profOnly)
             is PersonListAction.OnPersonClicked -> onPersonClicked(action.personId)
-            PersonListAction.OnFilterClicked -> updateState { setFilterSheet(true) }
-            PersonListAction.OnFilterSheetDismiss -> updateState { setFilterSheet(false) }
         }
     }
 
@@ -62,10 +59,9 @@ internal class PersonListViewModel @AssistedInject constructor(
     private fun getPersonList(deptId: Int) {
         val people = state
             .map {
-                Triple(
+                Pair(
                     first = it.query,
-                    second = it.profOnly,
-                    third = it.deptId
+                    second = it.deptId
                 )
             }
             .debounce(300.milliseconds)
@@ -74,7 +70,6 @@ internal class PersonListViewModel @AssistedInject constructor(
                 getPersonListUseCase(
                     deptId = deptId,
                     query = params.first,
-                    profOnly = params.second
                 )
             }
             .cachedIn(viewModelScope)
@@ -98,12 +93,6 @@ internal class PersonListViewModel @AssistedInject constructor(
     private fun onQueryChanged(query: String) {
         updateState {
             copy(query = query)
-        }
-    }
-
-    private fun onProfOnlyChanged(profOnly: Boolean) {
-        updateState {
-            setFilter(profOnly)
         }
     }
 
