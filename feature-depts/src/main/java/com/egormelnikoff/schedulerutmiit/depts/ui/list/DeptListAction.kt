@@ -6,8 +6,21 @@ internal interface DeptListAction {
         val name: String
     ) : DeptListAction
 
+    data class OnParentExpandClicked(
+        val id: Int
+    ) : DeptListAction
+
     data object OnRetryClicked : DeptListAction
     data class OnDeptClicked(
         val id: Int
     ) : DeptListAction
+
+    data object OnFilterClicked : DeptListAction
+    data object OnFilterDismissed : DeptListAction
+
+    data class OnFilterOptionClicked(
+        val groupName: String?
+    ) : DeptListAction
+
+    data object OnFilterApplyClicked : DeptListAction
 }

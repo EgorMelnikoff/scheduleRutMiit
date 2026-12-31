@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppHeader
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.Icon
@@ -37,11 +36,17 @@ internal fun DeptDetailPlaceWidget(
                     title = stringResource(R.string.depts_address)
                 )
 
-                places.forEach { place ->
+                places.forEachIndexed { index, place ->
                     AppCell(
                         contentPadding = PaddingValues(
-                            vertical = AppTheme.paddings.padding8,
-                            horizontal = AppTheme.paddings.padding12
+                            top = AppTheme.paddings.padding8,
+                            start = AppTheme.paddings.padding12,
+                            end = AppTheme.paddings.padding12,
+                            bottom = if (index != places.lastIndex) {
+                                AppTheme.paddings.padding8
+                            } else {
+                                AppTheme.paddings.padding16
+                            }
                         ),
                         start = {
                             Icon(
@@ -62,8 +67,6 @@ internal fun DeptDetailPlaceWidget(
                         }
                     )
                 }
-
-                SpacerHeight(AppTheme.paddings.padding8)
             }
         }
     )

@@ -1,6 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person.widget
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
 import com.egormelnikoff.schedulerutmiit.search.ui.person.PersonAction
@@ -29,7 +30,12 @@ internal fun PersonScreenWidget(
         when (state.mode) {
             is PersonUiState.Mode.Error -> {
                 ErrorScreen(
+                    paddingValues = paddingValues,
                     appError = state.mode.appError,
+                    retryText = stringResource(com.egormelnikoff.schedulerutmiit.core.ui.R.string.ui_retry),
+                    onRetry = {
+                        onAction(PersonAction.OnP2R)
+                    }
                 )
             }
 

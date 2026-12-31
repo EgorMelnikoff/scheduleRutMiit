@@ -3,6 +3,8 @@ package com.egormelnikoff.schedulerutmiit.core.ui.components.button
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -26,6 +28,7 @@ enum class AppIconButtonSize {
 fun AppIconButton(
     modifier: Modifier = Modifier,
     icon: ImageVector,
+    withBadge: Boolean = false,
     shape: CornerBasedShape = CircleShape,
     style: AppIconButtonStyle = AppIconButtonStyle.ACTION,
     size: AppIconButtonSize = AppIconButtonSize.MEDIUM,
@@ -89,10 +92,20 @@ fun AppIconButton(
         onClick = onClick,
         colors = colors
     ) {
-        Icon(
-            modifier = Modifier.size(iconSize),
-            imageVector = icon,
-            contentDescription = null
-        )
+        BadgedBox(
+            badge = {
+                if (withBadge) {
+                    Badge(
+                        containerColor = AppTheme.colors.error
+                    )
+                }
+            }
+        ) {
+            Icon(
+                modifier = Modifier.size(iconSize),
+                imageVector = icon,
+                contentDescription = null
+            )
+        }
     }
 }

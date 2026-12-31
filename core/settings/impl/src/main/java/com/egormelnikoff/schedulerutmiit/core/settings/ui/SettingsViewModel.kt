@@ -103,6 +103,12 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun onUrlClicked(url: String) {
+        updateState {
+            copy(
+                activeDialog = null
+            )
+        }
+
         appRouter.launchUrl(url)
     }
 

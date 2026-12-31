@@ -3,6 +3,7 @@ package com.egormelnikoff.schedulerutmiit.search.ui.person.widget
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
+import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.search.R
@@ -28,6 +29,7 @@ internal fun PersonHeaderWidget(
         end = {
             AppIconButton(
                 icon = AppTheme.icons.openInNew,
+                size = AppIconButtonSize.SMALL,
                 onClick = {
                     onAction(
                         PersonAction.OnUrlClicked(state.url)

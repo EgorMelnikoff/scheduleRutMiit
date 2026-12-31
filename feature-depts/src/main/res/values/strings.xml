@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="depts_apply">Apply</string>
     <string name="depts_address">Address</string>
     <string name="depts_all">All</string>
     <string name="depts_call">Call</string>
     <string name="depts_contacts">Contacts</string>
     <string name="depts_email">Email</string>
     <string name="depts_employees">Employees</string>
+    <string name="depts_filter">Filter</string>
     <string name="depts_leader">Head</string>
     <string name="depts_more">More</string>
     <string name="depts_phone">Phone</string>

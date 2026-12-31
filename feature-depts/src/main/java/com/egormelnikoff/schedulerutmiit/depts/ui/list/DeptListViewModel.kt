@@ -41,11 +41,53 @@ internal class DeptListViewModel @Inject constructor(
                 }
             }
 
+            is DeptListAction.OnParentExpandClicked -> {
+                updateState {
+                    toggleParent(action.id)
+                }
+            }
+
             is DeptListAction.OnDeptClicked -> {
                 appRouter.navigateTo(Route.Dialog.DeptDetail(action.id))
             }
 
             DeptListAction.OnRetryClicked -> onLoadList()
+
+            DeptListAction.OnFilterClicked -> {
+                updateState {
+                    copy(
+                        filterSheetVisible = true,
+                        draftSelectedGroupName = selectedGroupName
+                    )
+                }
+            }
+
+            DeptListAction.OnFilterDismissed -> {
+                updateState {
+                    copy(filterSheetVisible = false)
+                }
+            }
+
+            is DeptListAction.OnFilterOptionClicked -> {
+                updateState {
+                    copy(
+                        draftSelectedGroupName = if (action.groupName == draftSelectedGroupName) {
+                            null
+                        } else {
+                            action.groupName
+                        },
+                    )
+                }
+            }
+
+            DeptListAction.OnFilterApplyClicked -> {
+                updateState {
+                    copy(
+                        selectedGroupName = draftSelectedGroupName,
+                        filterSheetVisible = false
+                    )
+                }
+            }
         }
     }
 

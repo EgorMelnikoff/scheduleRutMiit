@@ -6,6 +6,10 @@ import com.egormelnikoff.schedulerutmiit.depts.domain.model.DeptShort
 internal data class DeptListState(
     val mode: Mode = Mode.Loading,
     val expandedRoots: Set<String> = emptySet(),
+    val expandedParents: Set<Int> = emptySet(),
+    val filterSheetVisible: Boolean = false,
+    val selectedGroupName: String? = null,
+    val draftSelectedGroupName: String? = null,
     val deptList: List<DeptShort> = emptyList()
 ) {
     fun toLoading() = copy(
@@ -28,6 +32,14 @@ internal data class DeptListState(
             expandedRoots - value
         } else {
             expandedRoots + value
+        }
+    )
+
+    fun toggleParent(id: Int): DeptListState = copy(
+        expandedParents = if (id in expandedParents) {
+            expandedParents - id
+        } else {
+            expandedParents + id
         }
     )
 

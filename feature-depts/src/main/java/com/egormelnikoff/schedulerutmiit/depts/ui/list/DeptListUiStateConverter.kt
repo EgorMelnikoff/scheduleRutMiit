@@ -9,35 +9,71 @@ import javax.inject.Inject
 
 internal class DeptListUiStateConverter @Inject constructor() {
     fun toUiState(state: DeptListState): DeptListUiState {
+        val groupNames = state.deptList.mapNotNull { it.groupName }.distinct().sorted()
+
         return DeptListUiState(
             mode = state.mode.toVo(),
-            deptList = state.deptList.toVo(state.expandedRoots)
+            deptList = state.deptList.toVo(
+                expandedRoots = state.expandedRoots,
+                selectedGroupName = state.selectedGroupName,
+                expandedParents = state.expandedParents
+            ),
+            isFilterApplied = state.selectedGroupName != null,
+            filterSheet = if (state.filterSheetVisible) {
+                DeptListUiState.FilterSheet(
+                    options = groupNames.map { groupName ->
+                        DeptListUiState.FilterOption(
+                            groupName = groupName,
+                            isSelected = groupName == state.draftSelectedGroupName
+                        )
+                    }
+                )
+            } else {
+                null
+            }
         )
     }
 
     private fun List<DeptShort>.toVo(
-        expandedRoots: Set<String>
+        expandedRoots: Set<String>,
+        selectedGroupName: String?,
+        expandedParents: Set<Int>
     ): List<DeptGroupVo> {
         val departmentsById = associateBy { it.id }
 
-        return filter { it.groupName != null }
+        val grouped = filter { it.groupName != null }
             .groupBy { it.groupName!! }
-            .map { (groupName, departments) ->
-                DeptGroupVo(
-                    name = groupName,
-                    isExpanded = groupName in expandedRoots,
-                    items = departments
-                        .groupBy { it.parentId }
-                        .map { (parentId, children) ->
-                            DeptParentGroupVo(
-                                parent = if (children.first().group == 2 || children.first().group == 4) {
-                                    departmentsById[parentId]?.toVo()
-                                } else null,
-                                items = children.map { it.toVo() }
-                            )
-                        }
-                )
+            .let { groups ->
+                selectedGroupName?.let { name ->
+                    mapOf(name to (groups[name] ?: emptyList()))
+                } ?: groups
             }
+
+        return grouped.map { (groupName, departments) ->
+            DeptGroupVo(
+                name = groupName,
+                isExpanded = selectedGroupName == null && groupName in expandedRoots,
+                items = departments
+                    .groupBy { it.parentId }
+                    .map { (parentId, children) ->
+                        val parent = if (children.first().group == 2) {
+                            departmentsById[parentId]?.toVo()
+                        } else {
+                            null
+                        }
+
+                        DeptParentGroupVo(
+                            parent = parent,
+                            isExpanded = when {
+                                selectedGroupName == null -> true
+                                parent == null -> true
+                                else -> parent.id in expandedParents
+                            },
+                            items = children.map { it.toVo() }
+                        )
+                    }
+            )
+        }
     }
 
     private fun DeptShort.toVo() = DeptGroupItemVo(

@@ -7,6 +7,7 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -166,7 +167,9 @@ fun WebViewScreen(
 
             if (state.isLoading && !state.isError) {
                 LinearProgressIndicator(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(AppTheme.colors.surface),
                     progress = { state.progress / 100f },
                     color = AppTheme.colors.primary,
                     trackColor = AppTheme.colors.primaryContainer,

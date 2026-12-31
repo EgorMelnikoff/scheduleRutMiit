@@ -58,7 +58,7 @@ internal fun DeptListItemWidget(
             )
 
             if (deptGroup.isExpanded) {
-                deptGroup.items.forEach { (parent, items) ->
+                deptGroup.items.forEach { (parent, _, items) ->
                     if (parent != null) {
                         AppCell(
                             center = {
