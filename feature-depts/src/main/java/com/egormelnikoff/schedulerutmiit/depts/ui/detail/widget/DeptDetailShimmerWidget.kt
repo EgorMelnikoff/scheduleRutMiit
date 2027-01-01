@@ -18,19 +18,7 @@ internal fun DeptDetailShimmerWidget(
         ) {
             AppShimmerCard(
                 brush = brush,
-                height = 48.dp,
-                shape = AppTheme.shapes.small
-            )
-
-            AppShimmerCard(
-                brush = brush,
-                height = 64.dp,
-                shape = AppTheme.shapes.small
-            )
-
-            AppShimmerCard(
-                brush = brush,
-                height = 48.dp,
+                height = 54.dp,
                 shape = AppTheme.shapes.small
             )
 
@@ -42,7 +30,13 @@ internal fun DeptDetailShimmerWidget(
 
             AppShimmerCard(
                 brush = brush,
-                height = 36.dp,
+                height = 72.dp,
+                shape = AppTheme.shapes.small
+            )
+
+            AppShimmerCard(
+                brush = brush,
+                height = 84.dp,
                 shape = AppTheme.shapes.small
             )
         }
