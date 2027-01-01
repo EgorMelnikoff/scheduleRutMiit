@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter
+import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.news.domain.model.News
@@ -32,7 +33,7 @@ internal fun LazyListScope.newsDetailImageWidget(
     item {
         if (news.images.isNotEmpty()) {
             val model =
-                rememberAsyncImagePainter(news.images.first().url)
+                rememberAsyncImagePainter(Endpoints.imageUrlWithHost(news.images.first().url, width = 800))
             val transition by animateFloatAsState(
                 targetValue = if (model.state is AsyncImagePainter.State.Success) 1f else 0f
             )

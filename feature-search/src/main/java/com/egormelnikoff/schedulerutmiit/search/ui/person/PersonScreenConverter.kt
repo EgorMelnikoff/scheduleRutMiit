@@ -40,7 +40,7 @@ internal class PersonScreenConverter @Inject constructor() {
             fio = person.fio,
             photoUrl = person.photoUrl,
             photoSizedUrl = person.photoUrl?.let { url ->
-                Endpoints.imageUrlWithHost(url, 150)
+                Endpoints.imageUrlWithHost(url, 300)
             },
             birthday = person.birthday
         )

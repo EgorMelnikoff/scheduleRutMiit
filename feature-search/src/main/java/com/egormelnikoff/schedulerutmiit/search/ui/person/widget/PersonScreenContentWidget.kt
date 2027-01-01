@@ -58,7 +58,6 @@ internal fun PersonScreenContentWidget(
             item {
                 PositionsWidget(
                     positionList = positionList,
-                    onAction = onAction
                 )
             }
         }
@@ -94,7 +93,6 @@ internal fun PersonScreenContentWidget(
 @Composable
 internal fun PositionsWidget(
     positionList: PositionListVo,
-    onAction: (PersonAction) -> Unit
 ) {
     AppColumnIslands(
         items = positionList.items.map { position ->

@@ -1,6 +1,5 @@
 package com.egormelnikoff.schedulerutmiit.news.ui.detail.widget
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,8 +13,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
+import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.image_viewer.widget.AsyncImage
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.news.domain.model.News
 
@@ -38,7 +40,11 @@ internal fun LazyListScope.newsDetailImagesWidget(
                     items = news.images,
                     key = { it.url }
                 ) { image ->
-                    Image(
+                    val painter = rememberAsyncImagePainter(Endpoints.imageUrlWithHost(image.url, width = 800))
+
+                    AsyncImage(
+                        painter = painter,
+                        imageTitle = "",
                         modifier = Modifier
                             .height(200.dp)
                             .width(300.dp)
@@ -47,9 +53,11 @@ internal fun LazyListScope.newsDetailImagesWidget(
                                 onImageClick(news.images.indexOf(image))
                             }
                             .background(AppTheme.colors.secondaryContainer),
-                        painter = rememberAsyncImagePainter(image.url),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop
+                        imageSize = Dp.Unspecified,
+                        shape = AppTheme.shapes.extraLarge,
+                        contentScale = ContentScale.Crop,
+                        loadingContent = {},
+                        errorContent = {}
                     )
                 }
             }

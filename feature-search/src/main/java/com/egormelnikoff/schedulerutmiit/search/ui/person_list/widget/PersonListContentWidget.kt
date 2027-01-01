@@ -3,6 +3,7 @@ package com.egormelnikoff.schedulerutmiit.search.ui.person_list.widget
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.ScaffoldLazyColumn
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
@@ -33,6 +34,10 @@ internal fun PersonListContentWidget(
                         }
                     )
                 }
+            }
+
+            if (people.loadState.append is LoadState.Loading) {
+                personListLoadingItem()
             }
         }
     } else {
