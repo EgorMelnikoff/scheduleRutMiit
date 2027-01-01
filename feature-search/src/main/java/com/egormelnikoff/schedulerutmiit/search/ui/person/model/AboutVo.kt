@@ -6,5 +6,6 @@ import androidx.compose.runtime.Immutable
 internal data class AboutVo(
     val fio: String,
     val photoUrl: String?,
+    val photoSizedUrl: String?,
     val birthday: String?
 )

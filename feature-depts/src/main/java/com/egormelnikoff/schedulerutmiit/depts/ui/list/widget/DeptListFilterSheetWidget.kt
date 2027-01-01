@@ -43,7 +43,7 @@ internal fun DeptListFilterSheetWidget(
         }
     ) {
         AppHeader(
-            title = stringResource(R.string.depts_filter),
+            title = null,
             verticalAlignment = Alignment.Bottom,
             onDismiss = {
                 onAction(DeptListAction.OnFilterDismissed)

@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person
 
+import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints
 import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.toVo
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Person
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.AboutVo
@@ -38,6 +39,9 @@ internal class PersonScreenConverter @Inject constructor() {
         return AboutVo(
             fio = person.fio,
             photoUrl = person.photoUrl,
+            photoSizedUrl = person.photoUrl?.let { url ->
+                Endpoints.imageUrlWithHost(url, 150)
+            },
             birthday = person.birthday
         )
     }

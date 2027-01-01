@@ -147,9 +147,9 @@ internal fun AboutPersonWidget(
                 ),
             horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
         ) {
-            if (aboutVo.photoUrl != null) {
+            if (aboutVo.photoSizedUrl != null) {
                 AsyncImage(
-                    imageUrl = aboutVo.photoUrl,
+                    imageUrl = aboutVo.photoSizedUrl,
                     imageTitle = aboutVo.fio,
                     titleSize = 48.sp,
                     imageSize = 102.dp,

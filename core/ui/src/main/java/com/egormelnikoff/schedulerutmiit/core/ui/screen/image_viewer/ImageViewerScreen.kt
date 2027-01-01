@@ -41,6 +41,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.AppShimmerCa
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.ShimmerBox
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.screen.image_viewer.widget.AsyncImage
+import com.egormelnikoff.schedulerutmiit.core.ui.theme.color.fakeBlack
 
 @Composable
 fun ImageViewerScreen(
@@ -59,10 +60,11 @@ fun ImageViewerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(fakeBlack)
     ) {
         HorizontalPager(
             state = pagerState,
+            pageSpacing = AppTheme.paddings.padding8,
             modifier = Modifier.fillMaxSize(),
             beyondViewportPageCount = 1
         ) { page ->
@@ -90,7 +92,7 @@ fun ImageViewerScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .windowInsetsPadding(WindowInsets.navigationBars)
-                    .padding(bottom = AppTheme.paddings.padding24),
+                    .padding(bottom = AppTheme.paddings.padding16),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -130,8 +132,8 @@ private fun ImageViewerTopBar(
         modifier = modifier
             .statusBarsPadding()
             .padding(
-                top = AppTheme.paddings.padding8,
-                end = AppTheme.paddings.padding8
+                vertical = AppTheme.paddings.padding16,
+                horizontal = AppTheme.paddings.padding16
             ),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding8)
     ) {

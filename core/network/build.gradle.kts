@@ -38,6 +38,7 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
 
     implementation(libs.bundles.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.hilt.android)
     implementation(libs.retrofit2.kotlinx.serialization.converter)
 
