@@ -24,6 +24,7 @@ internal class NewsDetailViewModel @AssistedInject constructor(
         when (action) {
             is NewsDetailAction.OnBackClicked -> onBackClicked()
             is NewsDetailAction.OnRetryClicked -> getNewsById(newsId)
+            is NewsDetailAction.OnImageClicked -> onImageClicked(action.index)
         }
     }
 
@@ -34,6 +35,17 @@ internal class NewsDetailViewModel @AssistedInject constructor(
 
     private fun onBackClicked() {
         appRouter.onBack()
+    }
+
+    //Унести в конвертер
+    private fun onImageClicked(index: Int) {
+        val currentState = screenState
+        if (currentState is NewsDetailState.Loaded && currentState.news.images.isNotEmpty()) {
+            appRouter.openImageViewer(
+                imageUrls = currentState.news.images.map { it.url },
+                initialPage = index
+            )
+        }
     }
 
     private fun getNewsById(id: Long) {

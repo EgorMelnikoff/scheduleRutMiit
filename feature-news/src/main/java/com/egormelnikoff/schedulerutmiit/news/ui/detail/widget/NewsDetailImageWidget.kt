@@ -3,6 +3,7 @@ package com.egormelnikoff.schedulerutmiit.news.ui.detail.widget
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +26,8 @@ import com.egormelnikoff.schedulerutmiit.news.domain.model.News
 
 internal fun LazyListScope.newsDetailImageWidget(
     topPadding: Dp,
-    news: News
+    news: News,
+    onImageClick: () -> Unit
 ) {
     item {
         if (news.images.isNotEmpty()) {
@@ -39,6 +41,7 @@ internal fun LazyListScope.newsDetailImageWidget(
                 Modifier
                     .fillMaxWidth()
                     .height(270.dp)
+                    .clickable(onClick = onImageClick)
             ) {
                 Image(
                     modifier = Modifier

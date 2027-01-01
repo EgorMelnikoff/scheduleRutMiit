@@ -29,6 +29,7 @@ import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsState
 import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.bottom_nav.AppBottonNavBarWidget
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.image_viewer.ImageViewerScreen
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.web.WebViewScreen
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.DeptDetailScreen
 import com.egormelnikoff.schedulerutmiit.depts.ui.list.DeptListScreen
@@ -279,6 +280,10 @@ fun RootHost(
 
             entry<Route.Dialog.Web> { screen ->
                 WebViewScreen(screen)
+            }
+
+            entry<Route.Dialog.ImageViewer> { screen ->
+                ImageViewerScreen(screen)
             }
         }
     )

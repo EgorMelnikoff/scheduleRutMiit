@@ -25,7 +25,7 @@ internal fun PersonDtoV2.toDomain() = Person(
     fio = fio,
     profileUrl = Endpoints.urlWithHost(profileUrl),
     photoUrl = photoUrl?.let { url ->
-        Endpoints.imageUrlWithHost(url, width = 200)
+        Endpoints.imageUrlWithHost(url, width = 500)
     },
     scientificRank = scientificRank?.trim()?.replaceFirstChar { c ->
         c.uppercase()

@@ -206,9 +206,13 @@ fun AppCellScope.IconButton(
 fun AsyncImage(
     imageUrl: String,
     imageTitle: String,
+    modifier: Modifier = Modifier,
     imageSize: Dp = 24.dp,
     titleSize: TextUnit = 12.sp,
-    shape: Shape = CircleShape
+    shape: Shape = CircleShape,
+    contentScale: ContentScale = ContentScale.Crop,
+    loadingContent: (@Composable () -> Unit)? = null,
+    errorContent: (@Composable () -> Unit)? = null,
 ) {
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
         val painter = rememberAsyncImagePainter(imageUrl)
@@ -216,26 +220,41 @@ fun AsyncImage(
             targetValue = if (painter.state is AsyncImagePainter.State.Success) 1f else 0f
         )
 
+        val titlePlaceholder: @Composable () -> Unit = {
+            Title(
+                title = imageTitle.firstOrNull() ?: ' ',
+                titleSize = titleSize,
+                imageSize = imageSize,
+                shape = shape
+            )
+        }
+
         Box(
+            modifier = modifier.size(imageSize),
             contentAlignment = Alignment.Center
         ) {
             Image(
                 modifier = Modifier
-                    .size(imageSize)
+                    .matchParentSize()
                     .clip(shape)
                     .alpha(transition),
-                contentScale = ContentScale.Crop,
+                contentScale = contentScale,
                 painter = painter,
                 contentDescription = null,
             )
 
-            if (painter.state !is AsyncImagePainter.State.Success) {
-                Title(
-                    title = imageTitle.firstOrNull() ?: ' ',
-                    titleSize = titleSize,
-                    imageSize = imageSize,
-                    shape = shape
-                )
+            when (painter.state) {
+                is AsyncImagePainter.State.Loading ->
+                    loadingContent?.invoke() ?: titlePlaceholder()
+
+                is AsyncImagePainter.State.Error ->
+                    errorContent?.invoke() ?: titlePlaceholder()
+
+                else -> {
+                    if (painter.state !is AsyncImagePainter.State.Success) {
+                        titlePlaceholder()
+                    }
+                }
             }
         }
     }

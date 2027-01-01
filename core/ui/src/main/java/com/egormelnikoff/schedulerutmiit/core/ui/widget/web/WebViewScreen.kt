@@ -55,12 +55,7 @@ fun WebViewScreen(
                 subtitleText = state.currentUrl,
                 backgroundColor = AppTheme.colors.surface,
                 navAction = {
-                    val view = webView
-                    if (view != null && view.canGoBack()) {
-                        view.goBack()
-                    } else {
-                        viewModel.onAction(WebViewAction.OnBackClicked)
-                    }
+                    viewModel.onAction(WebViewAction.OnBackClicked)
                 },
                 end = {
                     AppIconButton(

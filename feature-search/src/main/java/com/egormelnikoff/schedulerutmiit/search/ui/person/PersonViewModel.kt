@@ -35,6 +35,7 @@ internal class PersonViewModel @AssistedInject constructor(
             is PersonAction.OnP2R -> onP2R()
             is PersonAction.OnScheduleClicked -> onScheduleClicked(personId)
             is PersonAction.OnUrlClicked -> onUrlClicked(action.url)
+            is PersonAction.OnPhotoClicked -> onPhotoClicked(action.photoUrl)
         }
     }
 
@@ -54,6 +55,10 @@ internal class PersonViewModel @AssistedInject constructor(
 
     private fun onUrlClicked(url: String) {
         appRouter.launchUrl(url)
+    }
+
+    private fun onPhotoClicked(photoUrl: String) {
+        appRouter.openImageViewer(listOf(photoUrl))
     }
 
     private fun onScheduleClicked(personId: Int) {

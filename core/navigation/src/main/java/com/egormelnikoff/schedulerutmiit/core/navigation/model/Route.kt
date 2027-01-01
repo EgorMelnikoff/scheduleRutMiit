@@ -75,5 +75,10 @@ sealed interface Route : NavKey {
         data class Web(
             val url: String
         ) : Dialog
+
+        data class ImageViewer(
+            val imageUrls: List<String>,
+            val initialPage: Int = 0
+        ) : Dialog
     }
 }

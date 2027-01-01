@@ -11,6 +11,9 @@ interface AppRouter {
 
     fun launchUrl(url: String) = navigateTo(Route.Dialog.Web(url))
 
+    fun openImageViewer(imageUrls: List<String>, initialPage: Int = 0) =
+        navigateTo(Route.Dialog.ImageViewer(imageUrls, initialPage))
+
     fun onBack()
     fun lastPage(): Route.Page
 }

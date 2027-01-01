@@ -6,5 +6,8 @@ internal sealed interface PersonAction {
     data class OnUrlClicked (
         val url: String
     ) : PersonAction
+    data class OnPhotoClicked(
+        val photoUrl: String
+    ) : PersonAction
     data object OnScheduleClicked: PersonAction
 }

@@ -2,6 +2,7 @@ package com.egormelnikoff.schedulerutmiit.news.ui.detail.widget
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
@@ -19,7 +20,8 @@ import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.news.domain.model.News
 
 internal fun LazyListScope.newsDetailImagesWidget(
-    news: News
+    news: News,
+    onImageClick: (Int) -> Unit
 ) {
     item {
         if (news.images.size > 1) {
@@ -32,12 +34,18 @@ internal fun LazyListScope.newsDetailImagesWidget(
                     end = AppTheme.paddings.padding16
                 )
             ) {
-                items(news.images) { image ->
+                items(
+                    items = news.images,
+                    key = { it.url }
+                ) { image ->
                     Image(
                         modifier = Modifier
                             .height(200.dp)
                             .width(300.dp)
                             .clip(AppTheme.shapes.extraLarge)
+                            .clickable {
+                                onImageClick(news.images.indexOf(image))
+                            }
                             .background(AppTheme.colors.secondaryContainer),
                         painter = rememberAsyncImagePainter(image.url),
                         contentDescription = null,

@@ -38,6 +38,7 @@
     <string name="ui_tasks">Tasks</string>
     <string name="ui_time">Time</string>
     <string name="ui_yes">Yes</string>
+    <string name="ui_image_viewer_error">Failed to load the image</string>
     <string name="ui_web_error_title">Failed to load the page</string>
     <string name="ui_web_error_subtitle">Check your internet connection and try again</string>
     <string name="ui_retry">Try again</string>

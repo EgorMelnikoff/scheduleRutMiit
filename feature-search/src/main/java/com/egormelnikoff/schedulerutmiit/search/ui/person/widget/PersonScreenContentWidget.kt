@@ -1,5 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person.widget
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,7 +45,10 @@ internal fun PersonScreenContentWidget(
         state.about?.let { aboutVo ->
             item {
                 AboutPersonWidget(
-                    aboutVo = aboutVo
+                    aboutVo = aboutVo,
+                    onPhotoClick = { photoUrl ->
+                        onAction(PersonAction.OnPhotoClicked(photoUrl))
+                    }
                 )
             }
         }
@@ -128,7 +132,8 @@ internal fun PositionsWidget(
 
 @Composable
 internal fun AboutPersonWidget(
-    aboutVo: AboutVo
+    aboutVo: AboutVo,
+    onPhotoClick: (String) -> Unit
 ) {
     AppIsland(
         backgroundColor = AppTheme.colors.surface,
@@ -148,7 +153,10 @@ internal fun AboutPersonWidget(
                     imageTitle = aboutVo.fio,
                     titleSize = 48.sp,
                     imageSize = 102.dp,
-                    shape = AppTheme.shapes.small
+                    shape = AppTheme.shapes.small,
+                    modifier = Modifier.clickable {
+                        onPhotoClick(aboutVo.photoUrl.orEmpty())
+                    }
                 )
             }
 

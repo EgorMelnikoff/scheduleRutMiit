@@ -81,7 +81,7 @@ object HtmlParser {
                         if (url.isNotBlank()) {
                             add(
                                 HtmlBlock.Image(
-                                    url = Endpoints.imageUrlWithHost(url, width = 1080)
+                                    url = Endpoints.imageUrlWithHost(url, width = 800)
                                 )
                             )
                         }

@@ -17,7 +17,8 @@ internal fun NewsDetailScreenWidget(
         )
 
         is NewsDetailState.Loaded -> NewsDetailContentWidget(
-            news = newsDetailState.news
+            news = newsDetailState.news,
+            onAction = onAction
         )
     }
 }
