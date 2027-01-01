@@ -70,7 +70,9 @@ internal fun ItemDto.toDomain(): Item = Item(
 internal fun LecturerDto.toDomain(): Lecturer = Lecturer(
     id = id,
     fio = fio,
-    photoUrl = photoUrl?.let(Endpoints::urlWithHost),
+    photoUrl = photoUrl?.let {
+        Endpoints.imageUrlWithHost(it, width = 50)
+    },
     subjects = discName
         ?.split(";")
         ?.map { it.trim() }

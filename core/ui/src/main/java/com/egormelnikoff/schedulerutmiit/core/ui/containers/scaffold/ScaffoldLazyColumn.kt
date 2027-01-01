@@ -54,7 +54,7 @@ fun ScaffoldLazyColumn(
                 0.dp
             },
             bottom = if (ScaffoldPaddingSide.Bottom in enabledSides) {
-                paddingValues.calculateBottomPadding() + AppTheme.paddings.padding12
+                paddingValues.calculateBottomPadding()
             } else {
                 0.dp
             }

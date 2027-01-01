@@ -16,7 +16,7 @@ internal fun PeopleItemDtoV2.toDomain() = PeopleItem(
     name = fio,
     id = idE,
     picUrl = photoUrl?.let { url ->
-        Endpoints.urlWithHost(url)
+        Endpoints.imageUrlWithHost(url, width = 50)
     },
     position = postNames.joinToString("\n") { it.postName }
 )
@@ -25,7 +25,7 @@ internal fun PersonDtoV2.toDomain() = Person(
     fio = fio,
     profileUrl = Endpoints.urlWithHost(profileUrl),
     photoUrl = photoUrl?.let { url ->
-        Endpoints.urlWithHost(url)
+        Endpoints.imageUrlWithHost(url, width = 200)
     },
     scientificRank = scientificRank?.trim()?.replaceFirstChar { c ->
         c.uppercase()

@@ -22,7 +22,7 @@ internal fun NewsShortDtoV2.toDomain() = NewsShort(
     title = title,
     date = date.orEmpty(),
     picUrl = imageUrl?.let { url ->
-        Endpoints.urlWithHost(url)
+        Endpoints.imageUrlWithHost(url, width = 400)
     }.orEmpty(),
     text = source.orEmpty()
 )

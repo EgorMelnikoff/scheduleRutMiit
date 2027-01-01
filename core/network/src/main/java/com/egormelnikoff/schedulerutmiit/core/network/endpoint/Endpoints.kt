@@ -48,4 +48,11 @@ object Endpoints {
     fun urlWithHost(url: String): String {
         return "$BASE_MIIT_URL$url"
     }
+
+    fun imageUrlWithHost(url: String, width: Int): String {
+        val fullUrl = if (url.startsWith("http")) url else urlWithHost(url)
+        val separator = if (fullUrl.contains("?")) "&" else "?"
+
+        return "$fullUrl${separator}SWidth=$width"
+    }
 }
