@@ -1,6 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.depts.ui.list
 
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.AppErrorVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.AppErrorVo
 import com.egormelnikoff.schedulerutmiit.depts.ui.list.model.DeptGroupVo
 
 internal data class DeptListUiState(

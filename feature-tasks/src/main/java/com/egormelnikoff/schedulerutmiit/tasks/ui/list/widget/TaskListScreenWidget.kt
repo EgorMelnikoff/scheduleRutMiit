@@ -25,7 +25,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.remem
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.empty.EmptyScreen
 import com.egormelnikoff.schedulerutmiit.tasks.R
 import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TaskListAction
 import com.egormelnikoff.schedulerutmiit.tasks.ui.list.TaskListUiState

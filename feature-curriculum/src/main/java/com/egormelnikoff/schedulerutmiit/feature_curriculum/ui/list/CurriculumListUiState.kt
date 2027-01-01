@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list
 
 import androidx.compose.runtime.Immutable
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.AppErrorVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.AppErrorVo
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.domain.model.Plan
 
 @Immutable

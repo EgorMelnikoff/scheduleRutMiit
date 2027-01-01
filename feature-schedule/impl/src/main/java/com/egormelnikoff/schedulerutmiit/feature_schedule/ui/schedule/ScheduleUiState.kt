@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventView
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventsCountView
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.ScheduleView
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.AppErrorVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.AppErrorVo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Schedule
 import com.egormelnikoff.schedulerutmiit.feature_schedule.domain.model.Timetable
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.model.TimetableVo

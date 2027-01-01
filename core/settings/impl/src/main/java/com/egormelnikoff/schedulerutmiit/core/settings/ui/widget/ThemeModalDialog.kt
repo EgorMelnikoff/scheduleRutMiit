@@ -20,8 +20,8 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.isDarkTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.ColorSelectorWidget
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.ThemeSelectorWidget
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.selector.ColorSelectorWidget
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.selector.ThemeSelectorWidget
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

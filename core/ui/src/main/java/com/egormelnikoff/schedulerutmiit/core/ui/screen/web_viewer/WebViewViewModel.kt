@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.web
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.web_viewer
 
 import com.egormelnikoff.schedulerutmiit.core.common.domain.AppRepos
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter

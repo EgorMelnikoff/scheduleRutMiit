@@ -5,8 +5,8 @@ import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.egormelnikoff.schedulerutmiit.core.common.error.toAppError
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.toVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person_list.PersonListAction
 import com.egormelnikoff.schedulerutmiit.search.ui.person_list.PersonListUiState
 

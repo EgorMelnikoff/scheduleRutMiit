@@ -9,8 +9,8 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.snackbar_host.AppSna
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.empty.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.ErrorScreen
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailAction
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailUiState

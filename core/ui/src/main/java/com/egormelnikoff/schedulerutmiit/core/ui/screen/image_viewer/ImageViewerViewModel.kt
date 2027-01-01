@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.image_viewer
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.image_viewer
 
 import com.egormelnikoff.schedulerutmiit.core.navigation.AppRouter
 import com.egormelnikoff.schedulerutmiit.core.ui.view_model.BaseViewModel

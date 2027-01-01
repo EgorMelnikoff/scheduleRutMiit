@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.error
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.error
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

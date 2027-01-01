@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.loading
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person
 
 import androidx.compose.runtime.Immutable
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.AppErrorVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.AppErrorVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.AboutVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PositionListVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PracticeVo

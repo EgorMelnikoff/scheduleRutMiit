@@ -13,8 +13,8 @@ import androidx.compose.ui.res.stringResource
 import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppCenteredTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.empty.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.ErrorScreen
 import com.egormelnikoff.schedulerutmiit.curriculum.R
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListAction
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.list.CurriculumListUiState

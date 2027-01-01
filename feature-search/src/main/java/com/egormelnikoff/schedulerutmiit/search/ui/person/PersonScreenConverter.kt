@@ -1,6 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.search.ui.person
 
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.toVo
 import com.egormelnikoff.schedulerutmiit.search.domain.model.Person
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.AboutVo
 import com.egormelnikoff.schedulerutmiit.search.ui.person.model.PositionListVo

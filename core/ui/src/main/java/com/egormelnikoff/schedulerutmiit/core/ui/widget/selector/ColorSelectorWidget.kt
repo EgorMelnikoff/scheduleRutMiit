@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget
+package com.egormelnikoff.schedulerutmiit.core.ui.widget.selector
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.fillMaxWidth

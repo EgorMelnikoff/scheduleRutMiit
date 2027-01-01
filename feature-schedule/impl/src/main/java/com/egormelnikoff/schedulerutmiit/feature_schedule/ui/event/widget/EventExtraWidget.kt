@@ -22,7 +22,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.text_field.AppTextFi
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.ColorSelectorWidget
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.selector.ColorSelectorWidget
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.common.model.EventVo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.event.EventAction

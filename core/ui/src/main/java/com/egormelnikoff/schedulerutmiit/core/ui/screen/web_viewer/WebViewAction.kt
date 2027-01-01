@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.web
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.web_viewer
 
 sealed interface WebViewAction {
     data object OnBackClicked : WebViewAction

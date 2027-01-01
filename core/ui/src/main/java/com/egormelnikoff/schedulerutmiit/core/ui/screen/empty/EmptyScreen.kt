@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.empty
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.empty
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

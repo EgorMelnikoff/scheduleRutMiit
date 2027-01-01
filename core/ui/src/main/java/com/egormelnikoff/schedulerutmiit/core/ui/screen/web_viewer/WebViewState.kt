@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.web
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.web_viewer
 
 data class WebViewState(
     val pageTitle: String? = null,

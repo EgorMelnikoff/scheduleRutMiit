@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.web
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.web_viewer
 
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
@@ -32,8 +32,8 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.top_bar.AppTopBar
 import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.UiText
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.scaffold.AppScaffold
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.AppErrorVo
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.AppErrorVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.ErrorScreen
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable

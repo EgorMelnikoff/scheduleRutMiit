@@ -1,6 +1,6 @@
 package com.egormelnikoff.schedulerutmiit.depts.ui.list
 
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.toVo
 import com.egormelnikoff.schedulerutmiit.depts.domain.model.DeptShort
 import com.egormelnikoff.schedulerutmiit.depts.ui.list.model.DeptGroupItemVo
 import com.egormelnikoff.schedulerutmiit.depts.ui.list.model.DeptGroupVo

@@ -4,7 +4,7 @@ import com.egormelnikoff.schedulerutmiit.core.common.extension.getFirstDayOfWeek
 import com.egormelnikoff.schedulerutmiit.core.common.extension.toLocalTimeWithTimeZone
 import com.egormelnikoff.schedulerutmiit.core.settings.api.model.EventExtraPolicy
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.CalendarData
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.toVo
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findDefault
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.findEventExtra
 import com.egormelnikoff.schedulerutmiit.feature_schedule.data.utils.extension.getPeriodicEvents

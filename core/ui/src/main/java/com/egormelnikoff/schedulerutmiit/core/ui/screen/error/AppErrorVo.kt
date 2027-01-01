@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.error
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.error
 
 import com.egormelnikoff.schedulerutmiit.core.common.error.AppError
 import com.egormelnikoff.schedulerutmiit.core.ui.R

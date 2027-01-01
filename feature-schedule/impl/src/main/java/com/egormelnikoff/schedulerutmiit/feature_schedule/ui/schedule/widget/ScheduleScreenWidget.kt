@@ -18,8 +18,8 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.Calen
 import com.egormelnikoff.schedulerutmiit.core.ui.components.calendar.state.rememberCalendarState
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppGridIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.empty.EmptyScreen
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.ErrorScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.empty.EmptyScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.ErrorScreen
 import com.egormelnikoff.schedulerutmiit.feature_schedule.R
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.schedule.ScheduleUiState

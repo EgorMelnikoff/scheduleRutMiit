@@ -19,7 +19,7 @@ import com.egormelnikoff.schedulerutmiit.core.ui.components.ui_event.resolve
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppColumnIslands
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.ColorSelectorWidget
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.selector.ColorSelectorWidget
 import com.egormelnikoff.schedulerutmiit.tasks.R
 import com.egormelnikoff.schedulerutmiit.tasks.ui.detail.TaskDetailAction
 import com.egormelnikoff.schedulerutmiit.tasks.ui.detail.TaskDetailUiState

@@ -15,9 +15,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.egormelnikoff.schedulerutmiit.core.ui.containers.island.AppIsland
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.PreviewLightTheme
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.DateTimeSelectorWidget
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.DaySelector
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.TimeSelector
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.selector.DateTimeSelectorWidget
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.selector.DaySelector
+import com.egormelnikoff.schedulerutmiit.core.ui.widget.selector.TimeSelector
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventAction
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.add_event.AddEventState
 import com.egormelnikoff.schedulerutmiit.feature_schedule.ui.utils.addEventStateMock

@@ -1,4 +1,4 @@
-package com.egormelnikoff.schedulerutmiit.core.ui.widget.image_viewer
+package com.egormelnikoff.schedulerutmiit.core.ui.screen.image_viewer
 
 import android.app.Activity
 import androidx.compose.animation.animateColorAsState
@@ -37,10 +37,10 @@ import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonSize
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButtonStyle
-import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AsyncImage
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.AppShimmerCard
 import com.egormelnikoff.schedulerutmiit.core.ui.components.shimmer.ShimmerBox
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.image_viewer.widget.AsyncImage
 
 @Composable
 fun ImageViewerScreen(

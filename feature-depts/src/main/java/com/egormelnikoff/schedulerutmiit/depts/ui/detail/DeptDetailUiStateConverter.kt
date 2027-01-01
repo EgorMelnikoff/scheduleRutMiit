@@ -1,7 +1,7 @@
 package com.egormelnikoff.schedulerutmiit.depts.ui.detail
 
 import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.error.toVo
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.error.toVo
 import com.egormelnikoff.schedulerutmiit.depts.domain.model.DeptDetail
 import com.egormelnikoff.schedulerutmiit.depts.domain.model.Phone
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.model.AboutSheetVo

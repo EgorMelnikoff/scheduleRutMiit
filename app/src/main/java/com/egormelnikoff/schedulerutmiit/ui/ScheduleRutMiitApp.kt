@@ -29,8 +29,8 @@ import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsState
 import com.egormelnikoff.schedulerutmiit.core.settings.ui.SettingsViewModel
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 import com.egormelnikoff.schedulerutmiit.core.ui.widget.bottom_nav.AppBottonNavBarWidget
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.image_viewer.ImageViewerScreen
-import com.egormelnikoff.schedulerutmiit.core.ui.widget.web.WebViewScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.image_viewer.ImageViewerScreen
+import com.egormelnikoff.schedulerutmiit.core.ui.screen.web_viewer.WebViewScreen
 import com.egormelnikoff.schedulerutmiit.depts.ui.detail.DeptDetailScreen
 import com.egormelnikoff.schedulerutmiit.depts.ui.list.DeptListScreen
 import com.egormelnikoff.schedulerutmiit.feature_curriculum.ui.detail.CurriculumDetailScreen
