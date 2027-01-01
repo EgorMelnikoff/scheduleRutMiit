@@ -27,6 +27,7 @@ pagingCompose = "3.5.1"
 retrofit = "3.0.0"
 retrofit2KotlinxSerializationConverter = "1.0.0"
 roomRuntime = "2.8.4"
+telephoto = "0.19.0"
 workRuntimeKtx = "2.11.2"
 jetbrainsKotlinJvm = "2.4.10"
 material = "1.10.0"
@@ -62,6 +63,8 @@ androidx-glance-material3 = { module = "androidx.glance:glance-material3", versi
 #Coil
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilNetworkOkhttp" }
+#Zoom
+telephoto-zoomable = { module = "me.saket.telephoto:zoomable", version.ref = "telephoto" }
 #Firebase
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }

@@ -8,6 +8,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.rememberAsyncImagePainter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.badge.AppBadge
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
@@ -23,6 +24,8 @@ internal fun PersonItemWidget(
     onCLick: (() -> Unit)? = null,
     onBadgeClick: (() -> Unit)? = null
 ) {
+    val painter = rememberAsyncImagePainter(item.picUrl)
+
     AppIsland(
         backgroundColor = AppTheme.colors.surface,
         shape = AppTheme.shapes.large
@@ -30,7 +33,7 @@ internal fun PersonItemWidget(
         AppCell(
             start = {
                 AsyncImage(
-                    imageUrl = item.picUrl.orEmpty(),
+                    painter = painter,
                     imageTitle = item.name,
                     titleSize = 16.sp,
                     imageSize = 32.dp

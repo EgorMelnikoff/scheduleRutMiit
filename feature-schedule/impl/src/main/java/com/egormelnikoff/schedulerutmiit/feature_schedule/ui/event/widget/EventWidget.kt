@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import coil.compose.rememberAsyncImagePainter
 import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints.personImageUrl
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
@@ -108,8 +109,10 @@ internal fun LazyListScope.eventDataWidget(
                                             vertical = AppTheme.paddings.padding8
                                         ),
                                         start = {
+                                            val painter = rememberAsyncImagePainter(personImageUrl(personId = lecturer.id))
+
                                             AsyncImage(
-                                                imageUrl = personImageUrl(personId = lecturer.id),
+                                                painter = painter,
                                                 imageSize = 36.dp,
                                                 imageTitle = lecturer.fullFio
                                             )

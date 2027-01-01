@@ -20,10 +20,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalView
@@ -32,6 +34,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil.compose.rememberAsyncImagePainter
+import me.saket.telephoto.zoomable.ZoomableContentLocation
+import me.saket.telephoto.zoomable.rememberZoomableState
+import me.saket.telephoto.zoomable.zoomable
 import com.egormelnikoff.schedulerutmiit.core.navigation.model.Route
 import com.egormelnikoff.schedulerutmiit.core.ui.R
 import com.egormelnikoff.schedulerutmiit.core.ui.components.button.AppIconButton
@@ -68,13 +74,26 @@ fun ImageViewerScreen(
             modifier = Modifier.fillMaxSize(),
             beyondViewportPageCount = 1
         ) { page ->
+            val painter = rememberAsyncImagePainter(imageUrls[page])
+            val zoomableState = rememberZoomableState()
+
+            LaunchedEffect(painter.intrinsicSize) {
+                if (painter.intrinsicSize.isSpecified) {
+                    zoomableState.setContentLocation(
+                        ZoomableContentLocation.scaledInsideAndCenterAligned(painter.intrinsicSize)
+                    )
+                }
+            }
+
             AsyncImage(
-                imageUrl = imageUrls[page],
+                painter = painter,
                 imageTitle = "",
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .zoomable(zoomableState),
                 imageSize = Dp.Unspecified,
                 shape = AppTheme.shapes.none,
-                contentScale = ContentScale.Fit,
+                contentScale = ContentScale.Inside,
                 loadingContent = { ImageViewerShimmer() },
                 errorContent = { ImageViewerError() }
             )

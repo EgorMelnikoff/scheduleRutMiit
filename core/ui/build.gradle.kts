@@ -40,6 +40,7 @@ dependencies {
 
     implementation(libs.bundles.compose)
     api(libs.coil.compose)
+    implementation(libs.telephoto.zoomable)
 
     androidTestImplementation(libs.bundles.androidx.ui.test)
     debugImplementation(libs.bundles.androidx.ui.debug)

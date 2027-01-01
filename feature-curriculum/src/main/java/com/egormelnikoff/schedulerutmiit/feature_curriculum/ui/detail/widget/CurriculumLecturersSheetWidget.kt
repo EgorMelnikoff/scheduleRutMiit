@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import coil.compose.rememberAsyncImagePainter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.bottom_sheet.AppBottomSheet
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
@@ -51,8 +52,10 @@ internal fun CurriculumLecturersSheetWidget(
                             AppTheme.paddings.padding8
                         ),
                         start = {
+                            val painter = rememberAsyncImagePainter(lecturer.photoUrl)
+
                             AsyncImage(
-                                imageUrl = lecturer.photoUrl.orEmpty(),
+                                painter = painter,
                                 imageTitle = lecturer.fio,
                                 imageSize = 36.dp,
                             )

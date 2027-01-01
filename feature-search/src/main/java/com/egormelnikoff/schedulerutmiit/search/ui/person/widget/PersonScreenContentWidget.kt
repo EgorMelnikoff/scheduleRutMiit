@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.rememberAsyncImagePainter
 import com.egormelnikoff.schedulerutmiit.core.ui.components.SpacerHeight
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
@@ -148,8 +149,10 @@ internal fun AboutPersonWidget(
             horizontalArrangement = Arrangement.spacedBy(AppTheme.paddings.padding12)
         ) {
             if (aboutVo.photoSizedUrl != null) {
+                val painter = rememberAsyncImagePainter(aboutVo.photoSizedUrl)
+
                 AsyncImage(
-                    imageUrl = aboutVo.photoSizedUrl,
+                    painter = painter,
                     imageTitle = aboutVo.fio,
                     titleSize = 48.sp,
                     imageSize = 102.dp,

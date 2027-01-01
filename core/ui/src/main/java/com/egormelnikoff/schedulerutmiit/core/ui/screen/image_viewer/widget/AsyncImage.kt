@@ -23,12 +23,11 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImagePainter
-import coil.compose.rememberAsyncImagePainter
 import com.egormelnikoff.schedulerutmiit.core.ui.theme.AppTheme
 
 @Composable
 fun AsyncImage(
-    imageUrl: String,
+    painter: AsyncImagePainter,
     imageTitle: String,
     modifier: Modifier = Modifier,
     imageSize: Dp = 24.dp,
@@ -39,7 +38,6 @@ fun AsyncImage(
     errorContent: (@Composable () -> Unit)? = null,
 ) {
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-        val painter = rememberAsyncImagePainter(imageUrl)
         val transition by animateFloatAsState(
             targetValue = if (painter.state is AsyncImagePainter.State.Success) 1f else 0f
         )

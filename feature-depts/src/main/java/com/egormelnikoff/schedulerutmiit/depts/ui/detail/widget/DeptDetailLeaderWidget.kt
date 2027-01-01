@@ -3,6 +3,8 @@ package com.egormelnikoff.schedulerutmiit.depts.ui.detail.widget
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import coil.compose.rememberAsyncImagePainter
+import com.egormelnikoff.schedulerutmiit.core.network.endpoint.Endpoints.personImageUrl
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.AppCell
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.CenterContent
 import com.egormelnikoff.schedulerutmiit.core.ui.components.cell.TextBlock
@@ -18,6 +20,8 @@ internal fun DeptDetailLeaderWidget(
     leader: LeaderVo,
     onAction: (DeptDetailAction) -> Unit
 ) {
+    val painter = rememberAsyncImagePainter(leader.picUrl)
+
     AppIsland(
         backgroundColor = AppTheme.colors.surface,
         shape = AppTheme.shapes.large,
@@ -25,7 +29,7 @@ internal fun DeptDetailLeaderWidget(
             AppCell(
                 start = {
                     AsyncImage(
-                        imageUrl = leader.picUrl,
+                        painter = painter,
                         imageTitle = leader.fio,
                         imageSize = 36.dp,
                     )
